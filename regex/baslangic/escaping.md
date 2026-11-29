@@ -12,19 +12,19 @@ Regex içerisinde bazı karakterler doğrudan kendilerini temsil etmez. Bunun ye
 
 Bu karakterlere **Metacharacters** denir.
 
-| Karakter            | Regex içerisindeki görevi                                     |
-| ------------------- | ------------------------------------------------------------- |
-| `.`                 | Herhangi bir karakter (varsayılan olarak satır sonları hariç) |
-| `*`                 | Sıfır veya daha fazla tekrar                                  |
-| `+`                 | Bir veya daha fazla tekrar                                    |
-| `?`                 | Opsiyonel öğe ve diğer özel işlemler                          |
-| `^`                 | Başlangıç                                                     |
-| `$`                 | Bitiş                                                         |
-| `()`                | Gruplama                                                      |
-| `[]`                | Karakter kümesi                                               |
-| `{}`                | Tekrar miktarı                                                |
-| <code>&#124;</code> | Alternatif                                                    |
-| `\`                 | Escape ve özel ifadeler                                       |
+| Karakter | Regex içerisindeki görevi                                     |
+| -------- | ------------------------------------------------------------- |
+| `.`      | Herhangi bir karakter (varsayılan olarak satır sonları hariç) |
+| `*`      | Sıfır veya daha fazla tekrar                                  |
+| `+`      | Bir veya daha fazla tekrar                                    |
+| `?`      | Opsiyonel öğe ve diğer özel işlemler                          |
+| `^`      | Başlangıç                                                     |
+| `$`      | Bitiş                                                         |
+| `()`     | Gruplama                                                      |
+| `[]`     | Karakter kümesi                                               |
+| `{}`     | Tekrar miktarı                                                |
+| `\|`     | Alternatif                                                    |
+| `\`      | Escape ve özel ifadeler                                       |
 
 Peki regex motoruna bu karakterlerin özel anlamlarını kullanmak istemediğimizi nasıl söyleriz?
 
@@ -60,9 +60,9 @@ console.log(/a\.b/.test("acb")); // false — yalnızca gerçek nokta
 
 ##### 2.1. İnteraktif Escape simülatörü
 
-- "Nokta karakterini escape et" seçeneği ile `a.b` ve `a\.b` arasında geçiş yapılır.
-- Regex Pattern: `a.b`
-- Hazır girdiler: `a.b`, `a5b`, `acb`, `a@b`, `ab`
+* "Nokta karakterini escape et" seçeneği ile `a.b` ve `a\.b` arasında geçiş yapılır.
+* Regex Pattern: `a.b`
+* Hazır girdiler: `a.b`, `a5b`, `acb`, `a@b`, `ab`
 
 {% hint style="info" %}
 Bu eğitim aracı JavaScript regex motorunu kullanır. Burada görünen temel davranış diğer regex motorlarında da aynı şekilde işler.
@@ -72,20 +72,20 @@ Bu eğitim aracı JavaScript regex motorunu kullanır. Burada görünen temel da
 
 Aynı escaping mantığını diğer metacharacter'lar üzerinde de uygulayabiliriz.
 
-| Normal regex        | Escape edilmiş           | Eşleşen karakter      |
-| ------------------- | ------------------------ | --------------------- |
-| `.`                 | `\.`                     | `.`                   |
-| `+`                 | `\+`                     | `+`                   |
-| `*`                 | `\*`                     | `*`                   |
-| `?`                 | `\?`                     | `?`                   |
-| `$`                 | `\$`                     | `$`                   |
-| `^`                 | `\^`                     | `^`                   |
-| `(`                 | `\(`                     | `(`                   |
-| `)`                 | `\)`                     | `)`                   |
-| `[`                 | `\[`                     | `[`                   |
-| `]`                 | `\]`                     | `]`                   |
-| <code>&#124;</code> | <code>&#92;&#124;</code> | Alternasyon karakteri |
-| `\`                 | `\\`                     | `\`                   |
+| Normal regex | Escape edilmiş | Eşleşen karakter      |
+| ------------ | -------------- | --------------------- |
+| `.`          | `\.`           | `.`                   |
+| `+`          | `\+`           | `+`                   |
+| `*`          | `\*`           | `*`                   |
+| `?`          | `\?`           | `?`                   |
+| `$`          | `\$`           | `$`                   |
+| `^`          | `\^`           | `^`                   |
+| `(`          | `\(`           | `(`                   |
+| `)`          | `\)`           | `)`                   |
+| `[`          | `\[`           | `[`                   |
+| `]`          | `\]`           | `]`                   |
+| `\|`         | `\\|`          | Alternasyon karakteri |
+| `\`          | `\\`           | `\`                   |
 
 Örneğin `a+b` ifadesinde `+`, `a` karakterinin tekrar etmesini sağlar.
 
@@ -171,9 +171,9 @@ Bu ifadelerin kapsamı motor ve flag ayarlarına göre değişebilir. JavaScript
 
 ##### 5.1. Predefined Character Classes simülasyonu
 
-- Seçilebilen sınıflar: `\d`, `\D`, `\w`, `\W`, `\s`, `\S`
-- Input String: `User_123+test@gmail.com`
-- Seçilen karakter sınıfı: `\d`
+* Seçilebilen sınıflar: `\d`, `\D`, `\w`, `\W`, `\s`, `\S`
+* Input String: `User_123+test@gmail.com`
+* Seçilen karakter sınıfı: `\d`
 
 {% hint style="info" %}
 Bu eğitim aracı JavaScript regex motorunu kullanır. Diğer motorlarda `\s` ve Unicode sınıflarının kapsamı bazı durumlarda farklılık gösterebilir.
@@ -196,12 +196,12 @@ $$
 
 Artık şu kuralları kendin regex ile ifade edebilecek durumdasın:
 
-- İzin verilen karakterler.
-- Minimum karakter sayısı.
-- Noktanın gerçek karakter olarak eşleşmesi.
-- Nokta ile başlamanın engellenmesi.
-- Nokta ile bitmenin engellenmesi.
-- Ardışık noktanın engellenmesi.
+* İzin verilen karakterler.
+* Minimum karakter sayısı.
+* Noktanın gerçek karakter olarak eşleşmesi.
+* Nokta ile başlamanın engellenmesi.
+* Nokta ile bitmenin engellenmesi.
+* Ardışık noktanın engellenmesi.
 
 Tam email regex'i gruplama, alternasyon ve motor farklarından sonra yazılır; şimdi escaping'in bu örnekteki etkisini görüyoruz.
 
@@ -212,6 +212,7 @@ Tam email regex'i gruplama, alternasyon ve motor farklarından sonra yazılır; 
 Seçenekler: `.` / `\.` / `\d`
 
 <details>
+
 <summary>Cevap</summary>
 
 **Doğru: `\.`**
@@ -225,6 +226,7 @@ Backslash, noktanın özel anlamını kaldırır.
 Seçenekler: Evet / Hayır
 
 <details>
+
 <summary>Cevap</summary>
 
 **Doğru: Hayır**
@@ -238,6 +240,7 @@ Artı işareti karakter kümesi içerisinde literal karakterdir.
 Seçenekler: 1 / 2 / 4
 
 <details>
+
 <summary>Cevap</summary>
 
 **Doğru: 1**
@@ -251,6 +254,7 @@ Regex literal doğrudan regex motoruna geçer; string katmanı eklenmediği içi
 Seçenekler: `[a-z]` / `[0-9]` / `[a-zA-Z]`
 
 <details>
+
 <summary>Cevap</summary>
 
 **Doğru: `[0-9]`**
