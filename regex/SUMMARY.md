@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Türkçe Regex Dersi (JavaScript, Java)](README.md)
+* [Regex Dersi (JavaScript, Java)](README.md)
 
 ## Başlangıç
 

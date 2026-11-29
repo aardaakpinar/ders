@@ -1,11 +1,11 @@
 ---
 description: >-
   Regex'in dilden bağımsız temellerini, Java ve JavaScript/TypeScript
-  API'lerini örneklerle anlatan Türkçe bir ders. Temel kurallardan ReDoS
+  API'lerini örneklerle anlatan bir ders. Temel kurallardan ReDoS
   ve gerçek doğrulama örneklerine kadar kademeli ilerler.
 ---
 
-# Türkçe Regex Dersi (JavaScript, Java)
+# Regex Dersi (JavaScript, Java)
 
 ### Bu ders kimler için?
 
