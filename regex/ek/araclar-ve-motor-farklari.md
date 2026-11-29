@@ -82,7 +82,7 @@ console.log(p.test("girdi 2026-11-29")); // false — anchor'lar tam eşleşme i
 RE2 backtracking yapmadığı için hızlı ve öngörülebilirdir; karşılığında backreference ve lookaround gibi yapıları desteklemez. Java ve PCRE2 ifade gücü bakımından zengindir, fakat kötü yazılmış bir desen üstel zaman tüketebilir. JavaScript motoru da backtracking kullandığı için aynı risk taşır; bu [redos](../ileri/redos.md) sayfasında ele alınır.
 {% endhint %}
 
-Tablodaki sütunlar genel davranışı özetler. Bayraklar, motor sürümü ve derleme seçenekleri sonuçları değiştirebilir; bu nedenle taşınabilirlik iddiası için hedef motor üzerinde test yapılmalıdır. JS'ye özgü sınırlar [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında, Java'ya özgü yapılar [java-ozel-yapilar.md](../java/java-ozel-yapilar.md) sayfasındadır.
+Tablodaki sütunlar genel davranışı özetler. Bayraklar, motor sürümü ve derleme seçenekleri sonuçları değiştirebilir; bu nedenle taşınabilirlik iddiası için hedef motor üzerinde test yapılmalıdır. JS'ye özgü sınırlar [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında, Java'ya özgü yapılar [java-ozel-yapilar.md](../java/java-ozel-yapilar.md) sayfasındadır. Python, .NET, RE2/Go, PCRE2 ve Rust için [diğer motorlar ve diller](./diger-motorlar-ve-diller.md) sayfasına bakılabilir.
 
 #### 7. Kısa terim sözlüğü
 

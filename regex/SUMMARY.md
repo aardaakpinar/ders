@@ -1,6 +1,6 @@
 # Table of contents
 
-* [Regex Dersi (JavaScript, Java)](README.md)
+* [Regex](README.md)
 
 ## Başlangıç
 
@@ -42,3 +42,4 @@
 * [B: Tarif defteri](ek/tarif-defteri.md)
 * [C: Alıştırmalar](ek/alistirmalar.md)
 * [D: Araçlar ve motor farkları](ek/araclar-ve-motor-farklari.md)
+* [E: Diğer motorlar ve diller](ek/diger-motorlar-ve-diller.md)
