@@ -46,8 +46,8 @@
 ## Diğer motorlar ve diller
 
 * [Genel bakış](diger-motorlar-ve-diller/genel-bakis.md)
-* [Python `re`](diger-motorlar-ve-diller/python-re.md)
+* [Python re](diger-motorlar-ve-diller/python-re.md)
 * [.NET Regex](diger-motorlar-ve-diller/dotnet-regex.md)
-* [RE2 ve Go `regexp`](diger-motorlar-ve-diller/re2-ve-go.md)
+* [RE2 ve Go regexp](diger-motorlar-ve-diller/re2-ve-go.md)
 * [PCRE2](diger-motorlar-ve-diller/pcre2.md)
-* [Rust `regex`](diger-motorlar-ve-diller/rust-regex.md)
+* [Rust regex](diger-motorlar-ve-diller/rust-regex.md)
