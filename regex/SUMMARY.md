@@ -36,13 +36,6 @@
 * [JavaScript'te lookbehind desteği](javascript-typescript/js-lookbehind-destegi.md)
 * [Dinamik pattern ve RegExp](javascript-typescript/js-dinamik-pattern.md)
 
-## Ek
-
-* [A: Cheat sheet](ek/cheat-sheet.md)
-* [B: Tarif defteri](ek/tarif-defteri.md)
-* [C: Alıştırmalar](ek/alistirmalar.md)
-* [D: Araçlar ve motor farkları](ek/araclar-ve-motor-farklari.md)
-
 ## Diğer motorlar ve diller
 
 * [Genel bakış](diger-motorlar-ve-diller/genel-bakis.md)
@@ -51,3 +44,10 @@
 * [RE2 ve Go regexp](diger-motorlar-ve-diller/re2-ve-go.md)
 * [PCRE2](diger-motorlar-ve-diller/pcre2.md)
 * [Rust regex](diger-motorlar-ve-diller/rust-regex.md)
+
+## Ek
+
+* [A: Cheat sheet](ek/cheat-sheet.md)
+* [B: Tarif defteri](ek/tarif-defteri.md)
+* [C: Alıştırmalar](ek/alistirmalar.md)
+* [D: Araçlar ve motor farkları](ek/araclar-ve-motor-farklari.md)
