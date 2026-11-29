@@ -29,4 +29,4 @@ Türkçe kaynağı az olan ve öğrenirken zorlandığım konular için hazırla
 
 ## Dersler
 
-<table data-view="cards"><thead><tr><th data-type="content-ref"></th><th data-hidden></th></tr></thead><tbody><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/EfvLor8FJ5ZGCPahLkZT/">Assembly</a></td><td></td></tr><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/sE0k7qpD8EM5UW5ZCb2s/">Yazılım mimarisi</a></td><td></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th data-type="content-ref"></th><th data-hidden></th></tr></thead><tbody><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/EfvLor8FJ5ZGCPahLkZT/">Assembly</a></td><td></td></tr><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/sE0k7qpD8EM5UW5ZCb2s/">Yazılım mimarisi</a></td><td></td></tr><tr><td><a href="./regex/README.md">Regex</a></td><td></td></tr></tbody></table>

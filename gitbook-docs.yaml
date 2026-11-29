@@ -21,3 +21,9 @@ site:
       path: yazilim-mimarisi
       content:
         directory: ./yazilim-mimarisi
+    - type: space
+      key: space-4
+      title: Regex
+      path: regex
+      content:
+        directory: ./regex
