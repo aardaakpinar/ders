@@ -209,16 +209,7 @@ Aşağıdaki araçta öğrendiğimiz ifadeleri deneyebilirsin. Eşleşen karakte
 
 Hazır ifadeler:
 
-| Hazır ifade   |
-| ------------- |
-| `[a-z]`       |
-| `[A-Z]`       |
-| `[0-9]`       |
-| `[a-zA-Z0-9]` |
-| `[^a-zA-Z]`   |
-| `[abc]`       |
-| `gmail`       |
-| `[@.]`        |
+<table data-search="false"><thead><tr><th>Hazır ifade</th></tr></thead><tbody><tr><td><code>[a-z]</code></td></tr><tr><td><code>[A-Z]</code></td></tr><tr><td><code>[0-9]</code></td></tr><tr><td><code>[a-zA-Z0-9]</code></td></tr><tr><td><code>[^a-zA-Z]</code></td></tr><tr><td><code>[abc]</code></td></tr><tr><td><code>gmail</code></td></tr><tr><td><code>[@.]</code></td></tr></tbody></table>
 
 Aynı denemeyi JavaScript'te bir regex literal ile doğrudan yapabilirsin:
 

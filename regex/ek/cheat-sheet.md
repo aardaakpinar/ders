@@ -4,19 +4,7 @@ Bu sayfa, kurs boyunca geçen temel regex ve JavaScript API bilgisini tek ekrand
 
 #### 1. Karakter Sınıfları ve Kısayollar
 
-| Desen | Anlamı | Örnek |
-| --- | --- | --- |
-| `.` | Satır sonu dışında herhangi bir karakter | `a.c` -> `abc` |
-| `[abc]` | `a`, `b` veya `c` | `[aeiou]` |
-| `[^abc]` | `a`, `b`, `c` dışı | `[^0-9]` |
-| `[a-z]` | Aralık | `[A-Z]`, `[0-9]` |
-| `\d` | Rakam | `\d+` |
-| `\D` | Rakam olmayan | `\D+` |
-| `\w` | Kelime karakteri | `[A-Za-z0-9_]` |
-| `\W` | Kelime karakteri olmayan | `\W+` |
-| `\s` | Boşluk karakteri | boşluk, tab, satır sonu |
-| `\S` | Boşluk olmayan | `\S+` |
-| `\p{L}` | Unicode harfi (`u` bayrağıyla) | `/^\p{L}+$/u` |
+<table data-search="false"><thead><tr><th>Desen</th><th>Anlamı</th><th>Örnek</th></tr></thead><tbody><tr><td><code>.</code></td><td>Satır sonu dışında herhangi bir karakter</td><td><code>a.c</code> -&gt; <code>abc</code></td></tr><tr><td><code>[abc]</code></td><td><code>a</code>, <code>b</code> veya <code>c</code></td><td><code>[aeiou]</code></td></tr><tr><td><code>[^abc]</code></td><td><code>a</code>, <code>b</code>, <code>c</code> dışı</td><td><code>[^0-9]</code></td></tr><tr><td><code>[a-z]</code></td><td>Aralık</td><td><code>[A-Z]</code>, <code>[0-9]</code></td></tr><tr><td><code>\d</code></td><td>Rakam</td><td><code>\d+</code></td></tr><tr><td><code>\D</code></td><td>Rakam olmayan</td><td><code>\D+</code></td></tr><tr><td><code>\w</code></td><td>Kelime karakteri</td><td><code>[A-Za-z0-9_]</code></td></tr><tr><td><code>\W</code></td><td>Kelime karakteri olmayan</td><td><code>\W+</code></td></tr><tr><td><code>\s</code></td><td>Boşluk karakteri</td><td>boşluk, tab, satır sonu</td></tr><tr><td><code>\S</code></td><td>Boşluk olmayan</td><td><code>\S+</code></td></tr><tr><td><code>\p{L}</code></td><td>Unicode harfi (<code>u</code> bayrağıyla)</td><td><code>/^\p{L}+$/u</code></td></tr></tbody></table>
 
 {% hint style="info" %}
 JavaScript'te `\w` ve `\d` varsayılan olarak ASCII kapsar; `u` bayrağı `\w`'nin kapsamını değiştirmez. Türkçe veya diğer Unicode harfleri için `u` bayrağıyla `\p{L}` kullanılmalıdır. `\s` ise JS'te Unicode boşluklarını da kapsar. Bayrak ayrıntıları [js-flagler.md](../javascript-typescript/js-flagler.md) sayfasındadır.
@@ -39,20 +27,7 @@ Greedy quantifier mümkün olan en çok karakteri alır, gerekirse geri verir. L
 
 #### 3. Anchor'lar, Gruplar ve Lookaround
 
-| Desen | Tür | Anlamı |
-| --- | --- | --- |
-| `^` | Anchor | Girdi/satır başı |
-| `$` | Anchor | Girdi/satır sonu |
-| `\b` | Anchor | Kelime sınırı |
-| `\B` | Anchor | Kelime sınırı olmayan yer |
-| `(abc)` | Yakalama grubu | Eşleşmeyi yakalar |
-| `(?:abc)` | Yakalanmayan grup | Gruplar, saklamaz |
-| `(?<name>abc)` | İsimli grup | `sonuc.groups.name` ile okunur |
-| `a|b` | Alternation | `a` veya `b` |
-| `(?=...)` | Positive lookahead | İleride olmalı |
-| `(?!...)` | Negative lookahead | İleride olmamalı |
-| `(?<=...)` | Positive lookbehind | Geride olmalı |
-| `(?<!...)` | Negative lookbehind | Geride olmamalı |
+<table data-search="false"><thead><tr><th>Desen</th><th>Tür</th><th>Anlamı</th></tr></thead><tbody><tr><td><code>^</code></td><td>Anchor</td><td>Girdi/satır başı</td></tr><tr><td><code>$</code></td><td>Anchor</td><td>Girdi/satır sonu</td></tr><tr><td><code>\b</code></td><td>Anchor</td><td>Kelime sınırı</td></tr><tr><td><code>\B</code></td><td>Anchor</td><td>Kelime sınırı olmayan yer</td></tr><tr><td><code>(abc)</code></td><td>Yakalama grubu</td><td>Eşleşmeyi yakalar</td></tr><tr><td><code>(?:abc)</code></td><td>Yakalanmayan grup</td><td>Gruplar, saklamaz</td></tr><tr><td><code>(?&lt;name&gt;abc)</code></td><td>İsimli grup</td><td><code>sonuc.groups.name</code> ile okunur</td></tr><tr><td><code>a|b</code></td><td>Alternation</td><td><code>a</code> veya <code>b</code></td></tr><tr><td><code>(?=...)</code></td><td>Positive lookahead</td><td>İleride olmalı</td></tr><tr><td><code>(?!...)</code></td><td>Negative lookahead</td><td>İleride olmamalı</td></tr><tr><td><code>(?&lt;=...)</code></td><td>Positive lookbehind</td><td>Geride olmalı</td></tr><tr><td><code>(?&lt;!...)</code></td><td>Negative lookbehind</td><td>Geride olmamalı</td></tr></tbody></table>
 
 JavaScript'te `\A` ve `\z` bulunmaz; tam eşleşme için `^...$` kullanılır. Lookbehind ES2018+ motorlarda desteklenir; ayrıntı [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) ve [lookahead-ve-lookbehind.md](../orta/lookahead-ve-lookbehind.md) sayfalarındadır.
 
@@ -96,16 +71,7 @@ Ayrıntılar ve sınır durumları [js-flagler.md](../javascript-typescript/js-f
 
 #### 6. JavaScript Metotları ve Değiştirme Sözdizimi
 
-| API | Ne yapar? | Dikkat |
-| --- | --- | --- |
-| `regex.test(str)` | Eşleşme var mı? | Alt dizi arar; tam kontrol için `^...$` |
-| `str.match(regex)` | İlk eşleşme veya `g` ile dizi | `g` yoksa grup bilgisi de döner |
-| `str.matchAll(regex)` | Tüm eşleşmeler için iterator | `g` bayrağı zorunludur |
-| `regex.exec(str)` | Bir sonraki eşleşme | `g` ile `lastIndex` değişir; döngüde dikkat |
-| `str.search(regex)` | İlk eşleşmenin indeksi | Yalnızca sayı döner; `g` bayrağını yok sayar |
-| `str.replace(regex, yeni)` | İlk eşleşmeyi değiştir | `g` ile tümünü değiştirir |
-| `str.replaceAll(regex, yeni)` | Tüm eşleşmeleri değiştir | Desende `g` bayrağı zorunludur |
-| `str.split(regex)` | Desene göre böl | Yakalama grupları sonuca dahil olur |
+<table data-search="false"><thead><tr><th>API</th><th>Ne yapar?</th><th>Dikkat</th></tr></thead><tbody><tr><td><code>regex.test(str)</code></td><td>Eşleşme var mı?</td><td>Alt dizi arar; tam kontrol için <code>^...$</code></td></tr><tr><td><code>str.match(regex)</code></td><td>İlk eşleşme veya <code>g</code> ile dizi</td><td><code>g</code> yoksa grup bilgisi de döner</td></tr><tr><td><code>str.matchAll(regex)</code></td><td>Tüm eşleşmeler için iterator</td><td><code>g</code> bayrağı zorunludur</td></tr><tr><td><code>regex.exec(str)</code></td><td>Bir sonraki eşleşme</td><td><code>g</code> ile <code>lastIndex</code> değişir; döngüde dikkat</td></tr><tr><td><code>str.search(regex)</code></td><td>İlk eşleşmenin indeksi</td><td>Yalnızca sayı döner; <code>g</code> bayrağını yok sayar</td></tr><tr><td><code>str.replace(regex, yeni)</code></td><td>İlk eşleşmeyi değiştir</td><td><code>g</code> ile tümünü değiştirir</td></tr><tr><td><code>str.replaceAll(regex, yeni)</code></td><td>Tüm eşleşmeleri değiştir</td><td>Desende <code>g</code> bayrağı zorunludur</td></tr><tr><td><code>str.split(regex)</code></td><td>Desene göre böl</td><td>Yakalama grupları sonuca dahil olur</td></tr></tbody></table>
 
 Değiştirme dizesinde `$1` ilk yakalanan grubu, `$<ad>` isimli grubu, `$&` tüm eşleşmeyi, `$$` ise literal `$` karakterini verir. Ham kullanıcı girdisi replacement olarak kullanılacaksa `$` özel anlam taşıdığı için işlevsel replacement (`(m) => m[0]`) veya kaçış tercih edilmelidir.
 
@@ -123,31 +89,13 @@ Metotların tam listesi [js-metodlar.md](../javascript-typescript/js-metodlar.md
 
 Ortak çekirdek JS sözdizimini kullanır; Java'ya özgü API ayrı bölümlerde anlatılır. Aşağıdaki tablo yalnızca hızlı yön bulmak içindir.
 
-| Konu | JavaScript | Java bölümü |
-| --- | --- | --- |
-| Desen oluşturma | `/^\d+$/` veya `new RegExp("^\\d+$")` | `Pattern.compile("^\\d+$")` |
-| Tam eşleşme | `^...$` + `.test()` | `.matches()` |
-| Tüm eşleşmeler | `.matchAll()` veya `.exec()` döngüsü | `.find()` döngüsü / `.results()` |
-| Gruplar | `m[1]`, `m.groups.ad` | `m.group(1)`, `m.group("ad")` |
-| Değiştirme | `$1`, `$<ad>` | `$1`, `${ad}` |
-| Literal kaçış | `String.raw` / elle kaçırma | `\Q...\E`, `Pattern.quote` |
-| Possessive / atomik | Yok | Var |
-| Unicode | `u` bayrağı + `\p{L}` | `UNICODE_CHARACTER_CLASS` |
+<table data-search="false"><thead><tr><th>Konu</th><th>JavaScript</th><th>Java bölümü</th></tr></thead><tbody><tr><td>Desen oluşturma</td><td><code>/^\d+$/</code> veya <code>new RegExp("^\\d+$")</code></td><td><code>Pattern.compile("^\\d+$")</code></td></tr><tr><td>Tam eşleşme</td><td><code>^...$</code> + <code>.test()</code></td><td><code>.matches()</code></td></tr><tr><td>Tüm eşleşmeler</td><td><code>.matchAll()</code> veya <code>.exec()</code> döngüsü</td><td><code>.find()</code> döngüsü / <code>.results()</code></td></tr><tr><td>Gruplar</td><td><code>m[1]</code>, <code>m.groups.ad</code></td><td><code>m.group(1)</code>, <code>m.group("ad")</code></td></tr><tr><td>Değiştirme</td><td><code>$1</code>, <code>$&lt;ad&gt;</code></td><td><code>$1</code>, <code>${ad}</code></td></tr><tr><td>Literal kaçış</td><td><code>String.raw</code> / elle kaçırma</td><td><code>\Q...\E</code>, <code>Pattern.quote</code></td></tr><tr><td>Possessive / atomik</td><td>Yok</td><td>Var</td></tr><tr><td>Unicode</td><td><code>u</code> bayrağı + <code>\p{L}</code></td><td><code>UNICODE_CHARACTER_CLASS</code></td></tr></tbody></table>
 
 Ayrıntılar için [js-metodlar.md](../javascript-typescript/js-metodlar.md), [js-flagler.md](../javascript-typescript/js-flagler.md), [java-pattern-ve-matcher.md](../java/java-pattern-ve-matcher.md), [java-escaping.md](../java/java-escaping.md) ve [java-ozel-yapilar.md](../java/java-ozel-yapilar.md) sayfalarına bakılabilir.
 
 #### 8. Yaygın Tuzaklar
 
-| Tuzak | Neden sorun? | Daha güvenli yaklaşım |
-| --- | --- | --- |
-| `test()` ile tam doğrulama sanmak | Girdinin ortasındaki parçayı kabul eder | `^...$` ekle |
-| `matchAll()` içinde `g` bayrağını unutmak | Hata verir | Desene `g` ekle |
-| `exec()` döngüsünde `lastIndex`'i sıfırlamamak | Aynı desen yeniden kullanıldığında eşleşme atlar | Yeni döngüde `regex.lastIndex = 0` |
-| `replace()` içinde ham kullanıcı girdisi | `$` ve `\` özel anlam taşır | İşlevsel replacement veya kaçış |
-| `.` ile her şeyi sanmak | Varsayılan olarak satır sonunu kapsamaz | `s` bayrağı veya açık karakter sınıfı |
-| `\w` ile Türkçe harfleri aramak | JS'te `\w` ASCII'dir | `u` bayrağıyla `\p{L}` |
-| Regex ile her şeyi doğrulamak | Email teslimi/IDN/iş kuralı gibi sınırlar var | Regex'i ön kontrol olarak kullan |
-| Dize içinde kaçışı unutmak | `"\d"` beklenen deseni vermez | Regex literal'i veya `new RegExp("\\d")` |
+<table data-search="false"><thead><tr><th>Tuzak</th><th>Neden sorun?</th><th>Daha güvenli yaklaşım</th></tr></thead><tbody><tr><td><code>test()</code> ile tam doğrulama sanmak</td><td>Girdinin ortasındaki parçayı kabul eder</td><td><code>^...$</code> ekle</td></tr><tr><td><code>matchAll()</code> içinde <code>g</code> bayrağını unutmak</td><td>Hata verir</td><td>Desene <code>g</code> ekle</td></tr><tr><td><code>exec()</code> döngüsünde <code>lastIndex</code>'i sıfırlamamak</td><td>Aynı desen yeniden kullanıldığında eşleşme atlar</td><td>Yeni döngüde <code>regex.lastIndex = 0</code></td></tr><tr><td><code>replace()</code> içinde ham kullanıcı girdisi</td><td><code>$</code> ve <code>\</code> özel anlam taşır</td><td>İşlevsel replacement veya kaçış</td></tr><tr><td><code>.</code> ile her şeyi sanmak</td><td>Varsayılan olarak satır sonunu kapsamaz</td><td><code>s</code> bayrağı veya açık karakter sınıfı</td></tr><tr><td><code>\w</code> ile Türkçe harfleri aramak</td><td>JS'te <code>\w</code> ASCII'dir</td><td><code>u</code> bayrağıyla <code>\p{L}</code></td></tr><tr><td>Regex ile her şeyi doğrulamak</td><td>Email teslimi/IDN/iş kuralı gibi sınırlar var</td><td>Regex'i ön kontrol olarak kullan</td></tr><tr><td>Dize içinde kaçışı unutmak</td><td><code>"\d"</code> beklenen deseni vermez</td><td>Regex literal'i veya <code>new RegExp("\\d")</code></td></tr></tbody></table>
 
 #### 9. ReDoS Kırmızı Bayrakları
 

@@ -268,17 +268,7 @@ Bu ifadeleri JavaScript flavor seçili [regex101](https://regex101.com/?flavor=j
 
 Deneyebileceğin ifadeler:
 
-| İfade        |
-| ------------ |
-| `[a-z]?`     |
-| `[a-z]*`     |
-| `[a-z]+`     |
-| `[a-z]{3}`   |
-| `[a-z]{3,}`  |
-| `[a-z]{3,6}` |
-| `ab*c`       |
-| `ab+c`       |
-| `(ab){3}`    |
+<table data-search="false"><thead><tr><th>İfade</th></tr></thead><tbody><tr><td><code>[a-z]?</code></td></tr><tr><td><code>[a-z]*</code></td></tr><tr><td><code>[a-z]+</code></td></tr><tr><td><code>[a-z]{3}</code></td></tr><tr><td><code>[a-z]{3,}</code></td></tr><tr><td><code>[a-z]{3,6}</code></td></tr><tr><td><code>ab*c</code></td></tr><tr><td><code>ab+c</code></td></tr><tr><td><code>(ab){3}</code></td></tr></tbody></table>
 
 {% hint style="info" %}
 Simülatör JavaScript regex motorunu kullanır ve tam metin eşleşmesi yapar; temel quantifier kuralları diller arasında ortaktır.

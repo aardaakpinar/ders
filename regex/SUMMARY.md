@@ -42,4 +42,12 @@
 * [B: Tarif defteri](ek/tarif-defteri.md)
 * [C: Alıştırmalar](ek/alistirmalar.md)
 * [D: Araçlar ve motor farkları](ek/araclar-ve-motor-farklari.md)
-* [E: Diğer motorlar ve diller](ek/diger-motorlar-ve-diller.md)
+
+## Diğer motorlar ve diller
+
+* [Genel bakış](diger-motorlar-ve-diller/genel-bakis.md)
+* [Python `re`](diger-motorlar-ve-diller/python-re.md)
+* [.NET Regex](diger-motorlar-ve-diller/dotnet-regex.md)
+* [RE2 ve Go `regexp`](diger-motorlar-ve-diller/re2-ve-go.md)
+* [PCRE2](diger-motorlar-ve-diller/pcre2.md)
+* [Rust `regex`](diger-motorlar-ve-diller/rust-regex.md)

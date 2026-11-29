@@ -82,19 +82,8 @@ console.log(p.test("girdi 2026-11-29")); // false — anchor'lar tam eşleşme i
 RE2 backtracking yapmadığı için hızlı ve öngörülebilirdir; karşılığında backreference ve lookaround gibi yapıları desteklemez. Java ve PCRE2 ifade gücü bakımından zengindir, fakat kötü yazılmış bir desen üstel zaman tüketebilir. JavaScript motoru da backtracking kullandığı için aynı risk taşır; bu [redos](../ileri/redos.md) sayfasında ele alınır.
 {% endhint %}
 
-Tablodaki sütunlar genel davranışı özetler. Bayraklar, motor sürümü ve derleme seçenekleri sonuçları değiştirebilir; bu nedenle taşınabilirlik iddiası için hedef motor üzerinde test yapılmalıdır. JS'ye özgü sınırlar [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında, Java'ya özgü yapılar [java-ozel-yapilar.md](../java/java-ozel-yapilar.md) sayfasındadır. Python, .NET, RE2/Go, PCRE2 ve Rust için [diğer motorlar ve diller](./diger-motorlar-ve-diller.md) sayfasına bakılabilir.
+Tablodaki sütunlar genel davranışı özetler. Bayraklar, motor sürümü ve derleme seçenekleri sonuçları değiştirebilir; bu nedenle taşınabilirlik iddiası için hedef motor üzerinde test yapılmalıdır. JS'ye özgü sınırlar [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında, Java'ya özgü yapılar [java-ozel-yapilar.md](../java/java-ozel-yapilar.md) sayfasındadır. Python, .NET, RE2/Go, PCRE2 ve Rust için [diğer motorlar ve diller](../diger-motorlar-ve-diller/genel-bakis.md) bölümündeki ayrı sayfalara bakılabilir.
 
 #### 7. Kısa terim sözlüğü
 
-| Terim | Kısa anlamı |
-| ----- | ----------- |
-| Anchor | Metin içindeki bir konumu kontrol eden öğe (`^`, `$`, `\b`). |
-| Assertion (iddia) | Bir konumda koşul sınayan yapı; anchor'lar ve lookaround'lar bu sınıfa girer. |
-| Capture group | Eşleşen parçayı `m[1]` veya `m.groups.ad` ile sonradan okumak için saklayan `(...)` yapısı. |
-| Backtracking | Seçilen yol başarısız olunca önceki karara dönüp başka bir olasılığı denemek. |
-| Catastrophic backtracking | Belirsiz ve iç içe quantifier'ların üstel sayıda olasılık denemesi. |
-| Flag | Motorun eşleşme kurallarını değiştiren seçenek (`g`, `i`, `m`, `s`, `u`, `y`). |
-| Greedy | Mümkün olduğunca fazla karakter tüketmeye çalışan quantifier. |
-| Lazy | Mümkün olduğunca az karakter tüketip gerektiğinde tüketimi artıran quantifier. |
-| Possessive | Mümkün olduğunca fazla tüketip tüketilenleri geri bırakmayan quantifier; JS'te yoktur. |
-| Zero-width | Hiç karakter tüketmeyen; yalnızca konum veya koşul kontrol eden yapı. |
+<table data-search="false"><thead><tr><th>Terim</th><th>Kısa anlamı</th></tr></thead><tbody><tr><td>Anchor</td><td>Metin içindeki bir konumu kontrol eden öğe (<code>^</code>, <code>$</code>, <code>\b</code>).</td></tr><tr><td>Assertion (iddia)</td><td>Bir konumda koşul sınayan yapı; anchor'lar ve lookaround'lar bu sınıfa girer.</td></tr><tr><td>Capture group</td><td>Eşleşen parçayı <code>m[1]</code> veya <code>m.groups.ad</code> ile sonradan okumak için saklayan <code>(...)</code> yapısı.</td></tr><tr><td>Backtracking</td><td>Seçilen yol başarısız olunca önceki karara dönüp başka bir olasılığı denemek.</td></tr><tr><td>Catastrophic backtracking</td><td>Belirsiz ve iç içe quantifier'ların üstel sayıda olasılık denemesi.</td></tr><tr><td>Flag</td><td>Motorun eşleşme kurallarını değiştiren seçenek (<code>g</code>, <code>i</code>, <code>m</code>, <code>s</code>, <code>u</code>, <code>y</code>).</td></tr><tr><td>Greedy</td><td>Mümkün olduğunca fazla karakter tüketmeye çalışan quantifier.</td></tr><tr><td>Lazy</td><td>Mümkün olduğunca az karakter tüketip gerektiğinde tüketimi artıran quantifier.</td></tr><tr><td>Possessive</td><td>Mümkün olduğunca fazla tüketip tüketilenleri geri bırakmayan quantifier; JS'te yoktur.</td></tr><tr><td>Zero-width</td><td>Hiç karakter tüketmeyen; yalnızca konum veya koşul kontrol eden yapı.</td></tr></tbody></table>

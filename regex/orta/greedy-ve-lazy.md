@@ -166,16 +166,7 @@ Input olarak `aaaa` verildiğinde motor `a` karakterlerini farklı şekillerde g
 
 Aynı dört karakterin olası gruplandırmaları:
 
-| # | Gruplandırma        |
-| - | ------------------- |
-| 1 | `aaaa`              |
-| 2 | `a` `aaa`           |
-| 3 | `aa` `aa`           |
-| 4 | `aaa` `a`           |
-| 5 | `a` `a` `aa`        |
-| 6 | `a` `aa` `a`        |
-| 7 | `aa` `a` `a`        |
-| 8 | `a` `a` `a` `a`     |
+<table data-search="false"><thead><tr><th>#</th><th>Gruplandırma</th></tr></thead><tbody><tr><td>1</td><td><code>aaaa</code></td></tr><tr><td>2</td><td><code>a</code> <code>aaa</code></td></tr><tr><td>3</td><td><code>aa</code> <code>aa</code></td></tr><tr><td>4</td><td><code>aaa</code> <code>a</code></td></tr><tr><td>5</td><td><code>a</code> <code>a</code> <code>aa</code></td></tr><tr><td>6</td><td><code>a</code> <code>aa</code> <code>a</code></td></tr><tr><td>7</td><td><code>aa</code> <code>a</code> <code>a</code></td></tr><tr><td>8</td><td><code>a</code> <code>a</code> <code>a</code> <code>a</code></td></tr></tbody></table>
 
 Olası gruplandırma: **8**
 

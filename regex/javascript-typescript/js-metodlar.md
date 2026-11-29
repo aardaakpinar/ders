@@ -8,16 +8,7 @@ Ortak regex sözdizimi [ortak çekirdekte](../README.md), Java API'si [Java'da p
 
 #### 1. Metotların haritası
 
-| Metot | Nerede? | Dönüş | Ne için? |
-| ----- | ------- | ----- | -------- |
-| `test()` | `RegExp` | `boolean` | Format doğrulama |
-| `exec()` | `RegExp` | dizi veya `null` | Ayrıntılı eşleşme, gruplar, indeksler |
-| `match()` | `String` | dizi veya `null` | İlk eşleşme veya tüm eşleşmeler |
-| `matchAll()` | `String` | iterator | Tüm eşleşmeler + gruplar + indeksler |
-| `replace()` | `String` | yeni metin | İlk eşleşmeyi değiştirme |
-| `replaceAll()` | `String` | yeni metin | Tüm eşleşmeleri değiştirme |
-| `search()` | `String` | index veya `-1` | İlk eşleşmenin konumu |
-| `split()` | `String` | dizi | Metni desenle bölme |
+<table data-search="false"><thead><tr><th>Metot</th><th>Nerede?</th><th>Dönüş</th><th>Ne için?</th></tr></thead><tbody><tr><td><code>test()</code></td><td><code>RegExp</code></td><td><code>boolean</code></td><td>Format doğrulama</td></tr><tr><td><code>exec()</code></td><td><code>RegExp</code></td><td>dizi veya <code>null</code></td><td>Ayrıntılı eşleşme, gruplar, indeksler</td></tr><tr><td><code>match()</code></td><td><code>String</code></td><td>dizi veya <code>null</code></td><td>İlk eşleşme veya tüm eşleşmeler</td></tr><tr><td><code>matchAll()</code></td><td><code>String</code></td><td>iterator</td><td>Tüm eşleşmeler + gruplar + indeksler</td></tr><tr><td><code>replace()</code></td><td><code>String</code></td><td>yeni metin</td><td>İlk eşleşmeyi değiştirme</td></tr><tr><td><code>replaceAll()</code></td><td><code>String</code></td><td>yeni metin</td><td>Tüm eşleşmeleri değiştirme</td></tr><tr><td><code>search()</code></td><td><code>String</code></td><td>index veya <code>-1</code></td><td>İlk eşleşmenin konumu</td></tr><tr><td><code>split()</code></td><td><code>String</code></td><td>dizi</td><td>Metni desenle bölme</td></tr></tbody></table>
 
 #### 2. `test()` — hızlı doğrulama
 

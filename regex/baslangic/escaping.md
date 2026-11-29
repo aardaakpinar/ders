@@ -12,19 +12,7 @@ Regex içerisinde bazı karakterler doğrudan kendilerini temsil etmez. Bunun ye
 
 Bu karakterlere **Metacharacters** denir.
 
-| Karakter | Regex içerisindeki görevi                                     |
-| -------- | ------------------------------------------------------------- |
-| `.`      | Herhangi bir karakter (varsayılan olarak satır sonları hariç) |
-| `*`      | Sıfır veya daha fazla tekrar                                  |
-| `+`      | Bir veya daha fazla tekrar                                    |
-| `?`      | Opsiyonel öğe ve diğer özel işlemler                          |
-| `^`      | Başlangıç                                                     |
-| `$`      | Bitiş                                                         |
-| `()`     | Gruplama                                                      |
-| `[]`     | Karakter kümesi                                               |
-| `{}`     | Tekrar miktarı                                                |
-| `\|`     | Alternatif                                                    |
-| `\`      | Escape ve özel ifadeler                                       |
+<table data-search="false"><thead><tr><th>Karakter</th><th>Regex içerisindeki görevi</th></tr></thead><tbody><tr><td><code>.</code></td><td>Herhangi bir karakter (varsayılan olarak satır sonları hariç)</td></tr><tr><td><code>*</code></td><td>Sıfır veya daha fazla tekrar</td></tr><tr><td><code>+</code></td><td>Bir veya daha fazla tekrar</td></tr><tr><td><code>?</code></td><td>Opsiyonel öğe ve diğer özel işlemler</td></tr><tr><td><code>^</code></td><td>Başlangıç</td></tr><tr><td><code>$</code></td><td>Bitiş</td></tr><tr><td><code>()</code></td><td>Gruplama</td></tr><tr><td><code>[]</code></td><td>Karakter kümesi</td></tr><tr><td><code>{}</code></td><td>Tekrar miktarı</td></tr><tr><td><code>|</code></td><td>Alternatif</td></tr><tr><td><code>\</code></td><td>Escape ve özel ifadeler</td></tr></tbody></table>
 
 Peki regex motoruna bu karakterlerin özel anlamlarını kullanmak istemediğimizi nasıl söyleriz?
 
@@ -72,20 +60,7 @@ Bu eğitim aracı JavaScript regex motorunu kullanır. Burada görünen temel da
 
 Aynı escaping mantığını diğer metacharacter'lar üzerinde de uygulayabiliriz.
 
-| Normal regex | Escape edilmiş | Eşleşen karakter      |
-| ------------ | -------------- | --------------------- |
-| `.`          | `\.`           | `.`                   |
-| `+`          | `\+`           | `+`                   |
-| `*`          | `\*`           | `*`                   |
-| `?`          | `\?`           | `?`                   |
-| `$`          | `\$`           | `$`                   |
-| `^`          | `\^`           | `^`                   |
-| `(`          | `\(`           | `(`                   |
-| `)`          | `\)`           | `)`                   |
-| `[`          | `\[`           | `[`                   |
-| `]`          | `\]`           | `]`                   |
-| `\|`         | `\\|`          | Alternasyon karakteri |
-| `\`          | `\\`           | `\`                   |
+<table data-search="false"><thead><tr><th>Normal regex</th><th>Escape edilmiş</th><th>Eşleşen karakter</th></tr></thead><tbody><tr><td><code>.</code></td><td><code>\.</code></td><td><code>.</code></td></tr><tr><td><code>+</code></td><td><code>\+</code></td><td><code>+</code></td></tr><tr><td><code>*</code></td><td><code>\*</code></td><td><code>*</code></td></tr><tr><td><code>?</code></td><td><code>\?</code></td><td><code>?</code></td></tr><tr><td><code>$</code></td><td><code>\$</code></td><td><code>$</code></td></tr><tr><td><code>^</code></td><td><code>\^</code></td><td><code>^</code></td></tr><tr><td><code>(</code></td><td><code>\(</code></td><td><code>(</code></td></tr><tr><td><code>)</code></td><td><code>\)</code></td><td><code>)</code></td></tr><tr><td><code>[</code></td><td><code>\[</code></td><td><code>[</code></td></tr><tr><td><code>]</code></td><td><code>\]</code></td><td><code>]</code></td></tr><tr><td><code>|</code></td><td><code>|</code></td><td>Alternasyon karakteri</td></tr><tr><td><code>\</code></td><td><code>\\</code></td><td><code>\</code></td></tr></tbody></table>
 
 Örneğin `a+b` ifadesinde `+`, `a` karakterinin tekrar etmesini sağlar.
 
@@ -101,17 +76,7 @@ Burada önemli bir istisna bulunuyor. Bazı metacharacter'lar köşeli parantez 
 
 Bu karakter kümesi nokta, artı, yıldız veya soru işareti karakterlerinden herhangi birini eşleştirir.
 
-| Karakter | Character Class dışında | Character Class içinde   |
-| -------- | ----------------------- | ------------------------ |
-| `.`      | Herhangi bir karakter   | Normal nokta             |
-| `+`      | Quantifier              | Normal artı              |
-| `*`      | Quantifier              | Normal yıldız            |
-| `?`      | Quantifier              | Normal soru işareti      |
-| `$`      | Bitiş anchor            | Normal dolar işareti     |
-| `-`      | Normal tire             | Aralık belirtebilir      |
-| `^`      | Başlangıç anchor        | Kümenin başında negation |
-| `\`      | Escape                  | Escape                   |
-| `]`      | Genellikle literal      | Küme kapanışı            |
+<table data-search="false"><thead><tr><th>Karakter</th><th>Character Class dışında</th><th>Character Class içinde</th></tr></thead><tbody><tr><td><code>.</code></td><td>Herhangi bir karakter</td><td>Normal nokta</td></tr><tr><td><code>+</code></td><td>Quantifier</td><td>Normal artı</td></tr><tr><td><code>*</code></td><td>Quantifier</td><td>Normal yıldız</td></tr><tr><td><code>?</code></td><td>Quantifier</td><td>Normal soru işareti</td></tr><tr><td><code>$</code></td><td>Bitiş anchor</td><td>Normal dolar işareti</td></tr><tr><td><code>-</code></td><td>Normal tire</td><td>Aralık belirtebilir</td></tr><tr><td><code>^</code></td><td>Başlangıç anchor</td><td>Kümenin başında negation</td></tr><tr><td><code>\</code></td><td>Escape</td><td>Escape</td></tr><tr><td><code>]</code></td><td>Genellikle literal</td><td>Küme kapanışı</td></tr></tbody></table>
 
 {% hint style="info" %}
 Bazı motorlar karakter kümeleri içinde ek işlemler de tanımlar. Motorlar arası farklar için [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasına bakabilirsin.
