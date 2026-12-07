@@ -33,9 +33,9 @@ Console.WriteLine(Regex.Match("<abc<mno>", desen).Success);      // False
 | `RegexOptions.NonBacktracking` | .NET 7+; geri izleme yerine doğrusal zamanlı eşleşme |
 | `new Regex(desen, seçenek, TimeSpan)` | Uzun girdilerde çalışma süresini sınırlar |
 
-{% hint style="info" %}
-`NonBacktracking` seçeneği backreference ve lookaround gibi yapıları desteklemez. Bu seçenek açıkken derlenmeyen desenler, geri izlemeli modda çalışır.
-{% endhint %}
+> **Bilgi**
+>
+> `NonBacktracking` seçeneği backreference ve lookaround gibi yapıları desteklemez. Bu seçenek açıkken derlenmeyen desenler, geri izlemeli modda çalışır.
 
 #### 4. Unicode ve diğer yapılar
 

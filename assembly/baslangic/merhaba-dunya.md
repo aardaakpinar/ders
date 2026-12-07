@@ -48,7 +48,17 @@ echo $?         # 0
 
 #### Satır satır açıklama
 
-<table data-search="false"><thead><tr><th>Satır</th><th>Anlamı</th></tr></thead><tbody><tr><td><code>section .data</code></td><td>Başlangıç değeri olan verilerin bölümü (Bölüm 5)</td></tr><tr><td><code>mesaj db "..."</code></td><td><code>mesaj</code> etiketiyle bayt dizisi tanımlar. Etiket, verinin <strong>adresi</strong>dir</td></tr><tr><td><code>10</code></td><td>ASCII satır sonu karakteri (<code>\n</code>)</td></tr><tr><td><code>uzunluk equ $ - mesaj</code></td><td><code>$</code> şu anki adrestir. Şimdiki adres eksi <code>mesaj</code>'ın başlangıç adresi, mesajın uzunluğunu verir. <code>equ</code> bunu <strong>derleme anında hesaplanan sabit</strong> yapar</td></tr><tr><td><code>mov rax, 1</code></td><td>write sistem çağrısı numarası</td></tr><tr><td><code>mov rdi, 1</code></td><td>fd 1 = ekran</td></tr><tr><td><code>mov rsi, mesaj</code></td><td><strong>adres</strong> (köşeli parantez yok!). <code>[mesaj]</code> yazsaydın verinin kendisini (ilk 8 baytı) taşırdın</td></tr><tr><td><code>mov rdx, uzunluk</code></td><td>kaç bayt yazılsın</td></tr><tr><td><code>xor rdi, rdi</code></td><td><code>rdi = 0</code>. Bir register'ı kendisiyle XOR'lamak sıfırlar (Bölüm 12'de ayrıntısı)</td></tr></tbody></table>
+| Satır | Anlamı |
+| --- | --- |
+| `section .data` | Başlangıç değeri olan verilerin bölümü (Bölüm 5) |
+| `mesaj db "..."` | `mesaj` etiketiyle bayt dizisi tanımlar. Etiket, verinin **adresi**dir |
+| `10` | ASCII satır sonu karakteri (`\n`) |
+| `uzunluk equ $ - mesaj` | `$` şu anki adrestir. Şimdiki adres eksi `mesaj`'ın başlangıç adresi, mesajın uzunluğunu verir. `equ` bunu **derleme anında hesaplanan sabit** yapar |
+| `mov rax, 1` | write sistem çağrısı numarası |
+| `mov rdi, 1` | fd 1 = ekran |
+| `mov rsi, mesaj` | **adres** (köşeli parantez yok!). `[mesaj]` yazsaydın verinin kendisini (ilk 8 baytı) taşırdın |
+| `mov rdx, uzunluk` | kaç bayt yazılsın |
+| `xor rdi, rdi` | `rdi = 0`. Bir register'ı kendisiyle XOR'lamak sıfırlar (Bölüm 12'de ayrıntısı) |
 
 > **Not:** `ü` gibi Türkçe karakterler UTF-8'de 2 bayt yer kaplar. `uzunluk equ $ - mesaj` bayt sayar, bu yüzden uzunluk otomatik doğru çıkar. Elle sayıp yazsaydın hata yapardın.
 
@@ -145,4 +155,3 @@ Dikkat edilecek noktalar:
 4. `fd = 2` ile stderr'e mesaj yazdır. `./program 2>/dev/null` ile mesajın gizlendiğini doğrula.
 5. `strace` ile ismi soran programın sistem çağrılarını izle. `read`'in `rax`'te döndürdüğü sayıyı yorumla.
 6. `objdump -d -M intel merhaba` çıktısında `mov rsi, mesaj` satırının nasıl göründüğüne bak. `mesaj`'ın adresi sayı olarak yazılmış mı?
-

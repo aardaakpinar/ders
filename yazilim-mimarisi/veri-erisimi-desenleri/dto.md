@@ -10,27 +10,17 @@ Entity'yi doğrudan dışarı açarsak iç yapı ve hassas alanlar (parola özet
 
 DTO yalnızca veri taşır. İş mantığı içermez. Dönüştürme (mapping) sınırda yapılır:
 
-{% stepper %}
-{% step %}
-## Domain nesnesi alınır
-{% endstep %}
+### 1. Domain nesnesi alınır
 
-{% step %}
-## Gerekli alanlar DTO'ya kopyalanır
-{% endstep %}
+### 2. Gerekli alanlar DTO'ya kopyalanır
 
-{% step %}
-## DTO dışarıya döner
+### 3. DTO dışarıya döner
 
 API yanıtı olarak döner.
-{% endstep %}
 
-{% step %}
-## Gelen istek DTO olarak alınır
+### 4. Gelen istek DTO olarak alınır
 
 Önce DTO alınır, doğrulanır ve domain nesnesine çevrilir.
-{% endstep %}
-{% endstepper %}
 
 Her kullanım senaryosu için ayrı DTO tasarlamak (liste görünümü, detay görünümü) gereksiz veri taşımayı önler.
 

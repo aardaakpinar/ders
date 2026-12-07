@@ -35,4 +35,3 @@ Bu dersi bitirdiysen temel x64 assembly'yi biliyorsun. Buradan sonra:
 * **İşletim sistemi geliştirme:** 16 bit real mode → 32 bit protected mode → 64 bit long mode geçişi, bootloader yazmak.
 * **Optimizasyon:** Intel/AMD işlemci mimarisi, pipeline, cache, AVX ile vektörleştirme.
 * **Diğer mimariler:** ARM64 (Apple Silicon, Raspberry Pi) ve RISC-V, benzer mantık, farklı komutlar.
-

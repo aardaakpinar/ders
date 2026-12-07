@@ -13,9 +13,9 @@ Parantezler, birden fazla regex öğesini tek bir grup haline getirir.
 | `abc+`   | `a` `b` `c` `+`  | `c`           | `abccc`       |
 | `(abc)+` | `(abc)` `+`      | `abc`         | `abcabcabc`   |
 
-{% hint style="info" %}
-Parantez kullanarak quantifier'ın etki alanını değiştirmiş olduk.
-{% endhint %}
+> **Bilgi**
+>
+> Parantez kullanarak quantifier'ın etki alanını değiştirmiş olduk.
 
 | Input       | `abc+` | `(abc)+` |
 | ----------- | ------ | -------- |
@@ -69,9 +69,9 @@ $$
 | `[catdog]`  | Küme içerisindeki herhangi bir karakter |
 | `cat\|dog`  | cat veya dog kelimesi                   |
 
-{% hint style="warning" %}
-Character Class tek karakter üzerinde çalışırken Alternation birden fazla karakterden oluşan ifadeler arasında da seçim yapabilir.
-{% endhint %}
+> **Uyarı**
+>
+> Character Class tek karakter üzerinde çalışırken Alternation birden fazla karakterden oluşan ifadeler arasında da seçim yapabilir.
 
 #### 3. Grouping ve Alternation birlikte
 
@@ -106,9 +106,9 @@ anlamına gelir.
 | Regex Pattern  | `ab\|cd` / `a(b\|c)d`   |
 | Hazır girdiler | `abcd`, `abd`, `acd`    |
 
-{% hint style="info" %}
-Bu eğitim aracı JavaScript regex motorunu kullanır. `ab|cd` ve `a(b|c)d` ifadelerini hazır girdilerle deneyerek alternasyonun hangi bölgeyi kapsadığını görebilirsin.
-{% endhint %}
+> **Bilgi**
+>
+> Bu eğitim aracı JavaScript regex motorunu kullanır. `ab|cd` ve `a(b|c)d` ifadelerini hazır girdilerle deneyerek alternasyonun hangi bölgeyi kapsadığını görebilirsin.
 
 #### 4. Capturing Group — Yakalama grubu
 
@@ -143,15 +143,15 @@ console.log(match[3]); // 28
 | `match[2]` | `11`         | İkinci yakalama grubu  |
 | `match[3]` | `28`         | Üçüncü yakalama grubu  |
 
-{% hint style="info" %}
-Grupların numaraları açılış parantezlerinin soldan sağa sırasına göre belirlenir.
-{% endhint %}
+> **Bilgi**
+>
+> Grupların numaraları açılış parantezlerinin soldan sağa sırasına göre belirlenir.
 
 Bu özellik özellikle log parsing, email parsing ve veri çıkarma işlemlerinde oldukça kullanışlıdır.
 
-{% hint style="warning" %}
-Yukarıdaki regex yalnızca tarih formatını kontrol eder; örneğin şubat ayının kaç gün olduğunu doğrulamaz.
-{% endhint %}
+> **Uyarı**
+>
+> Yukarıdaki regex yalnızca tarih formatını kontrol eder; örneğin şubat ayının kaç gün olduğunu doğrulamaz.
 
 #### 5. Non-Capturing Group — `(?:...)`
 
@@ -183,13 +183,13 @@ Input : 2026-11-28
 
 Yakalama grubu sayısı: **2**
 
-{% hint style="warning" %}
-İlk grup yakalanmadığında diğer grupların numaralarının değiştiğine dikkat et.
-{% endhint %}
+> **Uyarı**
+>
+> İlk grup yakalanmadığında diğer grupların numaralarının değiştiğine dikkat et.
 
-{% hint style="info" %}
-Sadece validation yapıyorsak ve grup içerisindeki veriye daha sonra ihtiyacımız yoksa Non-Capturing Group tercih edebiliriz.
-{% endhint %}
+> **Bilgi**
+>
+> Sadece validation yapıyorsak ve grup içerisindeki veriye daha sonra ihtiyacımız yoksa Non-Capturing Group tercih edebiliriz.
 
 #### 6. Named Capturing Group — İsimlendirilmiş grup
 
@@ -213,9 +213,9 @@ console.log(match.groups.year); // 2026
 | Okunabilirlik | Normal       | Daha açıklayıcı     |
 | Veri çıkarma  | Evet         | Evet                |
 
-{% hint style="info" %}
-Aynı `(?<name>...)` gösterimi Java'da da kullanılır. Java tarafındaki ayrıntılar için [Java'da özel yapılar](../java/java-ozel-yapilar.md), JavaScript tarafındaki erişim ve destek ayrıntıları için [JavaScript named gruplar](../javascript-typescript/js-named-gruplar.md) sayfasına bakabilirsin.
-{% endhint %}
+> **Bilgi**
+>
+> Aynı `(?<name>...)` gösterimi Java'da da kullanılır. Java tarafındaki ayrıntılar için [Java'da özel yapılar](../java/java-ozel-yapilar.md), JavaScript tarafındaki erişim ve destek ayrıntıları için [JavaScript named gruplar](../javascript-typescript/js-named-gruplar.md) sayfasına bakabilirsin.
 
 #### 7. Email formatı problemine dönelim
 
@@ -246,9 +246,9 @@ $$
 LocalPart=Segment\cdot(Nokta\cdot Segment)^{*}
 $$
 
-{% hint style="info" %}
-Bu, henüz bir regex ifadesi değil; oluşturacağımız desenin matematiksel modelidir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu, henüz bir regex ifadesi değil; oluşturacağımız desenin matematiksel modelidir.
 
 | Local Part       | Sonuç    | Sebep                           |
 | ---------------- | -------- | ------------------------------- |
@@ -272,9 +272,9 @@ $$
 
 Gördüğün gibi karmaşık bir doğrulama problemini daha küçük kurallara bölerek çözebiliyoruz.
 
-{% hint style="warning" %}
-Ancak bu yapıyı kullanabilmek için regex içerisinde noktayı gerçek nokta karakteri olarak nasıl ifade edeceğimizi öğrenmemiz gerekiyor. Çünkü `.` regex içerisinde özel bir anlama sahiptir.
-{% endhint %}
+> **Uyarı**
+>
+> Ancak bu yapıyı kullanabilmek için regex içerisinde noktayı gerçek nokta karakteri olarak nasıl ifade edeceğimizi öğrenmemiz gerekiyor. Çünkü `.` regex içerisinde özel bir anlama sahiptir.
 
 #### Alıştırmalar
 

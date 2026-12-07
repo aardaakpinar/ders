@@ -24,9 +24,9 @@ Recursion `(?R)` iç içe yapıları tarif etmede kullanılır; fakat kötü sı
 
 PCRE2 geri izlemeli olduğu için [ReDoS](../ileri/redos.md) riski taşır. `pcre2_set_match_limit` ve `pcre2_set_depth_limit` ile deneme sayısı ve derinlik sınırlandırılabilir. JIT derlemesi hız kazandırır; JIT yığın sınırı da ayrıca ayarlanır.
 
-{% hint style="warning" %}
-`(*SKIP)(*F)` ve `\K` gibi yapılar motor özelliğidir; JavaScript'e veya Java'ya doğrudan taşınamaz. Taşınabilirlik için hedef motor üzerinde yeniden test yapılmalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> `(*SKIP)(*F)` ve `\K` gibi yapılar motor özelliğidir; JavaScript'e veya Java'ya doğrudan taşınamaz. Taşınabilirlik için hedef motor üzerinde yeniden test yapılmalıdır.
 
 #### 3. Diğer motorlarla karşılaştırma
 

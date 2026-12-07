@@ -10,37 +10,25 @@ Birçok bileşen aynı veriyi paylaştığında, bu veriyi bileşenler arasında
 
 Dört parça vardır: **Action** (ne oldu), **Reducer** (durumu nasıl değiştirir), **Store** (durumun kendisi), **View** (durumu okur ve action gönderir).
 
-{% stepper %}
-{% step %}
-## Kullanıcı eylemi
+### 1. Kullanıcı eylemi
 
 Kullanıcı bir eylem yapar, bileşen `dispatch(action)` çağırır.
-{% endstep %}
 
-{% step %}
-## Action reducer'a iletilir
+### 2. Action reducer'a iletilir
 
 Store, action'ı reducer'a verir.
-{% endstep %}
 
-{% step %}
-## Yeni durum üretilir
+### 3. Yeni durum üretilir
 
 Reducer, eski durumdan yeni bir durum üretir (saf fonksiyon).
-{% endstep %}
 
-{% step %}
-## Store güncellenir
+### 4. Store güncellenir
 
 Store yeni durumu saklar ve abonelere bildirir.
-{% endstep %}
 
-{% step %}
-## Bileşenler yeniden çizilir
+### 5. Bileşenler yeniden çizilir
 
 Bileşenler yeni durumu okuyup yeniden çizilir.
-{% endstep %}
-{% endstepper %}
 
 Yan etkiler (ağ çağrısı) reducer içinde değil, ayrı bir katmanda (thunk, saga, middleware) yönetilir.
 
@@ -60,7 +48,6 @@ View --> Action --> Reducer --> Store --> View
 
 ## Kod örneği
 
-{% code title="Kodu göster: JavaScript" expandable="true" %}
 ```js
 import { configureStore, createSlice } from "@reduxjs/toolkit";
 
@@ -80,7 +67,6 @@ export const store = configureStore({ reducer: { cart: cartSlice.reducer } });
 
 store.dispatch(added({ id: 1, name: "Kalem" }));
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

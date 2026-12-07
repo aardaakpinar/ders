@@ -2,9 +2,9 @@
 
 Bu sayfa, sık karşılaşılan doğrulama ve metin çıkarma ihtiyaçları için hazır regex desenleri sunar. Her tarif bir başlangıç noktasıdır; desen, uygulamanın kabul ettiği veri aralığına ve hedef motora göre uyarlanmalıdır. Ortak çekirdekteki örnekler JavaScript regex literal'leri ve `test()`, `match()`, `matchAll()`, `replace()` gibi metotlarla gösterilir.
 
-{% hint style="info" %}
-Ham desenler `text` bloklarında, çalıştırılabilir örnekler `javascript` bloklarında verilir. Literal içinde `/^\d+$/` yazılır; `new RegExp("^\\d+$")` aynı desendir, çünkü dize içinde ters eğik çizgi iki kez yazılır. Dinamik desen oluşturma ayrıntıları [js-dinamik-pattern.md](../javascript-typescript/js-dinamik-pattern.md) sayfasındadır; bayraklar için [js-flagler.md](../javascript-typescript/js-flagler.md) bölümüne bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> Ham desenler `text` bloklarında, çalıştırılabilir örnekler `javascript` bloklarında verilir. Literal içinde `/^\d+$/` yazılır; `new RegExp("^\\d+$")` aynı desendir, çünkü dize içinde ters eğik çizgi iki kez yazılır. Dinamik desen oluşturma ayrıntıları [js-dinamik-pattern.md](../javascript-typescript/js-dinamik-pattern.md) sayfasındadır; bayraklar için [js-flagler.md](../javascript-typescript/js-flagler.md) bölümüne bakılabilir.
 
 #### 1. Telefon numarası
 
@@ -27,9 +27,9 @@ telefon.test("5321234567");     // true
 telefon.test("123 45 67");      // false
 ```
 
-{% hint style="warning" %}
-Telefon biçimleri ülkeye ve operatöre göre değişir; yukarıdaki desen yalnızca Türkiye cep telefonu örneğidir. Genel amaçlı karşılaştırma için `^\+[1-9]\d{1,14}$` (E.164 çerçevesi) daha uygun bir başlangıçtır. Önek listelerini regex'e gömmek aşırı doğrulamaya yol açar; numarayı tek bir biçime normalize etmek ve güncel operatör kurallarını ayrı bir veri kaynağında tutmak daha sürdürülebilirdir.
-{% endhint %}
+> **Uyarı**
+>
+> Telefon biçimleri ülkeye ve operatöre göre değişir; yukarıdaki desen yalnızca Türkiye cep telefonu örneğidir. Genel amaçlı karşılaştırma için `^\+[1-9]\d{1,14}$` (E.164 çerçevesi) daha uygun bir başlangıçtır. Önek listelerini regex'e gömmek aşırı doğrulamaya yol açar; numarayı tek bir biçime normalize etmek ve güncel operatör kurallarını ayrı bir veri kaynağında tutmak daha sürdürülebilirdir.
 
 #### 2. URL
 
@@ -52,9 +52,9 @@ url.test("https://example.com/docs?q=1"); // true
 url.test("ftp://example.com");            // false
 ```
 
-{% hint style="warning" %}
-Bu desen kullanıcı bilgisi, port, `fragment`, IPv6 host ve punycode gibi meşru URL parçalarını reddedebilir; buna karşılık bazı geçersiz dizileri kabul edebilir. Tam RFC 3986 doğrulaması regex ile zordur. Uygulamada `new URL(...)` gibi yapılandırılmış bir ayrıştırıcı kullanmak, regex'i yalnızca ön filtre olarak tutmak daha güvenlidir.
-{% endhint %}
+> **Uyarı**
+>
+> Bu desen kullanıcı bilgisi, port, `fragment`, IPv6 host ve punycode gibi meşru URL parçalarını reddedebilir; buna karşılık bazı geçersiz dizileri kabul edebilir. Tam RFC 3986 doğrulaması regex ile zordur. Uygulamada `new URL(...)` gibi yapılandırılmış bir ayrıştırıcı kullanmak, regex'i yalnızca ön filtre olarak tutmak daha güvenlidir.
 
 #### 3. IPv4 adresi
 
@@ -86,13 +86,13 @@ ipv4.test("192.168.1.24"); // true
 ipv4.test("256.1.1.1");    // false
 ```
 
-{% hint style="danger" %}
-Sınır uyarısı: Desen tam eşleşme için tasarlanmıştır. Metin içinde `match()` ile veya `g` bayrağıyla aranırsa `999.1.1.1` girdisinin içindeki `9.1.1.1` alt dizisi yanlış eşleşebilir. JavaScript'te `\w` varsayılan olarak ASCII'ye bağlıdır ve `u` bayrağı bunu değiştirmez; Unicode harfler için `u` ile `\p{L}` kullanılır. Ayrıca JS'te `\A` ve `\z` yoktur; kesin sınır için `^...$` ya da `(?<![\d.])` / `(?![\d.])` kullanılmalıdır. Bayrakların etkisi için [js-flagler.md](../javascript-typescript/js-flagler.md) sayfasına bakılmalıdır.
-{% endhint %}
+> **Dikkat**
+>
+> Sınır uyarısı: Desen tam eşleşme için tasarlanmıştır. Metin içinde `match()` ile veya `g` bayrağıyla aranırsa `999.1.1.1` girdisinin içindeki `9.1.1.1` alt dizisi yanlış eşleşebilir. JavaScript'te `\w` varsayılan olarak ASCII'ye bağlıdır ve `u` bayrağı bunu değiştirmez; Unicode harfler için `u` ile `\p{L}` kullanılır. Ayrıca JS'te `\A` ve `\z` yoktur; kesin sınır için `^...$` ya da `(?<![\d.])` / `(?![\d.])` kullanılmalıdır. Bayrakların etkisi için [js-flagler.md](../javascript-typescript/js-flagler.md) sayfasına bakılmalıdır.
 
-{% hint style="warning" %}
-Aşırı doğrulama: Bu desen `010.0.0.1` gibi öndeki sıfırlı gösterimleri reddeder. Bazı sistemler bunu geçerli sayar; gereksinim net değilse oktetleri sayıya çevirip aralığı kod tarafında kontrol etmek daha esnektir.
-{% endhint %}
+> **Uyarı**
+>
+> Aşırı doğrulama: Bu desen `010.0.0.1` gibi öndeki sıfırlı gösterimleri reddeder. Bazı sistemler bunu geçerli sayar; gereksinim net değilse oktetleri sayıya çevirip aralığı kod tarafında kontrol etmek daha esnektir.
 
 #### 4. ISO tarih — `yyyy-MM-dd`
 
@@ -125,9 +125,9 @@ gecerliTarih("2026-11-29"); // true
 gecerliTarih("2026-02-31"); // false
 ```
 
-{% hint style="warning" %}
-Desen yalnızca **temel aralık doğrulaması** yapar: artık yılları, ayların farklı uzunluklarını ve saat dilimlerini bilmez. `2026-02-31` desenden geçer. Biçim kontrolünden sonra takvim doğrulaması yapılmalıdır; regex'i daha da karmaşıklaştırmak okunabilirliği azaltır.
-{% endhint %}
+> **Uyarı**
+>
+> Desen yalnızca **temel aralık doğrulaması** yapar: artık yılları, ayların farklı uzunluklarını ve saat dilimlerini bilmez. `2026-02-31` desenden geçer. Biçim kontrolünden sonra takvim doğrulaması yapılmalıdır; regex'i daha da karmaşıklaştırmak okunabilirliği azaltır.
 
 #### 5. Hex renk kodu
 
@@ -145,9 +145,9 @@ hexRenk.test("#fff");    // true
 hexRenk.test("#12x45y"); // false
 ```
 
-{% hint style="warning" %}
-`match()` ile ve anchors olmadan kullanılırsa `#1234567` girdisinde `#123` gibi kısmi bir eşleşme oluşabilir; alternatiflerin sırasını değiştirmek tek başına çözüm değildir. Ayrıca `#RGBA` ve `#RRGGBBAA` gibi alfa kanallı biçimler bu tarife dahil değildir; tasarım bunları kabul ediyorsa desen genişletilmelidir. Renk değerini kabul edip etmeme kararını regex'e yüklemek, ürün gereksinimi değiştiğinde bakım yükü oluşturur.
-{% endhint %}
+> **Uyarı**
+>
+> `match()` ile ve anchors olmadan kullanılırsa `#1234567` girdisinde `#123` gibi kısmi bir eşleşme oluşabilir; alternatiflerin sırasını değiştirmek tek başına çözüm değildir. Ayrıca `#RGBA` ve `#RRGGBBAA` gibi alfa kanallı biçimler bu tarife dahil değildir; tasarım bunları kabul ediyorsa desen genişletilmelidir. Renk değerini kabul edip etmeme kararını regex'e yüklemek, ürün gereksinimi değiştiğinde bakım yükü oluşturur.
 
 #### 6. Slug
 
@@ -164,9 +164,9 @@ slug.test("js-regex-tarifleri"); // true
 slug.test("-js--regex");        // false
 ```
 
-{% hint style="warning" %}
-Bu tarif yalnızca ASCII slug üretir. Türkçe veya başka dillerdeki başlıklarda `ö`, `ş`, `ğ` gibi harflerin normalize edilmeden korunması gerekiyorsa karakter kümesi genişletilmelidir. Uzunluk sınırı, ayrılmış kelimeler (`admin`, `api`) ve Unicode normalizasyonu ayrı kurallar olarak ele alınmalı; hepsini tek desene sıkıştırmak aşırı doğrulamaya yol açar.
-{% endhint %}
+> **Uyarı**
+>
+> Bu tarif yalnızca ASCII slug üretir. Türkçe veya başka dillerdeki başlıklarda `ö`, `ş`, `ğ` gibi harflerin normalize edilmeden korunması gerekiyorsa karakter kümesi genişletilmelidir. Uzunluk sınırı, ayrılmış kelimeler (`admin`, `api`) ve Unicode normalizasyonu ayrı kurallar olarak ele alınmalı; hepsini tek desene sıkıştırmak aşırı doğrulamaya yol açar.
 
 #### 7. UUID
 
@@ -184,9 +184,9 @@ uuid.test("550e8400-e29b-41d4-a716-446655440000"); // true
 crypto.randomUUID(); // yeni bir v4 UUID üretir
 ```
 
-{% hint style="warning" %}
-Sürüm ve varyant kısıtları, boş UUID (`00000000-0000-0000-0000-000000000000`) ve gelecekteki sürümleri reddeder. Yalnızca metin biçiminin doğruluğu önemliyse `i` bayrağıyla daha gevşek bir desen yeterli olabilir; sürüm bilgisinin iş anlamı varsa kısıtı korumak gerekir. Anlamı yoksa gereksiz sıkılaştırma aşırı doğrulamadır. Java tarafındaki UUID ayrıştırma ve doğrulama yaklaşımı [java-pratik-kullanim.md](../java/java-pratik-kullanim.md) sayfasındadır.
-{% endhint %}
+> **Uyarı**
+>
+> Sürüm ve varyant kısıtları, boş UUID (`00000000-0000-0000-0000-000000000000`) ve gelecekteki sürümleri reddeder. Yalnızca metin biçiminin doğruluğu önemliyse `i` bayrağıyla daha gevşek bir desen yeterli olabilir; sürüm bilgisinin iş anlamı varsa kısıtı korumak gerekir. Anlamı yoksa gereksiz sıkılaştırma aşırı doğrulamadır. Java tarafındaki UUID ayrıştırma ve doğrulama yaklaşımı [java-pratik-kullanim.md](../java/java-pratik-kullanim.md) sayfasındadır.
 
 #### 8. Boşlukları kırpma
 
@@ -203,9 +203,9 @@ girdi.replace(/^\s+|\s+$/g, ""); // "merhaba"
 girdi.trim();                    // aynı sonuç, yerleşik yöntem
 ```
 
-{% hint style="warning" %}
-JavaScript'te `\s` varsayılan olarak Unicode boşluklarını da kapsar (örneğin `\u00A0`); `trim()` benzer biçimde çalışır. `m` bayrağı açılırsa `^` ve `$` her satıra bağlanır ve desen metnin tamamı yerine satırları kırpar; istenen davranış buysa açıkça belirtilmelidir. Metotların ayrıntıları [js-metodlar.md](../javascript-typescript/js-metodlar.md) sayfasındadır.
-{% endhint %}
+> **Uyarı**
+>
+> JavaScript'te `\s` varsayılan olarak Unicode boşluklarını da kapsar (örneğin `\u00A0`); `trim()` benzer biçimde çalışır. `m` bayrağı açılırsa `^` ve `$` her satıra bağlanır ve desen metnin tamamı yerine satırları kırpar; istenen davranış buysa açıkça belirtilmelidir. Metotların ayrıntıları [js-metodlar.md](../javascript-typescript/js-metodlar.md) sayfasındadır.
 
 #### 9. Tam kelime eşleştirme
 
@@ -221,21 +221,21 @@ const kelime = /\b(?:kelime)\b/g;
 "bir kelime ve kelimebilgi".match(kelime); // ["kelime"]
 ```
 
-{% hint style="danger" %}
-Unicode uyarısı: JavaScript'te varsayılan `\w` ASCII harf, rakam ve alt çizgiden oluşur; `u` bayrağı bu tanımı genişletmez. Bu yüzden `kelimeş` içindeki `ş` kelime karakteri sayılmaz ve `\b` orada bir sınır görür; desen istenmeyen eşleşme üretebilir. Unicode harfler için `u` bayrağıyla `\p{L}` kullanan lookaround sınırları daha güvenlidir:
+> **Dikkat**
+>
+> Unicode uyarısı: JavaScript'te varsayılan `\w` ASCII harf, rakam ve alt çizgiden oluşur; `u` bayrağı bu tanımı genişletmez. Bu yüzden `kelimeş` içindeki `ş` kelime karakteri sayılmaz ve `\b` orada bir sınır görür; desen istenmeyen eşleşme üretebilir. Unicode harfler için `u` bayrağıyla `\p{L}` kullanan lookaround sınırları daha güvenlidir:
+>
+> ```javascript
+> const unicodeSinir = /(?<![\p{L}\p{N}_])kelime(?![\p{L}\p{N}_])/gu;
+>
+> "bir kelime ve kelimeş".match(unicodeSinir); // ["kelime"]
+> ```
+>
+> `C++` gibi kelime dışı karakter içeren terimlerde de `\b` yerine lookaround sınırları kullanılır. Ayrıntı için [js-flagler.md](../javascript-typescript/js-flagler.md) ve [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) sayfalarına bakılmalıdır.
 
-```javascript
-const unicodeSinir = /(?<![\p{L}\p{N}_])kelime(?![\p{L}\p{N}_])/gu;
-
-"bir kelime ve kelimeş".match(unicodeSinir); // ["kelime"]
-```
-
-`C++` gibi kelime dışı karakter içeren terimlerde de `\b` yerine lookaround sınırları kullanılır. Ayrıntı için [js-flagler.md](../javascript-typescript/js-flagler.md) ve [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) sayfalarına bakılmalıdır.
-{% endhint %}
-
-{% hint style="warning" %}
-Aşırı doğrulama: Kelime sınırı, aranan terimin kabul edilebilir olup olmadığını söylemez. Örn. `kelime` yerine `kelimeler` de aranacaksa tek bir `\b` deseni her iki durumu karşılamaz; varyantlar ayrıca modellenmelidir.
-{% endhint %}
+> **Uyarı**
+>
+> Aşırı doğrulama: Kelime sınırı, aranan terimin kabul edilebilir olup olmadığını söylemez. Örn. `kelime` yerine `kelimeler` de aranacaksa tek bir `\b` deseni her iki durumu karşılamaz; varyantlar ayrıca modellenmelidir.
 
 #### 10. Çok satırlı log satırı
 
@@ -256,6 +256,6 @@ for (const eslesme of metin.matchAll(satir)) {
 }
 ```
 
-{% hint style="warning" %}
-Log biçimi uygulamadan uygulamaya değişir; yeni bir alan eklenmesi deseni geçersiz kılabilir. Çok satırlı yığın izleri (stack trace) bu tarifle yakalanmaz. Seviye veya kaynak alanını fazla dar tutmak aşırı doğrulamadır; mümkün olduğunda yapılandırılmış (JSON) log üretmek ve regex'i yalnızca metin logları için ön ayrıştırıcı olarak kullanmak daha güvenlidir. İsimli grupların okunması [js-named-gruplar.md](../javascript-typescript/js-named-gruplar.md) sayfasında anlatılır.
-{% endhint %}
+> **Uyarı**
+>
+> Log biçimi uygulamadan uygulamaya değişir; yeni bir alan eklenmesi deseni geçersiz kılabilir. Çok satırlı yığın izleri (stack trace) bu tarifle yakalanmaz. Seviye veya kaynak alanını fazla dar tutmak aşırı doğrulamadır; mümkün olduğunda yapılandırılmış (JSON) log üretmek ve regex'i yalnızca metin logları için ön ayrıştırıcı olarak kullanmak daha güvenlidir. İsimli grupların okunması [js-named-gruplar.md](../javascript-typescript/js-named-gruplar.md) sayfasında anlatılır.

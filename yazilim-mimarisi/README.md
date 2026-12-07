@@ -1,6 +1,6 @@
 # Yazılım mimarisi
 
-Bu doküman, yazılım mimarisinde sık kullanılan 44 desen ve mimari stili sade bir dille anlatır. Her desenin kendi klasörü vardır. Klasörün içindeki `README.md` dosyasında şu başlıklar yer alır:
+Bu doküman, yazılım mimarisinde sık kullanılan 44 desen ve mimari stili sade bir dille anlatır. Her desenin kendi sayfası vardır. Desen sayfasında şu başlıklar yer alır:
 
 * **Problem**
 * **Çözüm ve çalışma mantığı**
@@ -16,9 +16,9 @@ Bu doküman, yazılım mimarisinde sık kullanılan 44 desen ve mimari stili sad
 
 Kod örnekleri TypeScript ve JavaScript ile yazılmıştır. Tip sözleşmesinin önemli olduğu yerlerde TypeScript, dinamik ve kısa örneklerde JavaScript kullanılmıştır.
 
-{% hint style="info" %}
-Kod örnekleri varsayılan olarak gizlidir. Açmak için **“Kodu göster”** başlığına tıklayın. Örnekler fikri göstermek için sadeleştirilmiştir; üretim koduna olduğu gibi kopyalanmamalıdır.
-{% endhint %}
+> **Bilgi**
+>
+> Kod örnekleri varsayılan olarak gizlidir. Açmak için **“Kodu göster”** başlığına tıklayın. Örnekler fikri göstermek için sadeleştirilmiştir; üretim koduna olduğu gibi kopyalanmamalıdır.
 
 ***
 
@@ -46,6 +46,15 @@ Mimari, bir sistemin önemli kararlarının toplamıdır: Hangi bileşenler var,
 
 ## İçindekiler
 
-<table data-search="false"><thead><tr><th>Klasör</th><th>İçerik</th></tr></thead><tbody><tr><td><a href="ui-katmani-desenleri/nedir.md">UI Katmanı Desenleri</a></td><td>MVC, MVP, MVVM, MVI, Flux / Redux, Component-Based</td></tr><tr><td><a href="uygulama-ici-mimari-stiller/nedir.md">Uygulama İçi Mimari Stiller</a></td><td>Layered, Onion, Hexagonal, Clean, Vertical Slice, Microkernel, Pipe and Filter, Transaction Script / CRUD</td></tr><tr><td><a href="sistem-ve-dagitim-mimarileri/nedir.md">Sistem ve Dağıtım Mimarileri</a></td><td>Monolith, Modular Monolith, SOA, Microservices, Serverless, EDA, Client-Server, P2P, Space-Based</td></tr><tr><td><a href="veri-ve-alan-modelleme/nedir.md">Veri ve Alan Modelleme</a></td><td>CQRS, Event Sourcing, DDD, Bounded Context, Anti-Corruption Layer, Aggregate / Entity / Value Object / Domain Event</td></tr><tr><td><a href="veri-erisimi-desenleri/nedir.md">Veri Erişimi Desenleri</a></td><td>Repository, Unit of Work, Specification, Data Mapper, Active Record, DTO</td></tr><tr><td><a href="kod-seviyesi-ve-altyapi-desenleri/nedir.md">Kod Seviyesi ve Altyapı Desenleri</a></td><td>Dependency Injection / IoC, Mediator</td></tr><tr><td><a href="mikroservis-ve-dagitik-sistem-desenleri/nedir.md">Mikroservis ve Dağıtık Sistem Desenleri</a></td><td>API Gateway, BFF, Saga, Outbox, Circuit Breaker, Strangler Fig, Sidecar / Service Mesh</td></tr><tr><td><a href="karsilastirma-ve-karar.md">Karşılaştırma ve Karar Rehberi</a></td><td>Karşılaştırma tabloları, karar akış şeması, sık yapılan hatalar, kontrol listesi</td></tr></tbody></table>
+| Klasör | İçerik |
+| --- | --- |
+| [UI Katmanı Desenleri](ui-katmani-desenleri/nedir.md) | MVC, MVP, MVVM, MVI, Flux / Redux, Component-Based |
+| [Uygulama İçi Mimari Stiller](uygulama-ici-mimari-stiller/nedir.md) | Layered, Onion, Hexagonal, Clean, Vertical Slice, Microkernel, Pipe and Filter, Transaction Script / CRUD |
+| [Sistem ve Dağıtım Mimarileri](sistem-ve-dagitim-mimarileri/nedir.md) | Monolith, Modular Monolith, SOA, Microservices, Serverless, EDA, Client-Server, P2P, Space-Based |
+| [Veri ve Alan Modelleme](veri-ve-alan-modelleme/nedir.md) | CQRS, Event Sourcing, DDD, Bounded Context, Anti-Corruption Layer, Aggregate / Entity / Value Object / Domain Event |
+| [Veri Erişimi Desenleri](veri-erisimi-desenleri/nedir.md) | Repository, Unit of Work, Specification, Data Mapper, Active Record, DTO |
+| [Kod Seviyesi ve Altyapı Desenleri](kod-seviyesi-ve-altyapi-desenleri/nedir.md) | Dependency Injection / IoC, Mediator |
+| [Mikroservis ve Dağıtık Sistem Desenleri](mikroservis-ve-dagitik-sistem-desenleri/nedir.md) | API Gateway, BFF, Saga, Outbox, Circuit Breaker, Strangler Fig, Sidecar / Service Mesh |
+| [Karşılaştırma ve Karar Rehberi](karsilastirma-ve-karar.md) | Karşılaştırma tabloları, karar akış şeması, sık yapılan hatalar, kontrol listesi |
 
 Önerilen okuma sırası: önce bu sayfadaki **“Başlamadan Önce”** bölümü, ardından ihtiyacınıza göre bölümler. Yeni başlayanlar için 1, 2 ve 3. bölümler ile 8. bölümdeki karar rehberi iyi bir başlangıçtır.

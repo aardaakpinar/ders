@@ -10,27 +10,15 @@ Basit bir iş için zengin bir domain modeli, katmanlar ve soyutlamalar kurmak, 
 
 Her senaryo (örneğin "para transferi") bir fonksiyondur. Fonksiyon girdiyi alır, veritabanı işlemlerini doğrudan yapar ve sonucu döner. Transaction yönetimi genellikle aynı fonksiyonun içindedir.
 
-{% stepper %}
-{% step %}
-## Giriş doğrulanır
-{% endstep %}
+### 1. Giriş doğrulanır
 
-{% step %}
-## Transaction başlatılır
-{% endstep %}
+### 2. Transaction başlatılır
 
-{% step %}
-## Gerekli sorgular sırayla çalıştırılır
-{% endstep %}
+### 3. Gerekli sorgular sırayla çalıştırılır
 
-{% step %}
-## Transaction onaylanır veya geri alınır
-{% endstep %}
+### 4. Transaction onaylanır veya geri alınır
 
-{% step %}
-## Sonuç döner
-{% endstep %}
-{% endstepper %}
+### 5. Sonuç döner
 
 CRUD, bu yaklaşımın en yalın halidir: oluştur, oku, güncelle, sil.
 

@@ -11,25 +11,15 @@ Aynı model hem karmaşık yazma kurallarını hem de çok sayıda farklı okuma
 * **Command:** Durumu değiştirir (`PlaceOrder`). Genellikle veri döndürmez.
 * **Query:** Durumu değiştirmez, veri döndürür (`GetOrderSummary`).
 
-{% stepper %}
-{% step %}
-## İstemci bir komut gönderir
-{% endstep %}
+### 1. İstemci bir komut gönderir
 
-{% step %}
-## Yazma modeli kuralları uygular ve durumu kaydeder
-{% endstep %}
+### 2. Yazma modeli kuralları uygular ve durumu kaydeder
 
-{% step %}
-## Gerekirse okuma modeli güncellenir
+### 3. Gerekirse okuma modeli güncellenir
 
 Okuma modeli ayrı bir depoda olabilir.
-{% endstep %}
 
-{% step %}
-## Sorgular okumaya optimize edilmiş modelden cevap alır
-{% endstep %}
-{% endstepper %}
+### 4. Sorgular okumaya optimize edilmiş modelden cevap alır
 
 CQRS ayrı veritabanı **gerektirmez**. Aynı veritabanında yalnızca kod ayrımı da CQRS'tir. Okuma tarafı ayrı depoya taşınırsa nihai tutarlılık devreye girer.
 

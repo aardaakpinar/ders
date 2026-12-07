@@ -10,31 +10,19 @@ Sınırsız monolit zamanla karışır. Mikroservis ise erken aşamada gereksiz 
 
 Her modül bir iş yeteneğine karşılık gelir (Sipariş, Stok, Ödeme). Her modülün bir **genel API'si** (public API) ve gizli **iç kısmı** vardır.
 
-{% stepper %}
-{% step %}
-## Modül sınırlarını iş alanına göre çizin
-{% endstep %}
+### 1. Modül sınırlarını iş alanına göre çizin
 
-{% step %}
-## Modüllerin yalnızca birbirinin genel API'sini çağırmasını sağlayın
-{% endstep %}
+### 2. Modüllerin yalnızca birbirinin genel API'sini çağırmasını sağlayın
 
-{% step %}
-## Her modülün kendi veri şemasına sahip olmasını sağlayın
+### 3. Her modülün kendi veri şemasına sahip olmasını sağlayın
 
 Modüller arası doğrudan tablo erişimi yapılmaz.
-{% endstep %}
 
-{% step %}
-## Modüller arası iletişimi arayüz veya olay ile yapın
-{% endstep %}
+### 4. Modüller arası iletişimi arayüz veya olay ile yapın
 
-{% step %}
-## Sınır ihlallerini araçlarla denetleyin
+### 5. Sınır ihlallerini araçlarla denetleyin
 
 Mimari testler ve import kuralları kullanın.
-{% endstep %}
-{% endstepper %}
 
 Sınırlar net olduğu için ileride bir modülü ayrı servise çıkarmak kolaydır.
 

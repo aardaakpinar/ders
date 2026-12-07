@@ -2,7 +2,7 @@
 
 Bu bölümdeki desenler, domain katmanı ile veri depolama arasındaki ilişkiyi düzenler.
 
-Her desenin kendi klasörü vardır. Klasörün içindeki `README.md` dosyasında problem, çözüm, yapı, gizli (açılır) kod örneği, kullanım ve kaçınma durumları, artılar, eksiler, sık yapılan hatalar ve ilişkili desenler yer alır.
+Her desenin kendi sayfası vardır. Desen sayfasında problem, çözüm, yapı, gizli (açılır) kod örneği, kullanım ve kaçınma durumları, artılar, eksiler, sık yapılan hatalar ve ilişkili desenler yer alır.
 
 | Desen                                     | Özet                                                                                          |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------- |

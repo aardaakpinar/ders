@@ -67,7 +67,15 @@ Ekrana hiçbir şey yazılmaz ama `echo $?` **42** gösterir. Bu, bilgisayara il
 
 #### Satır satır açıklama
 
-<table data-search="false"><thead><tr><th>Satır</th><th>Anlamı</th></tr></thead><tbody><tr><td><code>section .text</code></td><td>Çalıştırılacak komutların bölümü</td></tr><tr><td><code>global _start</code></td><td><code>_start</code> etiketini linker'a görünür yapar. Programın giriş noktası budur</td></tr><tr><td><code>_start:</code></td><td>Etiket (label). Programın başladığı yeri işaretler</td></tr><tr><td><code>mov rdi, 42</code></td><td><code>rdi</code> register'ına 42 koy. Register'ları Bölüm 4'te tanıyacağız</td></tr><tr><td><code>mov rax, 60</code></td><td><code>rax</code> register'ına 60 koy (60 = "bitir" işleminin numarası)</td></tr><tr><td><code>syscall</code></td><td>İşletim sistemini çağır</td></tr><tr><td><code>; ...</code></td><td>Yorum satırı. Assembler yok sayar</td></tr></tbody></table>
+| Satır | Anlamı |
+| --- | --- |
+| `section .text` | Çalıştırılacak komutların bölümü |
+| `global _start` | `_start` etiketini linker'a görünür yapar. Programın giriş noktası budur |
+| `_start:` | Etiket (label). Programın başladığı yeri işaretler |
+| `mov rdi, 42` | `rdi` register'ına 42 koy. Register'ları Bölüm 4'te tanıyacağız |
+| `mov rax, 60` | `rax` register'ına 60 koy (60 = "bitir" işleminin numarası) |
+| `syscall` | İşletim sistemini çağır |
+| `; ...` | Yorum satırı. Assembler yok sayar |
 
 `mov` komutunun yazımı hep aynı: **`mov hedef, kaynak`**. Soldaki yer, sağdaki değeri alır.
 

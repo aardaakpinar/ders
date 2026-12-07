@@ -10,19 +10,11 @@ Tek bir genel API, web, mobil ve diğer istemcilerin farklı ihtiyaçlarını ay
 
 Her istemci kendi BFF'ine konuşur. BFF, ilgili istemciye özel veriyi mikroservislerden toplar, biçimlendirir ve döner.
 
-{% stepper %}
-{% step %}
-## Mobil uygulama mobil BFF'e tek bir istek gönderir
-{% endstep %}
+### 1. Mobil uygulama mobil BFF'e tek bir istek gönderir
 
-{% step %}
-## BFF birkaç servisi paralel çağırır
-{% endstep %}
+### 2. BFF birkaç servisi paralel çağırır
 
-{% step %}
-## Yanıtları birleştirir ve mobil için küçültülmüş tek yanıt döner
-{% endstep %}
-{% endstepper %}
+### 3. Yanıtları birleştirir ve mobil için küçültülmüş tek yanıt döner
 
 BFF çoğunlukla **istemciyi geliştiren ekip** tarafından yönetilir, böylece istemci ihtiyaçları hızla karşılanır.
 

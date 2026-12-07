@@ -44,7 +44,7 @@ C'de yazdığın `x = a + b;` satırı derleyici tarafından birkaç assembly ko
 
 x86 için iki ana sözdizimi var:
 
-|                | **Intel sözdizimi**         | **AT\&T sözdizimi**       |
+|                | **Intel sözdizimi**         | **AT&T sözdizimi**       |
 | -------------- | --------------------------- | ------------------------- |
 | Örnek          | `mov rax, 5`                | `movq $5, %rax`           |
 | Operand sırası | **hedef, kaynak**           | kaynak, hedef             |

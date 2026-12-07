@@ -12,25 +12,17 @@ Bir servis, bir işlem sonrası birçok başka servisi doğrudan çağırdığı
 * **Broker:** Olayları taşır ve dağıtır (Kafka, RabbitMQ, SNS/SQS).
 * **Tüketici (consumer):** İlgilendiği olaylara abone olur ve tepki verir.
 
-{% stepper %}
-{% step %}
-## Sipariş olayını yayınlama
+### 1. Sipariş olayını yayınlama
 
 Sipariş servisi `OrderCreated` olayını yayınlar.
-{% endstep %}
 
-{% step %}
-## Olayın iletilmesi
+### 2. Olayın iletilmesi
 
 Broker olayı abonelere iletir.
-{% endstep %}
 
-{% step %}
-## Olayın işlenmesi
+### 3. Olayın işlenmesi
 
 Stok, e-posta ve analitik servisleri olayı bağımsız işler.
-{% endstep %}
-{% endstepper %}
 
 Olaylar geçmiş zamanla adlandırılır (`OrderCreated`), çünkü olmuş bir gerçeği bildirir.
 
@@ -60,7 +52,6 @@ Sipariş Servisi --> [OrderCreated] --> Message Broker
 
 ## Kod örneği
 
-{% code title="Kodu göster: TypeScript" expandable="true" %}
 ```ts
 type OrderCreated = { type: "OrderCreated"; orderId: string; total: number };
 
@@ -78,7 +69,6 @@ bus.on("OrderCreated", async (e: OrderCreated) => sendMail(e.orderId));
 bus.on("OrderCreated", async (e: OrderCreated) => reduceStock(e.orderId));
 await bus.publish({ type: "OrderCreated", orderId: "o1", total: 250 } as OrderCreated);
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

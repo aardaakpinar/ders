@@ -13,31 +13,21 @@ Uygulama mantığı veritabanına, mesaj kuyruğuna veya arayüze doğrudan bağ
 * **Sürücü (driving) taraf:** Çekirdeği çağıranlar (REST, CLI, test).
 * **Sürülen (driven) taraf:** Çekirdeğin çağırdıkları (veritabanı, e-posta, kuyruk).
 
-{% stepper %}
-{% step %}
-## Dış dünyadan gelen çağrı
+### 1. Dış dünyadan gelen çağrı
 
 Dış dünyadan gelen çağrı bir giriş adapter'ı ile çekirdeğe iletilir.
-{% endstep %}
 
-{% step %}
-## İş mantığını çalıştırma
+### 2. İş mantığını çalıştırma
 
 Çekirdek, kendi iş mantığını çalıştırır.
-{% endstep %}
 
-{% step %}
-## Çıkış portunu çağırma
+### 3. Çıkış portunu çağırma
 
 Dış kaynak gerektiğinde bir çıkış portunu çağırır.
-{% endstep %}
 
-{% step %}
-## Gerçek teknolojiyle iletişim
+### 4. Gerçek teknolojiyle iletişim
 
 Çıkış adapter'ı gerçek teknolojiyle iletişimi yapar.
-{% endstep %}
-{% endstepper %}
 
 Test sırasında gerçek adapter yerine sahte adapter takılır.
 

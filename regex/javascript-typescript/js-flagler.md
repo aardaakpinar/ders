@@ -2,9 +2,9 @@
 
 JavaScript'te bir regex ya literal (`/desen/bayraklar`) ya da `RegExp` yapıcısı (`new RegExp("desen", "bayraklar")`) ile oluşturulur. Bayraklar, desenin neyi eşleştireceğini değil **motorun nasıl davranacağını** belirler. Aynı desen farklı bayraklarla farklı sonuç verir.
 
-{% hint style="info" %}
-Dilden bağımsız regex kuralları [ortak çekirdekte](../README.md), Java'nın bayrak sabitleri [Java Pattern ve Matcher](../java/java-pattern-ve-matcher.md) sayfasındadır.
-{% endhint %}
+> **Bilgi**
+>
+> Dilden bağımsız regex kuralları [ortak çekirdekte](../README.md), Java'nın bayrak sabitleri [Java Pattern ve Matcher](../java/java-pattern-ve-matcher.md) sayfasındadır.
 
 #### 1. Bayrakların listesi
 
@@ -48,9 +48,9 @@ console.log(re.test("xyz789")); // true
 
 `String.prototype.match()` global bayrakla tüm eşleşmeleri döndürür; bayrak yoksa ilk eşleşmeyi ve yakalama gruplarını döndürür. Ayrıntı için [RegExp ve String metotları](./js-metodlar.md) sayfasına bakılabilir.
 
-{% hint style="warning" %}
-`lastIndex` yalnızca `g` ve `y` bayraklarıyla değişir. Bir regex'i modül seviyesinde sabit olarak saklayıp `test()` ile doğrulama yapıyorsan `g` bayrağı ekleme.
-{% endhint %}
+> **Uyarı**
+>
+> `lastIndex` yalnızca `g` ve `y` bayraklarıyla değişir. Bir regex'i modül seviyesinde sabit olarak saklayıp `test()` ile doğrulama yapıyorsan `g` bayrağı ekleme.
 
 #### 3. `i` — büyük/küçük harf duyarsızlık
 
@@ -86,9 +86,9 @@ console.log(/^Error/m.test(metin));   // true
 console.log(metin.match(/^\w+/gm));   // ["Warn", "Error", "Info"]
 ```
 
-{% hint style="info" %}
-`m` yalnızca `^` ve `$` davranışını değiştirir. `.` karakterinin satır sonunu geçmesi için `s` bayrağı gerekir; ikisi birlikte kullanılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> `m` yalnızca `^` ve `$` davranışını değiştirir. `.` karakterinin satır sonunu geçmesi için `s` bayrağı gerekir; ikisi birlikte kullanılabilir.
 
 #### 5. `s` — dotAll
 
@@ -138,9 +138,9 @@ console.log(re.exec("abc123")); // ["123"]
 
 Token ayırıcı yazarken `y` kullanışlıdır: bir token başarısız olursa motor metnin ilerilerinde arama yapıp yanlış eşleşme üretmez. `y` yerine `g` kullanmak istenirse `^` ile birleştirmek gerekir.
 
-{% hint style="danger" %}
-`g` ve `y` ile kullanılan regex nesneleri stateful'dur. Aynı nesneyi paralel veya iç içe çağrılarda paylaşmak, `lastIndex` yarışına yol açar. Her çağrıda yeni bir `RegExp` oluşturmak en güvenlisidir; bkz. [Dinamik pattern ve RegExp](./js-dinamik-pattern.md).
-{% endhint %}
+> **Dikkat**
+>
+> `g` ve `y` ile kullanılan regex nesneleri stateful'dur. Aynı nesneyi paralel veya iç içe çağrılarda paylaşmak, `lastIndex` yarışına yol açar. Her çağrıda yeni bir `RegExp` oluşturmak en güvenlisidir; bkz. [Dinamik pattern ve RegExp](./js-dinamik-pattern.md).
 
 #### 8. Küçük bir karşılaştırma
 

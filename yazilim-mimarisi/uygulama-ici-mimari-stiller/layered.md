@@ -10,23 +10,13 @@ Sunum, iş mantığı ve veri erişimi aynı kodda karıştığında değişikli
 
 Tipik dört katman: **Presentation** (arayüz, API), **Business** (iş kuralları), **Data Access** (veritabanı işlemleri), **Database**.
 
-{% stepper %}
-{% step %}
-## İstek en üst katmana gelir
-{% endstep %}
+### 1. İstek en üst katmana gelir
 
-{% step %}
-## Üst katman, iş kuralları için alttaki katmanı çağırır
-{% endstep %}
+### 2. Üst katman, iş kuralları için alttaki katmanı çağırır
 
-{% step %}
-## İş katmanı veriye ihtiyaç duyunca veri erişim katmanını çağırır
-{% endstep %}
+### 3. İş katmanı veriye ihtiyaç duyunca veri erişim katmanını çağırır
 
-{% step %}
-## Yanıt aynı yoldan yukarı döner
-{% endstep %}
-{% endstepper %}
+### 4. Yanıt aynı yoldan yukarı döner
 
 Katmanlar "kapalı" (yalnızca bir alt katmanı çağırır) veya "açık" (alttaki birkaç katmanı atlayabilir) olabilir. Kapalı katmanlar daha temiz ama daha fazla geçiş kodu üretir.
 

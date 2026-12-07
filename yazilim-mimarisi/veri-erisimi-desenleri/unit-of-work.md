@@ -10,27 +10,17 @@ Bir iş akışı birden fazla repository'de değişiklik yaparsa ve aralarında 
 
 Unit of Work, değişen nesneleri takip eder ve işin sonunda tek bir transaction ile veritabanına yazar.
 
-{% stepper %}
-{% step %}
-## İş birimi başlatılır
-{% endstep %}
+### 1. İş birimi başlatılır
 
-{% step %}
-## Repository'ler değişiklikleri iş birimine kaydeder
-{% endstep %}
+### 2. Repository'ler değişiklikleri iş birimine kaydeder
 
-{% step %}
-## İş bittiğinde `commit` çağrılır
+### 3. İş bittiğinde `commit` çağrılır
 
 Değişikliklerin hepsi tek transaction'da yazılır.
-{% endstep %}
 
-{% step %}
-## Hata olursa `rollback` çağrılır
+### 4. Hata olursa `rollback` çağrılır
 
 Hiçbir değişiklik kalıcı olmaz.
-{% endstep %}
-{% endstepper %}
 
 Birçok ORM (Entity Framework, Prisma `$transaction`, TypeORM `QueryRunner`) bu deseni zaten içerir.
 

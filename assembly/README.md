@@ -1,10 +1,3 @@
----
-description: >-
-  Sıfırdan başlayıp Linux üzerinde x86-64 assembly yazmayı öğreten, uygulamalı
-  ve Türkçe bir ders. Her bölümde açıklama, çalıştırılabilir kod ve alıştırmalar
-  var. Kolaydan zora doğru ilerler.
----
-
 # Türkçe x64 Assembly Dersi (Linux / NASM)
 
 ### Bu ders kimler için?

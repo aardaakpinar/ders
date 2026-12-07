@@ -26,9 +26,9 @@ flowchart LR
     B -->|Hayır| D["Bu konumda eşleşme yok"]
 ```
 
-{% hint style="info" %}
-Anchor'lar konumun kendisini, lookaround'lar ise konumun çevresindeki metni kontrol eder. İkisi de karakter tüketmez.
-{% endhint %}
+> **Bilgi**
+>
+> Anchor'lar konumun kendisini, lookaround'lar ise konumun çevresindeki metni kontrol eder. İkisi de karakter tüketmez.
 
 #### 2. Pozitif lookahead — `(?=...)`
 
@@ -55,13 +55,13 @@ console.log("42€".match(/\d+(?=€)/)[0]); // 42
 console.log("42€".match(/\d+€/)[0]);     // 42€
 ```
 
-{% hint style="info" %}
-Eşleşme sonuçlarını okuma yöntemleri için [JS metodları](../javascript-typescript/js-metodlar.md) sayfasına bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> Eşleşme sonuçlarını okuma yöntemleri için [JS metodları](../javascript-typescript/js-metodlar.md) sayfasına bakılabilir.
 
-{% hint style="warning" %}
-Lookahead içindeki örüntü tekrar tekrar değerlendirilebilir. Uzun metinlerde ard arda eklenen `(?=.*...)` koşulları maliyetli olabilir; bunu 9. bölümde ele alacağız.
-{% endhint %}
+> **Uyarı**
+>
+> Lookahead içindeki örüntü tekrar tekrar değerlendirilebilir. Uzun metinlerde ard arda eklenen `(?=.*...)` koşulları maliyetli olabilir; bunu 9. bölümde ele alacağız.
 
 #### 3. Negatif lookahead — `(?!...)`
 
@@ -118,9 +118,9 @@ console.log(sifrePattern.test("Guclu 123")); // false — boşluk var
 
 `^` ve `$` eşleşmeyi metnin tamamına sabitler; bu yüzden `test()` yeterlidir. Regex literali bir kez tanımlanıp tekrar kullanılır, her çağrıda yeniden oluşturulmaz.
 
-{% hint style="info" %}
-Pratik deneme: [regex101 — JavaScript flavor, şifre örüntüsü](https://regex101.com/?flavor=javascript&flags=g&regex=%5E%28%3F%3D.%2A%5BA-Z%5D%29%28%3F%3D.%2A%5Ba-z%5D%29%28%3F%3D.%2A%5B0-9%5D%29%28%3F%21.%2A%5Cs%29.%7B8%2C%7D%24)
-{% endhint %}
+> **Bilgi**
+>
+> Pratik deneme: [regex101 — JavaScript flavor, şifre örüntüsü](https://regex101.com/?flavor=javascript&flags=g&regex=%5E%28%3F%3D.%2A%5BA-Z%5D%29%28%3F%3D.%2A%5Ba-z%5D%29%28%3F%3D.%2A%5B0-9%5D%29%28%3F%21.%2A%5Cs%29.%7B8%2C%7D%24)
 
 #### 5. Pozitif lookbehind — `(?<=...)`
 
@@ -157,9 +157,9 @@ Eşleşme: 25
 
 `19` sayısının ilk rakamının solunda `$`, sonraki rakamlarının solunda ise bir rakam bulunduğu için hiçbir konum kabul edilmez. `25` ise boşluktan sonra başlayıp tamamen rakamlardan oluştuğu için eşleşir.
 
-{% hint style="danger" %}
-Negatif lookbehind yalnızca eşleşmenin **başladığı konumun soluna** bakar, sayının sonunu kontrol etmez. `(?<!\$)\d+` ifadesi `$100` girdisinde `1` konumunda başarısız olur; ancak motor `0` konumunda yeniden dener ve `00` eşleşmesini bulabilir. Kısmi eşleşmeyi önlemek için sol ve sağ sınırlar birlikte kullanılmalıdır.
-{% endhint %}
+> **Dikkat**
+>
+> Negatif lookbehind yalnızca eşleşmenin **başladığı konumun soluna** bakar, sayının sonunu kontrol etmez. `(?<!\$)\d+` ifadesi `$100` girdisinde `1` konumunda başarısız olur; ancak motor `0` konumunda yeniden dener ve `00` eşleşmesini bulabilir. Kısmi eşleşmeyi önlemek için sol ve sağ sınırlar birlikte kullanılmalıdır.
 
 "Dolar işaretiyle çevrelenmemiş tam sayı" istiyorsak sınırları açıkça yazırız:
 
@@ -186,13 +186,13 @@ console.log(sabitUzunluk.test("123TL")); // true
 // `(?<=\d+)TL` değişken uzunluktadır; eski motorlarda SyntaxError fırlatabilir.
 ```
 
-{% hint style="warning" %}
-ES2018 öncesi JavaScript sürümleri lookbehind'i hiç desteklemez; bu durumda farklı bir yaklaşım gerekir. Destek tablosu ve örnekler için [JS lookbehind desteği](../javascript-typescript/js-lookbehind-destegi.md) sayfasına bakılabilir.
-{% endhint %}
+> **Uyarı**
+>
+> ES2018 öncesi JavaScript sürümleri lookbehind'i hiç desteklemez; bu durumda farklı bir yaklaşım gerekir. Destek tablosu ve örnekler için [JS lookbehind desteği](../javascript-typescript/js-lookbehind-destegi.md) sayfasına bakılabilir.
 
-{% hint style="info" %}
-Java tarafındaki uzunluk kuralı ve sürüm farkları ayrı bir konudur; bkz. [Java'ya özel yapılar](../java/java-ozel-yapilar.md) ve [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md).
-{% endhint %}
+> **Bilgi**
+>
+> Java tarafındaki uzunluk kuralı ve sürüm farkları ayrı bir konudur; bkz. [Java'ya özel yapılar](../java/java-ozel-yapilar.md) ve [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md).
 
 #### 8. "Ardışık nokta" email problemi
 

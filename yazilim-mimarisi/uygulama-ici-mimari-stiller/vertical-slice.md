@@ -10,25 +10,15 @@ Katmanlı yapıda tek bir özelliği değiştirmek için controller, service, re
 
 Her özellik kendi klasöründe yaşar: istek modeli, doğrulama, iş mantığı, veri erişimi ve uç nokta.
 
-{% stepper %}
-{% step %}
-## Yeni bir özellik için yeni bir klasör açılır
-{% endstep %}
+### 1. Yeni bir özellik için yeni bir klasör açılır
 
-{% step %}
-## Dilim, kendi ihtiyacına en uygun tekniği seçer
+### 2. Dilim, kendi ihtiyacına en uygun tekniği seçer
 
 Basit özellik için doğrudan SQL, karmaşık için domain modeli.
-{% endstep %}
 
-{% step %}
-## Dilimler birbirine doğrudan bağımlı olmaz
-{% endstep %}
+### 3. Dilimler birbirine doğrudan bağımlı olmaz
 
-{% step %}
-## Gerçekten ortak olan kod, ayrı bir paylaşılan modüle alınır
-{% endstep %}
-{% endstepper %}
+### 4. Gerçekten ortak olan kod, ayrı bir paylaşılan modüle alınır
 
 Kural: aynı sebeple değişen şeyler bir arada durur.
 

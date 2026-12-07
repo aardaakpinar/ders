@@ -2,9 +2,9 @@
 
 Regex yazarken desenin doğruluğu kadar hangi motorun onu çalıştıracağı da önemlidir. Aynı ifade farklı motorlarda farklı sonuç verebilir veya hiç derlenmeyebilir. Pratikte kullanılan araçların ve başlıca motorların yeteneklerinin karşılaştırması aşağıdadır.
 
-{% hint style="warning" %}
-Ortak çekirdekteki örnekler ve etkileşimli alıştırma araçları JavaScript motorunu kullanır; desenler regex literal'leri ve `test()`, `match()`, `matchAll()` gibi metotlarla yazılmıştır. Java'ya özgü API ve sözdizimi ayrı Java bölümünde, JS/TS'ye özgü ayrıntılar ayrı JS/TS bölümünde ele alınır. Aşağıdaki motor tablosu bu ayrımı göstermek içindir.
-{% endhint %}
+> **Uyarı**
+>
+> Ortak çekirdekteki örnekler ve etkileşimli alıştırma araçları JavaScript motorunu kullanır; desenler regex literal'leri ve `test()`, `match()`, `matchAll()` gibi metotlarla yazılmıştır. Java'ya özgü API ve sözdizimi ayrı Java bölümünde, JS/TS'ye özgü ayrıntılar ayrı JS/TS bölümünde ele alınır. Aşağıdaki motor tablosu bu ayrımı göstermek içindir.
 
 #### 1. Doğru motoru seçerek çalışmak
 
@@ -29,9 +29,9 @@ regex101, deseni test string üzerinde canlı çalıştırır; eşleşmeleri, gr
 | 4    | `Match Information` panelinden grup değerleri okunur. |
 | 5    | Gerekirse `Code Generator` bölümünden JS iskeleti alınır. |
 
-{% hint style="info" %}
-regex101 ham deseni gösterir; bu, JS regex literal'inde yazılan desenle aynıdır: `/^\d+$/`. Aynı desen dize içinde `new RegExp("^\\d+$")` olarak kurulur. Bayraklar literal'de `g`, `i`, `m`, `s`, `u`, `y` harfleriyle eklenir; dize içinde ikinci argüman olarak verilir. Ayrıntı [js-dinamik-pattern.md](../javascript-typescript/js-dinamik-pattern.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarındadır. Java bölümünde çalışırken lehçeyi `Java 8+` yapmak ve bayrakları Java sabitleriyle okumak gerekir.
-{% endhint %}
+> **Bilgi**
+>
+> regex101 ham deseni gösterir; bu, JS regex literal'inde yazılan desenle aynıdır: `/^\d+$/`. Aynı desen dize içinde `new RegExp("^\\d+$")` olarak kurulur. Bayraklar literal'de `g`, `i`, `m`, `s`, `u`, `y` harfleriyle eklenir; dize içinde ikinci argüman olarak verilir. Ayrıntı [js-dinamik-pattern.md](../javascript-typescript/js-dinamik-pattern.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarındadır. Java bölümünde çalışırken lehçeyi `Java 8+` yapmak ve bayrakları Java sabitleriyle okumak gerekir.
 
 #### 3. Regexper
 
@@ -48,9 +48,9 @@ Regexper, deseni demiryolu (railroad) diyagramına dönüştürür. Grupların i
 
 IntelliJ IDEA gibi ortamların regex denetleyicisi, desenin her adımda hangi karakteri tükettiğini ve geri izleme yapılıp yapılmadığını gösterir. Uzun girdilerde adım sayısının aniden artması, yıkıcı geri izleme sinyali olabilir.
 
-{% hint style="info" %}
-IDE içindeki arama alanları çoğu zaman dosya araması için farklı bir motor kullanır. Desenin uygulama kodundaki davranışı ile editör aramasındaki davranışı aynı olmak zorunda değildir; son söz her zaman hedef motorundur. Ortak çekirdekte hedef JS motoru, Java bölümünde `java.util.regex` motorudur.
-{% endhint %}
+> **Bilgi**
+>
+> IDE içindeki arama alanları çoğu zaman dosya araması için farklı bir motor kullanır. Desenin uygulama kodundaki davranışı ile editör aramasındaki davranışı aynı olmak zorunda değildir; son söz her zaman hedef motorundur. Ortak çekirdekte hedef JS motoru, Java bölümünde `java.util.regex` motorudur.
 
 #### 5. Tarayıcı veya Node konsolu ile hızlı JS testi
 
@@ -78,12 +78,23 @@ console.log(p.test("girdi 2026-11-29")); // false — anchor'lar tam eşleşme i
 | Eşleşme seçimi | En soldaki ilk başarılı (leftmost-first) | Leftmost-first | Leftmost-first | Leftmost-longest (POSIX) | Leftmost-first |
 | Yıkıcı geri izleme riski | Var | Var | Var | Yok; doğrusal zaman garantisi | Var; sınır ve JIT seçenekleriyle azaltılır |
 
-{% hint style="info" %}
-RE2 backtracking yapmadığı için hızlı ve öngörülebilirdir; karşılığında backreference ve lookaround gibi yapıları desteklemez. Java ve PCRE2 ifade gücü bakımından zengindir, fakat kötü yazılmış bir desen üstel zaman tüketebilir. JavaScript motoru da backtracking kullandığı için aynı risk taşır; bu [redos](../ileri/redos.md) sayfasında ele alınır.
-{% endhint %}
+> **Bilgi**
+>
+> RE2 backtracking yapmadığı için hızlı ve öngörülebilirdir; karşılığında backreference ve lookaround gibi yapıları desteklemez. Java ve PCRE2 ifade gücü bakımından zengindir, fakat kötü yazılmış bir desen üstel zaman tüketebilir. JavaScript motoru da backtracking kullandığı için aynı risk taşır; bu [redos](../ileri/redos.md) sayfasında ele alınır.
 
 Tablodaki sütunlar genel davranışı özetler. Bayraklar, motor sürümü ve derleme seçenekleri sonuçları değiştirebilir; bu nedenle taşınabilirlik iddiası için hedef motor üzerinde test yapılmalıdır. JS'ye özgü sınırlar [js-lookbehind-destegi.md](../javascript-typescript/js-lookbehind-destegi.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında, Java'ya özgü yapılar [java-ozel-yapilar.md](../java/java-ozel-yapilar.md) sayfasındadır. Python, .NET, RE2/Go, PCRE2 ve Rust için [diğer motorlar ve diller](../diger-motorlar-ve-diller/genel-bakis.md) bölümündeki ayrı sayfalara bakılabilir.
 
 #### 7. Kısa terim sözlüğü
 
-<table data-search="false"><thead><tr><th>Terim</th><th>Kısa anlamı</th></tr></thead><tbody><tr><td>Anchor</td><td>Metin içindeki bir konumu kontrol eden öğe (<code>^</code>, <code>$</code>, <code>\b</code>).</td></tr><tr><td>Assertion (iddia)</td><td>Bir konumda koşul sınayan yapı; anchor'lar ve lookaround'lar bu sınıfa girer.</td></tr><tr><td>Capture group</td><td>Eşleşen parçayı <code>m[1]</code> veya <code>m.groups.ad</code> ile sonradan okumak için saklayan <code>(...)</code> yapısı.</td></tr><tr><td>Backtracking</td><td>Seçilen yol başarısız olunca önceki karara dönüp başka bir olasılığı denemek.</td></tr><tr><td>Catastrophic backtracking</td><td>Belirsiz ve iç içe quantifier'ların üstel sayıda olasılık denemesi.</td></tr><tr><td>Flag</td><td>Motorun eşleşme kurallarını değiştiren seçenek (<code>g</code>, <code>i</code>, <code>m</code>, <code>s</code>, <code>u</code>, <code>y</code>).</td></tr><tr><td>Greedy</td><td>Mümkün olduğunca fazla karakter tüketmeye çalışan quantifier.</td></tr><tr><td>Lazy</td><td>Mümkün olduğunca az karakter tüketip gerektiğinde tüketimi artıran quantifier.</td></tr><tr><td>Possessive</td><td>Mümkün olduğunca fazla tüketip tüketilenleri geri bırakmayan quantifier; JS'te yoktur.</td></tr><tr><td>Zero-width</td><td>Hiç karakter tüketmeyen; yalnızca konum veya koşul kontrol eden yapı.</td></tr></tbody></table>
+| Terim | Kısa anlamı |
+| --- | --- |
+| Anchor | Metin içindeki bir konumu kontrol eden öğe (`^`, `$`, `\b`). |
+| Assertion (iddia) | Bir konumda koşul sınayan yapı; anchor'lar ve lookaround'lar bu sınıfa girer. |
+| Capture group | Eşleşen parçayı `m[1]` veya `m.groups.ad` ile sonradan okumak için saklayan `(...)` yapısı. |
+| Backtracking | Seçilen yol başarısız olunca önceki karara dönüp başka bir olasılığı denemek. |
+| Catastrophic backtracking | Belirsiz ve iç içe quantifier'ların üstel sayıda olasılık denemesi. |
+| Flag | Motorun eşleşme kurallarını değiştiren seçenek (`g`, `i`, `m`, `s`, `u`, `y`). |
+| Greedy | Mümkün olduğunca fazla karakter tüketmeye çalışan quantifier. |
+| Lazy | Mümkün olduğunca az karakter tüketip gerektiğinde tüketimi artıran quantifier. |
+| Possessive | Mümkün olduğunca fazla tüketip tüketilenleri geri bırakmayan quantifier; JS'te yoktur. |
+| Zero-width | Hiç karakter tüketmeyen; yalnızca konum veya koşul kontrol eden yapı. |

@@ -12,31 +12,21 @@
 * **Sanal ara yazılım (virtualized middleware):** Mesajlaşma, veri çoğaltma ve işlem dağıtımını yönetir.
 * **Veri yazıcı:** Bellekteki değişiklikleri veritabanına asenkron yazar.
 
-{% stepper %}
-{% step %}
-## İsteği yönlendirin
+### 1. İsteği yönlendirin
 
 İstek yük dengeleyici ile bir işlem birimine gider.
-{% endstep %}
 
-{% step %}
-## Veriyi bellekten güncelleyin
+### 2. Veriyi bellekten güncelleyin
 
 İşlem birimi veriyi bellekten okur ve günceller.
-{% endstep %}
 
-{% step %}
-## Değişiklikleri çoğaltın
+### 3. Değişiklikleri çoğaltın
 
 Değişiklik diğer birimlere çoğaltılır.
-{% endstep %}
 
-{% step %}
-## Veritabanına asenkron yazın
+### 4. Veritabanına asenkron yazın
 
 Veritabanına yazma arka planda, asenkron yapılır.
-{% endstep %}
-{% endstepper %}
 
 Yük arttıkça işlem birimi sayısı artırılır.
 

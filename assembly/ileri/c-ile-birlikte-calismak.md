@@ -128,7 +128,7 @@ int main(void) {
 }
 ```
 
-GCC varsayılan olarak **AT\&T sözdizimi** kullanır (kaynak, hedef sırası). Hatalara dikkat. Detaylar için GCC'nin "Extended Asm" belgesine bak.
+GCC varsayılan olarak **AT&T sözdizimi** kullanır (kaynak, hedef sırası). Hatalara dikkat. Detaylar için GCC'nin "Extended Asm" belgesine bak.
 
 #### Alıştırmalar
 
@@ -136,4 +136,3 @@ GCC varsayılan olarak **AT\&T sözdizimi** kullanır (kaynak, hedef sırası). 
 2. Bir C dizisinin toplamını bulan `long dizi_topla(long *dizi, long n)` fonksiyonunu assembly ile yaz.
 3. Assembly `main`'den `printf` ile 1–10 arası sayıları yazdır.
 4. godbolt.org'da `int topla(int a, int b) { return a + b; }` fonksiyonunu `-O0` ve `-O2` ile derleyip farkı incele.
-

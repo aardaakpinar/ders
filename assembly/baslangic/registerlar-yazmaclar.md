@@ -12,7 +12,19 @@ Register, işlemcinin içindeki çok hızlı küçük bellek hücresidir. İşle
 
 Her 64 bit register'ın alt parçalarına ayrı isimle erişebilirsin:
 
-<table data-search="false"><thead><tr><th>64 bit</th><th>32 bit</th><th>16 bit</th><th>8 bit (alt)</th><th>8 bit (üst)</th></tr></thead><tbody><tr><td><code>rax</code></td><td><code>eax</code></td><td><code>ax</code></td><td><code>al</code></td><td><code>ah</code></td></tr><tr><td><code>rbx</code></td><td><code>ebx</code></td><td><code>bx</code></td><td><code>bl</code></td><td><code>bh</code></td></tr><tr><td><code>rcx</code></td><td><code>ecx</code></td><td><code>cx</code></td><td><code>cl</code></td><td><code>ch</code></td></tr><tr><td><code>rdx</code></td><td><code>edx</code></td><td><code>dx</code></td><td><code>dl</code></td><td><code>dh</code></td></tr><tr><td><code>rsi</code></td><td><code>esi</code></td><td><code>si</code></td><td><code>sil</code></td><td>–</td></tr><tr><td><code>rdi</code></td><td><code>edi</code></td><td><code>di</code></td><td><code>dil</code></td><td>–</td></tr><tr><td><code>rbp</code></td><td><code>ebp</code></td><td><code>bp</code></td><td><code>bpl</code></td><td>–</td></tr><tr><td><code>rsp</code></td><td><code>esp</code></td><td><code>sp</code></td><td><code>spl</code></td><td>–</td></tr><tr><td><code>r8</code></td><td><code>r8d</code></td><td><code>r8w</code></td><td><code>r8b</code></td><td>–</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>–</td></tr><tr><td><code>r15</code></td><td><code>r15d</code></td><td><code>r15w</code></td><td><code>r15b</code></td><td>–</td></tr></tbody></table>
+| 64 bit | 32 bit | 16 bit | 8 bit (alt) | 8 bit (üst) |
+| --- | --- | --- | --- | --- |
+| `rax` | `eax` | `ax` | `al` | `ah` |
+| `rbx` | `ebx` | `bx` | `bl` | `bh` |
+| `rcx` | `ecx` | `cx` | `cl` | `ch` |
+| `rdx` | `edx` | `dx` | `dl` | `dh` |
+| `rsi` | `esi` | `si` | `sil` | – |
+| `rdi` | `edi` | `di` | `dil` | – |
+| `rbp` | `ebp` | `bp` | `bpl` | – |
+| `rsp` | `esp` | `sp` | `spl` | – |
+| `r8` | `r8d` | `r8w` | `r8b` | – |
+| ... | ... | ... | ... | – |
+| `r15` | `r15d` | `r15w` | `r15b` | – |
 
 Görsel olarak `rax`:
 
@@ -47,7 +59,15 @@ Bu yüzden derleyiciler `xor eax, eax` (2 bayt) komutunu `xor rax, rax` yerine t
 
 Teknik olarak çoğu register istediğin gibi kullanılabilir ama bazı komutlar ve kurallar belirli register'ları bekler:
 
-<table data-search="false"><thead><tr><th>Register</th><th>Rol</th></tr></thead><tbody><tr><td><code>rax</code></td><td>Dönüş değeri, syscall numarası, <code>mul</code>/<code>div</code> için operand</td></tr><tr><td><code>rcx</code></td><td>Sayaç (kaydırma <code>cl</code>, <code>rep</code> önekleri, <code>loop</code>)</td></tr><tr><td><code>rdx</code></td><td><code>mul</code>/<code>div</code> için üst yarı, syscall 3. argüman</td></tr><tr><td><code>rsi</code> / <code>rdi</code></td><td>String komutlarında kaynak / hedef, fonksiyon argümanları</td></tr><tr><td><code>rsp</code></td><td><strong>Stack pointer</strong>: stack'in tepesini gösterir (Bölüm 13)</td></tr><tr><td><code>rbp</code></td><td>Base pointer: stack frame tabanı (Bölüm 14)</td></tr><tr><td><code>rip</code></td><td><strong>Instruction pointer</strong>: çalıştırılacak sonraki komutun adresi. Doğrudan <code>mov</code> ile yazılamaz</td></tr></tbody></table>
+| Register | Rol |
+| --- | --- |
+| `rax` | Dönüş değeri, syscall numarası, `mul`/`div` için operand |
+| `rcx` | Sayaç (kaydırma `cl`, `rep` önekleri, `loop`) |
+| `rdx` | `mul`/`div` için üst yarı, syscall 3. argüman |
+| `rsi` / `rdi` | String komutlarında kaynak / hedef, fonksiyon argümanları |
+| `rsp` | **Stack pointer**: stack'in tepesini gösterir (Bölüm 13) |
+| `rbp` | Base pointer: stack frame tabanı (Bölüm 14) |
+| `rip` | **Instruction pointer**: çalıştırılacak sonraki komutun adresi. Doğrudan `mov` ile yazılamaz |
 
 #### RFLAGS: bayrak register'ı
 
@@ -82,4 +102,3 @@ Teknik olarak çoğu register istediğin gibi kullanılabilir ama bazı komutlar
 3. `r9b`
 
 </details>
-

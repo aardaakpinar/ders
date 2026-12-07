@@ -1,10 +1,3 @@
----
-description: >-
-    Regex'in dilden bağımsız temellerini, Java ve JavaScript/TypeScript
-    API'lerini örneklerle anlatan bir ders. Temel kurallardan ReDoS
-    ve gerçek doğrulama örneklerine kadar kademeli ilerler.
----
-
 # Regex
 
 ### Bu ders kimler için?
@@ -32,10 +25,18 @@ Programlamaya dair temel kavramları (değişken, döngü, fonksiyon) bilmen yet
 
 **Ders akışı:** Önce karakter sınıfları, quantifier'lar ve anchor'larla tek bir eşleşmeyi tarif edersin. Ardından gruplama, alternasyon, greedy/lazy ve lookaround ile kuralları birleştirirsin. Son olarak ReDoS ve email örneğiyle güvenli sınırı görürsün. Java ve JavaScript/TypeScript bölümleri aynı kuralların hangi API ve motor kısıtlarıyla karşılaştığını gösterir.
 
-{% hint style="info" %}
-Ortak çekirdekteki simülatörler ve örnekler **JavaScript motorunu** kullanır. Karakter sınıfları, tekrar sayıları, gruplama ve backtracking kuralları Java ve JavaScript'te aynı temel mantığa dayandığı için bu araçlar dilden bağımsız konuları denemek için uygundur. Motor spesifik farklar ilgili bölümlerde ayrıca anlatılır.
-{% endhint %}
+> **Bilgi**
+>
+> Ortak çekirdekteki simülatörler ve örnekler **JavaScript motorunu** kullanır. Karakter sınıfları, tekrar sayıları, gruplama ve backtracking kuralları Java ve JavaScript'te aynı temel mantığa dayandığı için bu araçlar dilden bağımsız konuları denemek için uygundur. Motor spesifik farklar ilgili bölümlerde ayrıca anlatılır.
 
 ## İçindekiler
 
-<table data-search="false"><thead><tr><th>Klasör</th><th>İçerik</th></tr></thead><tbody><tr><td><a href="baslangic/literal-ve-character-classes.md">Başlangıç</a></td><td>Literal karakterler, character class, escaping, quantifier, anchor</td></tr><tr><td><a href="orta/grouping-ve-alternation.md">Orta</a></td><td>Gruplama, alternasyon, greedy/lazy, lookaround, backreference</td></tr><tr><td><a href="ileri/redos.md">İleri</a></td><td>ReDoS, email doğrulama örneği</td></tr><tr><td><a href="java/java-pattern-ve-matcher.md">Java</a></td><td>Pattern/Matcher, Java escaping, \A/\z, possessive quantifier, Value Object</td></tr><tr><td><a href="javascript-typescript/js-flagler.md">JavaScript / TypeScript</a></td><td>Bayraklar, metotlar, isimli gruplar, lookbehind, dinamik RegExp</td></tr><tr><td><a href="diger-motorlar-ve-diller/genel-bakis.md">Diğer motorlar ve diller</a></td><td>Python, .NET, RE2/Go, PCRE2 ve Rust karşılaştırması</td></tr><tr><td><a href="ek/cheat-sheet.md">Ek</a></td><td>Cheat sheet, tarif defteri, alıştırmalar, araçlar ve motor farkları</td></tr></tbody></table>
+| Klasör | İçerik |
+| --- | --- |
+| [Başlangıç](baslangic/literal-ve-character-classes.md) | Literal karakterler, character class, escaping, quantifier, anchor |
+| [Orta](orta/grouping-ve-alternation.md) | Gruplama, alternasyon, greedy/lazy, lookaround, backreference |
+| [İleri](ileri/redos.md) | ReDoS, email doğrulama örneği |
+| [Java](java/java-pattern-ve-matcher.md) | Pattern/Matcher, Java escaping, \A/\z, possessive quantifier, Value Object |
+| [JavaScript / TypeScript](javascript-typescript/js-flagler.md) | Bayraklar, metotlar, isimli gruplar, lookbehind, dinamik RegExp |
+| [Diğer motorlar ve diller](diger-motorlar-ve-diller/genel-bakis.md) | Python, .NET, RE2/Go, PCRE2 ve Rust karşılaştırması |
+| [Ek](ek/cheat-sheet.md) | Cheat sheet, tarif defteri, alıştırmalar, araçlar ve motor farkları |

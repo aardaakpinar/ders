@@ -10,29 +10,17 @@ Presenter yaklaşımında her durum değişikliğinde View'a elle komut vermek g
 
 ViewModel, ekranın **durumunu** (metinler, liste, yüklenme bilgisi) ve **komutlarını** (kaydet, sil) dışarı açar. View bunlara bağlanır. Durum değişince çerçeve View'ı otomatik günceller.
 
-{% stepper %}
-{% step %}
-## ViewModel gözlemlenebilir özellikler tanımlar
-{% endstep %}
+### 1. ViewModel gözlemlenebilir özellikler tanımlar
 
-{% step %}
-## View bu özelliklere bağlanır
+### 2. View bu özelliklere bağlanır
 
 Binding kullanılır.
-{% endstep %}
 
-{% step %}
-## Kullanıcı bir işlem yapınca View komutu çağırır
-{% endstep %}
+### 3. Kullanıcı bir işlem yapınca View komutu çağırır
 
-{% step %}
-## ViewModel Model'i çağırır ve durumunu günceller
-{% endstep %}
+### 4. ViewModel Model'i çağırır ve durumunu günceller
 
-{% step %}
-## Çerçeve değişikliği fark edip View'ı yeniler
-{% endstep %}
-{% endstepper %}
+### 5. Çerçeve değişikliği fark edip View'ı yeniler
 
 ViewModel View'ı hiç bilmez, bu nedenle arayüz olmadan test edilebilir.
 
@@ -44,7 +32,6 @@ View <== binding ==> ViewModel --> Model
 
 ## Kod örneği
 
-{% code title="Kodu göster: TypeScript" expandable="true" %}
 ```ts
 class Observable<T> {
   private listeners: Array<(v: T) => void> = [];
@@ -64,7 +51,6 @@ const vm = new CounterViewModel();
 vm.count.subscribe((v) => (document.querySelector("#label")!.textContent = String(v)));
 document.querySelector("#btn")!.addEventListener("click", vm.increment);
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

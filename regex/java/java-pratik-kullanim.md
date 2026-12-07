@@ -2,9 +2,9 @@
 
 `Pattern.compile()` ile derlenen bir regex `matcher()` ile girdiye uygulanır; `find()`, `group()` ve `replaceAll()` günlük kullanımın temel metotlarıdır. Örnekler derlenebilir tutulmuştur.
 
-{% hint style="info" %}
-Bu sayfa API kullanımına odaklanır. `Pattern` ve `Matcher` nesnelerinin bellek modeli, immutability ve thread safety ayrıntıları için [Java Pattern ve Matcher](./java-pattern-ve-matcher.md) sayfasına bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu sayfa API kullanımına odaklanır. `Pattern` ve `Matcher` nesnelerinin bellek modeli, immutability ve thread safety ayrıntıları için [Java Pattern ve Matcher](./java-pattern-ve-matcher.md) sayfasına bakılabilir.
 
 #### 1. Temel Akış: `Pattern.compile` ve `matcher`
 
@@ -63,9 +63,9 @@ public class EslesmeMetotlari {
 }
 ```
 
-{% hint style="warning" %}
-Tüm formatı doğrularken `find()` kullanmak yaygın bir hatadır. `find()` girdinin içinde bir parçayı bulması yeterli sayar; tam doğrulama için `matches()` veya açıkça `^...$` sınırları kullanılmalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Tüm formatı doğrularken `find()` kullanmak yaygın bir hatadır. `find()` girdinin içinde bir parçayı bulması yeterli sayar; tam doğrulama için `matches()` veya açıkça `^...$` sınırları kullanılmalıdır.
 
 #### 3. Gruplar: `group()`, `group(1)` ve İsimli Gruplar
 
@@ -105,9 +105,9 @@ public class GrupOrnekleri {
 | `group(1)` | 1 numaralı yakalama grubu |
 | `group("name")` | İsimli yakalama grubu |
 
-{% hint style="info" %}
-`group(...)` çağrısı, başarılı bir `matches()`, `find()` veya `lookingAt()` sonrasında yapılmalıdır. Başarılı eşleşme yokken grup okumaya çalışmak `IllegalStateException` üretir.
-{% endhint %}
+> **Bilgi**
+>
+> `group(...)` çağrısı, başarılı bir `matches()`, `find()` veya `lookingAt()` sonrasında yapılmalıdır. Başarılı eşleşme yokken grup okumaya çalışmak `IllegalStateException` üretir.
 
 #### 4. `start()`, `end()` ve `find()` Döngüsü
 
@@ -167,9 +167,9 @@ public class ResultsOrnegi {
 }
 ```
 
-{% hint style="info" %}
-`results()` Java 9 ve sonrasında bulunur. Daha eski bir Java sürümü hedefleniyorsa klasik `while (matcher.find())` döngüsü tercih edilmelidir.
-{% endhint %}
+> **Bilgi**
+>
+> `results()` Java 9 ve sonrasında bulunur. Daha eski bir Java sürümü hedefleniyorsa klasik `while (matcher.find())` döngüsü tercih edilmelidir.
 
 #### 6. Değiştirme: `replaceAll`, `$1`, `${name}` ve `quoteReplacement`
 
@@ -214,9 +214,9 @@ public class QuoteReplacementOrnegi {
 }
 ```
 
-{% hint style="warning" %}
-`replaceAll` içindeki ikinci parametre düz metin gibi görünse de `$` ve `\` karakterleri özel anlam taşır. Dışarıdan gelen değerler doğrudan yazılmamalı; önce `Matcher.quoteReplacement` ile güvenli hale getirilmelidir.
-{% endhint %}
+> **Uyarı**
+>
+> `replaceAll` içindeki ikinci parametre düz metin gibi görünse de `$` ve `\` karakterleri özel anlam taşır. Dışarıdan gelen değerler doğrudan yazılmamalı; önce `Matcher.quoteReplacement` ile güvenli hale getirilmelidir.
 
 #### 7. `Pattern.quote` ve `split`
 
@@ -301,9 +301,9 @@ public class EmailFormat {
 }
 ```
 
-{% hint style="success" %}
-`Pattern` immutable ve thread-safe olduğu için sınıf seviyesinde güvenle paylaşılabilir. Her doğrulama çağrısında yeni bir `Matcher` üretilmesi yeterlidir.
-{% endhint %}
+> **İpucu**
+>
+> `Pattern` immutable ve thread-safe olduğu için sınıf seviyesinde güvenle paylaşılabilir. Her doğrulama çağrısında yeni bir `Matcher` üretilmesi yeterlidir.
 
 #### 9. `String.matches()` Her Çağrıda Derleme Yapar
 
@@ -330,9 +330,9 @@ public class StringMatchesAcik {
 }
 ```
 
-{% hint style="warning" %}
-Tek seferlik kontrol için `String.matches()` kabul edilebilir. Ancak bir döngüde, bir doğrulama katmanında veya yüksek trafikli bir uygulamada tekrar tekrar çağrılıyorsa, önceden derlenmiş `static final Pattern` tercih edilmelidir.
-{% endhint %}
+> **Uyarı**
+>
+> Tek seferlik kontrol için `String.matches()` kabul edilebilir. Ancak bir döngüde, bir doğrulama katmanında veya yüksek trafikli bir uygulamada tekrar tekrar çağrılıyorsa, önceden derlenmiş `static final Pattern` tercih edilmelidir.
 
 #### 10. Küçük Tam Örnek: `key=value` ve Tarih Ayrıştırma
 
@@ -434,9 +434,9 @@ public final class Email {
 }
 ```
 
-{% hint style="danger" %}
-Bu kalıp yalnızca formatı kontrol eder; adresin gerçekten var olduğunu veya teslim alabildiğini kanıtlamaz. Gerçek kanıt doğrulama e-postası ve onay akışıdır. Ayrıca örnekteki basitleştirilmiş local part ve domain kuralları ürün gereksinimine göre genişletilmelidir; aşırı sıkılaştırma meşru adresleri reddeder.
-{% endhint %}
+> **Dikkat**
+>
+> Bu kalıp yalnızca formatı kontrol eder; adresin gerçekten var olduğunu veya teslim alabildiğini kanıtlamaz. Gerçek kanıt doğrulama e-postası ve onay akışıdır. Ayrıca örnekteki basitleştirilmiş local part ve domain kuralları ürün gereksinimine göre genişletilmelidir; aşırı sıkılaştırma meşru adresleri reddeder.
 
 Kullanıcıdan gelen bir parçayı literal olarak aramak gerekiyorsa `Pattern.quote()` kullanılmalıdır; ayrıntı için [Java'da escaping](./java-escaping.md) sayfasına bakılabilir.
 

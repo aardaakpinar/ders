@@ -10,23 +10,15 @@ Aynı koşul ("aktif müşteri", "İstanbul'daki müşteri") birçok yerde tekra
 
 Her koşul bir **specification** nesnesidir. Nesne, bir öğenin koşulu sağlayıp sağlamadığını söyler (`isSatisfiedBy`) veya bir sorgu koşuluna çevrilir.
 
-{% stepper %}
-{% step %}
-## Basit koşulları ayrı specification olarak yazın
-{% endstep %}
+### 1. Basit koşulları ayrı specification olarak yazın
 
-{% step %}
-## Karmaşık koşulları birleştirin
+### 2. Karmaşık koşulları birleştirin
 
 `and`, `or`, `not` ile birleştirilerek karmaşık koşullar üretilir.
-{% endstep %}
 
-{% step %}
-## Aynı specification'ı farklı yerlerde kullanın
+### 3. Aynı specification'ı farklı yerlerde kullanın
 
 Aynı specification hem bellek içi doğrulamada hem repository sorgusunda kullanılır.
-{% endstep %}
-{% endstepper %}
 
 Böylece iş kuralları tek yerde ve adlandırılmış biçimde durur.
 

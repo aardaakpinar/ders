@@ -162,4 +162,3 @@ _start:
 2. Bir sayının 7. bitini tersleyen kod yaz.
 3. Küçük harfleri büyük harfe çeviren bir program yaz. Bir string'in her karakterine `and al, 0xDF` uygula (Bölüm 13 bilgisiyle).
 4. `rol` ve `ror` kullanarak 32 bit bir sayının bayt sırasını ters çevir (endian dönüşümü). Sonra `bswap` komutunu bul ve karşılaştır.
-

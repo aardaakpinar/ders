@@ -2,9 +2,9 @@
 
 Java'da regex `Pattern` ile derlenir ve `Matcher` ile bir metin üzerinde çalıştırılır. `Pattern` immutable ve thread-safe'dir; `Matcher` eşleşme konumunu tutan stateful bir nesnedir.
 
-{% hint style="info" %}
-Dilden bağımsız regex kuralları [ortak çekirdekte](../README.md), Java'ya özgü diğer yapılar [Java'ya özgü yapılar](./java-ozel-yapilar.md) ve [Java'da escaping](./java-escaping.md) sayfalarındadır.
-{% endhint %}
+> **Bilgi**
+>
+> Dilden bağımsız regex kuralları [ortak çekirdekte](../README.md), Java'ya özgü diğer yapılar [Java'ya özgü yapılar](./java-ozel-yapilar.md) ve [Java'da escaping](./java-escaping.md) sayfalarındadır.
 
 #### 1. Java Regex Architecture
 
@@ -52,13 +52,13 @@ flowchart TD
     end
 ```
 
-{% hint style="info" %}
-Regex'in derlenmiş iç yapısının basitleştirilmiş temsili.
-{% endhint %}
+> **Bilgi**
+>
+> Regex'in derlenmiş iç yapısının basitleştirilmiş temsili.
 
-{% hint style="warning" %}
-Buradaki compilation işlemini Java kaynak kodunun bytecode'a derlenmesiyle karıştırmamalısın. Regex compilation, regex ifadesinin motor tarafından çalıştırılabilecek bir iç yapıya dönüştürülmesidir.
-{% endhint %}
+> **Uyarı**
+>
+> Buradaki compilation işlemini Java kaynak kodunun bytecode'a derlenmesiyle karıştırmamalısın. Regex compilation, regex ifadesinin motor tarafından çalıştırılabilecek bir iç yapıya dönüştürülmesidir.
 
 #### 3. Regex motorunun iç yapısı
 
@@ -75,9 +75,9 @@ flowchart LR
     C --> E([Eşleşme])
 ```
 
-{% hint style="info" %}
-Temsili regex yürütme grafiği; OpenJDK'nin gerçek Node sınıflarının birebir gösterimi değildir.
-{% endhint %}
+> **Bilgi**
+>
+> Temsili regex yürütme grafiği; OpenJDK'nin gerçek Node sınıflarının birebir gösterimi değildir.
 
 Motor önce `a` karakterini, ardından en az bir `b` karakterini, son olarak da `c` karakterini eşleştirmeye çalışır.
 
@@ -141,9 +141,9 @@ Immutability, yani nesnenin oluşturulduktan sonra değiştirilememesi, Value Ob
 | Eşleşme durumu tutar  | Hayır   | Evet                    |
 | `final` class         | Evet    | Evet                    |
 
-{% hint style="warning" %}
-Java dokümantasyonu Pattern nesnelerinin immutable olduğunu ve farklı thread'ler tarafından güvenle paylaşılabileceğini açıkça belirtir. Matcher için ise aynı garanti verilmez.
-{% endhint %}
+> **Uyarı**
+>
+> Java dokümantasyonu Pattern nesnelerinin immutable olduğunu ve farklı thread'ler tarafından güvenle paylaşılabileceğini açıkça belirtir. Matcher için ise aynı garanti verilmez.
 
 ##### Neden Matcher thread safe değil?
 
@@ -170,9 +170,9 @@ flowchart LR
     T3["Thread 3"] --> M
 ```
 
-{% hint style="warning" %}
-Bir thread eşleşme yaparken başka bir thread Matcher'ın input veya eşleşme durumunu değiştirirse hatalı sonuçlar oluşabilir. Bu nedenle doğrulama sınıfında Pattern'i paylaşabiliriz ancak her doğrulama işlemi için bağımsız Matcher kullanmalıyız.
-{% endhint %}
+> **Uyarı**
+>
+> Bir thread eşleşme yaparken başka bir thread Matcher'ın input veya eşleşme durumunu değiştirirse hatalı sonuçlar oluşabilir. Bu nedenle doğrulama sınıfında Pattern'i paylaşabiliriz ancak her doğrulama işlemi için bağımsız Matcher kullanmalıyız.
 
 #### 7. Pattern.compile() neden her seferinde çağrılmamalı?
 
@@ -189,9 +189,9 @@ Doğrulama sayısı (örnek): **84.000**
 
 Önlenen regex derleme işlemi: **83.999**
 
-{% hint style="info" %}
-Tek sınıf yüklemesi ve sabit regex varsayımıyla işlem sayısı karşılaştırmasıdır. Performans benchmark sonucu değildir.
-{% endhint %}
+> **Bilgi**
+>
+> Tek sınıf yüklemesi ve sabit regex varsayımıyla işlem sayısı karşılaştırmasıdır. Performans benchmark sonucu değildir.
 
 Bu yaklaşım **Reusability ve Resource Optimization** sağlar.
 
@@ -219,13 +219,13 @@ flowchart TD
     P --- C["Email C<br/>c@ex.com"]
 ```
 
-{% hint style="info" %}
-Static field her Email nesnesinde ayrı ayrı saklanmaz.
-{% endhint %}
+> **Bilgi**
+>
+> Static field her Email nesnesinde ayrı ayrı saklanmaz.
 
-{% hint style="warning" %}
-Burada `final` keyword'ünün tek başına Pattern'i immutable yapmadığını hatırlamak gerekir. Pattern zaten Java tarafından immutable olarak tasarlanmış bir sınıftır. `final` field ise referansın değiştirilmesini engeller.
-{% endhint %}
+> **Uyarı**
+>
+> Burada `final` keyword'ünün tek başına Pattern'i immutable yapmadığını hatırlamak gerekir. Pattern zaten Java tarafından immutable olarak tasarlanmış bir sınıftır. `final` field ise referansın değiştirilmesini engeller.
 
 #### 9. Matcher metotları
 
@@ -250,13 +250,13 @@ Regex ifademiz `[0-9]+` olsun.
 | Start Index           | 3      |
 | End Index (exclusive) | 6      |
 
-{% hint style="info" %}
-Bu eğitim aracı Java Matcher metotlarının temel davranışlarını simüle eder; araç JavaScript motoruyla çalışır. Kesin Java davranışı için örnekleri JShell veya bir Java projesinde çalıştırmak gerekir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu eğitim aracı Java Matcher metotlarının temel davranışlarını simüle eder; araç JavaScript motoruyla çalışır. Kesin Java davranışı için örnekleri JShell veya bir Java projesinde çalıştırmak gerekir.
 
-{% hint style="info" %}
-Adresin tamamını doğrulamak için `matches()` kullanılır.
-{% endhint %}
+> **Bilgi**
+>
+> Adresin tamamını doğrulamak için `matches()` kullanılır.
 
 #### 10. Matcher neden stateful bir nesnedir?
 
@@ -293,9 +293,9 @@ Java'nın String sınıfında da `matches()` isimli bir metot bulunur.
 | Capturing Groups erişimi  | Hayır              | Matcher üzerinden         |
 | Regex flags               | Inline olarak      | API üzerinden de          |
 
-{% hint style="info" %}
-Doğrulama uygulama boyunca tekrarlandığı için önceden derlenmiş Pattern yaklaşımı daha uygundur.
-{% endhint %}
+> **Bilgi**
+>
+> Doğrulama uygulama boyunca tekrarlandığı için önceden derlenmiş Pattern yaklaşımı daha uygundur.
 
 #### 12. PatternSyntaxException nedir?
 
@@ -316,9 +316,9 @@ Hata sınıflandırması açısından önemli bir ayrım var.
 | `InvalidEmailException`  | Kullanıcı geçersiz email gönderdi.                               |
 | `PatternSyntaxException` | Geliştirici veya dinamik pattern kaynağı hatalı regex tanımladı. |
 
-{% hint style="warning" %}
-Sabit bir regex kullanıyorsak `PatternSyntaxException` bir programlama hatasıdır. Kullanıcıya ait bir validation hatası olarak ele almamalıyız.
-{% endhint %}
+> **Uyarı**
+>
+> Sabit bir regex kullanıyorsak `PatternSyntaxException` bir programlama hatasıdır. Kullanıcıya ait bir validation hatası olarak ele almamalıyız.
 
 #### 13. Value Object doğrulama akışı
 
@@ -332,9 +332,9 @@ flowchart TD
     F --> G["Email Instance<br/>Geçerli ve normalize edilmiş değer saklanır."]
 ```
 
-{% hint style="info" %}
-Bu işlem sırası kavramsal bir taslaktır. Local part ve domain kısmının ayrı mı yoksa tek Pattern ile mi doğrulanacağı regex tasarımı sırasında belirlenir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu işlem sırası kavramsal bir taslaktır. Local part ve domain kısmının ayrı mı yoksa tek Pattern ile mi doğrulanacağı regex tasarımı sırasında belirlenir.
 
 #### Alıştırmalar
 

@@ -1,7 +1,3 @@
----
-description: Linux x86-64 sık kullanılan sistem çağrıları
----
-
 # A: Syscall tablosu
 
 | Numara | Ad            | Açıklama                |
@@ -36,4 +32,3 @@ description: Linux x86-64 sık kullanılan sistem çağrıları
 Tam liste için: [`man 2 syscalls`](https://man7.org/linux/man-pages/man2/syscalls.2.html) veya sisteminde `/usr/include/asm/unistd_64.h`.
 
 Her syscall'ın ayrıntıları için `man 2 write`, `man 2 open` gibi kılavuz sayfalarına bak.
-

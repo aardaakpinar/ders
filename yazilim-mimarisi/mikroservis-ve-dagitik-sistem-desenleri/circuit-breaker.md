@@ -10,25 +10,17 @@ Bir servis yavaşladığında veya çöktüğünde, onu çağıran servisler de 
 
 Devre üç durumdan birinde olur:
 
-{% stepper %}
-{% step %}
-## Closed (kapalı)
+### 1. Closed (kapalı)
 
 İstekler normal geçer, hatalar sayılır.
-{% endstep %}
 
-{% step %}
-## Open (açık)
+### 2. Open (açık)
 
 Hata eşiği aşıldığında devre açılır. İstekler çağrılmadan hemen reddedilir veya fallback döner.
-{% endstep %}
 
-{% step %}
-## Half-Open (yarı açık)
+### 3. Half-Open (yarı açık)
 
 Bekleme süresi dolunca birkaç deneme isteği geçirilir. Başarılıysa devre kapanır, değilse tekrar açılır.
-{% endstep %}
-{% endstepper %}
 
 Devre açıkken sistem, bozuk servise yük bindirmez ve toparlanması için zaman tanır.
 
@@ -61,7 +53,6 @@ Devre açıkken sistem, bozuk servise yük bindirmez ve toparlanması için zama
 
 Kod örnekleri varsayılan olarak gizlidir. Görmek için başlığa tıklayın.
 
-{% code title="Kodu göster: TypeScript" expandable="true" %}
 ```ts
 class CircuitBreaker {
   private failures = 0;
@@ -97,7 +88,6 @@ class CircuitBreaker {
 const breaker = new CircuitBreaker();
 const rate = await breaker.exec(() => fetchRate(), () => cachedRate);
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

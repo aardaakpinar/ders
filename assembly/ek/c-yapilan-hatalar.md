@@ -17,4 +17,3 @@
 | `ld: warning: missing .note.GNU-stack section implies executable stack`       | Zararsız uyarı. Dosyanın sonuna `section .note.GNU-stack noalloc noexec nowrite progbits` satırını ekleyerek susturabilirsin |
 | `ld: warning: cannot find entry symbol _start`                                | `global _start` yazmamışsın veya `gcc` ile bağlayıp `main` kullanman gerekir                                                 |
 | Yazılan ve beklenen çıktı farklı, nedeni anlaşılmıyor                         | **GDB** ile komut komut izle ve `strace` ile syscall'lara bak                                                                |
-

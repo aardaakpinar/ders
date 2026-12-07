@@ -11,23 +11,13 @@ Karmaşık bir veri işleme akışı tek bir büyük fonksiyonda yazıldığınd
 * **Filtre:** Tek bir iş yapan bağımsız adım.
 * **Boru (pipe):** Filtreler arasındaki veri akışı.
 
-{% stepper %}
-{% step %}
-## Kaynak veriyi üretir
-{% endstep %}
+### 1. Kaynak veriyi üretir
 
-{% step %}
-## İlk filtre veriyi dönüştürüp çıktıyı sonraki adıma verir
-{% endstep %}
+### 2. İlk filtre veriyi dönüştürüp çıktıyı sonraki adıma verir
 
-{% step %}
-## Zincir sonuna kadar devam eder
-{% endstep %}
+### 3. Zincir sonuna kadar devam eder
 
-{% step %}
-## Hedef nihai çıktıyı alır
-{% endstep %}
-{% endstepper %}
+### 4. Hedef nihai çıktıyı alır
 
 Filtreler birbirinden habersiz ve aynı arayüzdedir; bu nedenle sırası değiştirilebilir, biri eklenip çıkarılabilir.
 

@@ -2,9 +2,9 @@
 
 Regex içerisinde bazı karakterler özel bir görev üstlenir. Bu karakterleri kendi anlamlarıyla, yani normal karakter olarak kullanmak istediğimizde escape mekanizmasına başvururuz. JavaScript'te regex'i bir regex literal içinde yazdığımızda kaçış tek backslash ile gösterilir: `/\./`.
 
-{% hint style="info" %}
-Java'da regex bir String içinden kurulduğunda ikinci bir kaçış katmanı eklenir; ayrıntı için [Java'da escaping](../java/java-escaping.md) sayfasına bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> Java'da regex bir String içinden kurulduğunda ikinci bir kaçış katmanı eklenir; ayrıntı için [Java'da escaping](../java/java-escaping.md) sayfasına bakılabilir.
 
 #### 1. Metacharacters — Özel karakterler
 
@@ -12,7 +12,19 @@ Regex içerisinde bazı karakterler doğrudan kendilerini temsil etmez. Bunun ye
 
 Bu karakterlere **Metacharacters** denir.
 
-<table data-search="false"><thead><tr><th>Karakter</th><th>Regex içerisindeki görevi</th></tr></thead><tbody><tr><td><code>.</code></td><td>Herhangi bir karakter (varsayılan olarak satır sonları hariç)</td></tr><tr><td><code>*</code></td><td>Sıfır veya daha fazla tekrar</td></tr><tr><td><code>+</code></td><td>Bir veya daha fazla tekrar</td></tr><tr><td><code>?</code></td><td>Opsiyonel öğe ve diğer özel işlemler</td></tr><tr><td><code>^</code></td><td>Başlangıç</td></tr><tr><td><code>$</code></td><td>Bitiş</td></tr><tr><td><code>()</code></td><td>Gruplama</td></tr><tr><td><code>[]</code></td><td>Karakter kümesi</td></tr><tr><td><code>{}</code></td><td>Tekrar miktarı</td></tr><tr><td><code>|</code></td><td>Alternatif</td></tr><tr><td><code>\</code></td><td>Escape ve özel ifadeler</td></tr></tbody></table>
+| Karakter | Regex içerisindeki görevi |
+| --- | --- |
+| `.` | Herhangi bir karakter (varsayılan olarak satır sonları hariç) |
+| `*` | Sıfır veya daha fazla tekrar |
+| `+` | Bir veya daha fazla tekrar |
+| `?` | Opsiyonel öğe ve diğer özel işlemler |
+| `^` | Başlangıç |
+| `$` | Bitiş |
+| `()` | Gruplama |
+| `[]` | Karakter kümesi |
+| `{}` | Tekrar miktarı |
+| `\|` | Alternatif |
+| `\` | Escape ve özel ifadeler |
 
 Peki regex motoruna bu karakterlerin özel anlamlarını kullanmak istemediğimizi nasıl söyleriz?
 
@@ -52,15 +64,28 @@ console.log(/a\.b/.test("acb")); // false — yalnızca gerçek nokta
 * Regex Pattern: `a.b`
 * Hazır girdiler: `a.b`, `a5b`, `acb`, `a@b`, `ab`
 
-{% hint style="info" %}
-Bu eğitim aracı JavaScript regex motorunu kullanır. Burada görünen temel davranış diğer regex motorlarında da aynı şekilde işler.
-{% endhint %}
+> **Bilgi**
+>
+> Bu eğitim aracı JavaScript regex motorunu kullanır. Burada görünen temel davranış diğer regex motorlarında da aynı şekilde işler.
 
 #### 3. Özel karakterleri normal karakter olarak kullanmak
 
 Aynı escaping mantığını diğer metacharacter'lar üzerinde de uygulayabiliriz.
 
-<table data-search="false"><thead><tr><th>Normal regex</th><th>Escape edilmiş</th><th>Eşleşen karakter</th></tr></thead><tbody><tr><td><code>.</code></td><td><code>\.</code></td><td><code>.</code></td></tr><tr><td><code>+</code></td><td><code>\+</code></td><td><code>+</code></td></tr><tr><td><code>*</code></td><td><code>\*</code></td><td><code>*</code></td></tr><tr><td><code>?</code></td><td><code>\?</code></td><td><code>?</code></td></tr><tr><td><code>$</code></td><td><code>\$</code></td><td><code>$</code></td></tr><tr><td><code>^</code></td><td><code>\^</code></td><td><code>^</code></td></tr><tr><td><code>(</code></td><td><code>\(</code></td><td><code>(</code></td></tr><tr><td><code>)</code></td><td><code>\)</code></td><td><code>)</code></td></tr><tr><td><code>[</code></td><td><code>\[</code></td><td><code>[</code></td></tr><tr><td><code>]</code></td><td><code>\]</code></td><td><code>]</code></td></tr><tr><td><code>|</code></td><td><code>|</code></td><td>Alternasyon karakteri</td></tr><tr><td><code>\</code></td><td><code>\\</code></td><td><code>\</code></td></tr></tbody></table>
+| Normal regex | Escape edilmiş | Eşleşen karakter |
+| --- | --- | --- |
+| `.` | `\.` | `.` |
+| `+` | `\+` | `+` |
+| `*` | `\*` | `*` |
+| `?` | `\?` | `?` |
+| `$` | `\$` | `$` |
+| `^` | `\^` | `^` |
+| `(` | `\(` | `(` |
+| `)` | `\)` | `)` |
+| `[` | `\[` | `[` |
+| `]` | `\]` | `]` |
+| `\|` | `\|` | Alternasyon karakteri |
+| `\` | `\\` | `\` |
 
 Örneğin `a+b` ifadesinde `+`, `a` karakterinin tekrar etmesini sağlar.
 
@@ -68,19 +93,29 @@ Ancak `a\+b` ifadesinde artı işareti artık bir operatör değildir.
 
 #### 4. Character Class içerisinde Escaping
 
-{% hint style="warning" %}
-Burada önemli bir istisna bulunuyor. Bazı metacharacter'lar köşeli parantez içerisinde özel anlamlarını kaybeder.
-{% endhint %}
+> **Uyarı**
+>
+> Burada önemli bir istisna bulunuyor. Bazı metacharacter'lar köşeli parantez içerisinde özel anlamlarını kaybeder.
 
 Örneğin: `[.+*?]`
 
 Bu karakter kümesi nokta, artı, yıldız veya soru işareti karakterlerinden herhangi birini eşleştirir.
 
-<table data-search="false"><thead><tr><th>Karakter</th><th>Character Class dışında</th><th>Character Class içinde</th></tr></thead><tbody><tr><td><code>.</code></td><td>Herhangi bir karakter</td><td>Normal nokta</td></tr><tr><td><code>+</code></td><td>Quantifier</td><td>Normal artı</td></tr><tr><td><code>*</code></td><td>Quantifier</td><td>Normal yıldız</td></tr><tr><td><code>?</code></td><td>Quantifier</td><td>Normal soru işareti</td></tr><tr><td><code>$</code></td><td>Bitiş anchor</td><td>Normal dolar işareti</td></tr><tr><td><code>-</code></td><td>Normal tire</td><td>Aralık belirtebilir</td></tr><tr><td><code>^</code></td><td>Başlangıç anchor</td><td>Kümenin başında negation</td></tr><tr><td><code>\</code></td><td>Escape</td><td>Escape</td></tr><tr><td><code>]</code></td><td>Genellikle literal</td><td>Küme kapanışı</td></tr></tbody></table>
+| Karakter | Character Class dışında | Character Class içinde |
+| --- | --- | --- |
+| `.` | Herhangi bir karakter | Normal nokta |
+| `+` | Quantifier | Normal artı |
+| `*` | Quantifier | Normal yıldız |
+| `?` | Quantifier | Normal soru işareti |
+| `$` | Bitiş anchor | Normal dolar işareti |
+| `-` | Normal tire | Aralık belirtebilir |
+| `^` | Başlangıç anchor | Kümenin başında negation |
+| `\` | Escape | Escape |
+| `]` | Genellikle literal | Küme kapanışı |
 
-{% hint style="info" %}
-Bazı motorlar karakter kümeleri içinde ek işlemler de tanımlar. Motorlar arası farklar için [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasına bakabilirsin.
-{% endhint %}
+> **Bilgi**
+>
+> Bazı motorlar karakter kümeleri içinde ek işlemler de tanımlar. Motorlar arası farklar için [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasına bakabilirsin.
 
 ##### 4.1. Tire neden önemli?
 
@@ -95,9 +130,9 @@ Ancak karakter kümesi içerisinde tire, bir karakter aralığı tanımlamak iç
 | `[az-]`  | a, z veya tire                 |
 | `[a\-z]` | a, tire veya z                 |
 
-{% hint style="info" %}
-Tireyi kümenin sonuna koyarak veya escape ederek normal karakter olarak kullanabiliriz. Bu bilgi email format doğrulamasında işe yarar.
-{% endhint %}
+> **Bilgi**
+>
+> Tireyi kümenin sonuna koyarak veya escape ederek normal karakter olarak kullanabiliriz. Bu bilgi email format doğrulamasında işe yarar.
 
 #### 5. Predefined Character Classes
 
@@ -130,9 +165,9 @@ console.log(input.match(/\d/g)); // ["1", "2", "3"]
 console.log(input.match(/\w/g)); // harfler, rakamlar ve alt çizgi
 ```
 
-{% hint style="info" %}
-Bu ifadelerin kapsamı motor ve flag ayarlarına göre değişebilir. JavaScript tarafındaki flag'ler için [JavaScript flag'leri](../javascript-typescript/js-flagler.md), genel karşılaştırma için [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasına bakabilirsin.
-{% endhint %}
+> **Bilgi**
+>
+> Bu ifadelerin kapsamı motor ve flag ayarlarına göre değişebilir. JavaScript tarafındaki flag'ler için [JavaScript flag'leri](../javascript-typescript/js-flagler.md), genel karşılaştırma için [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasına bakabilirsin.
 
 ##### 5.1. Predefined Character Classes simülasyonu
 
@@ -140,9 +175,9 @@ Bu ifadelerin kapsamı motor ve flag ayarlarına göre değişebilir. JavaScript
 * Input String: `User_123+test@gmail.com`
 * Seçilen karakter sınıfı: `\d`
 
-{% hint style="info" %}
-Bu eğitim aracı JavaScript regex motorunu kullanır. Diğer motorlarda `\s` ve Unicode sınıflarının kapsamı bazı durumlarda farklılık gösterebilir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu eğitim aracı JavaScript regex motorunu kullanır. Diğer motorlarda `\s` ve Unicode sınıflarının kapsamı bazı durumlarda farklılık gösterebilir.
 
 #### 6. Email doğrulamasına uygulayalım
 

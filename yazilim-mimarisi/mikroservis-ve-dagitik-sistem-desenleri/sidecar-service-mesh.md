@@ -12,27 +12,17 @@ Mikroservislerde her servis, aynı ortak işleri (şifreleme, yeniden deneme, lo
 * **Data plane:** Tüm sidecar proxy'lerinin oluşturduğu trafik katmanı.
 * **Control plane:** Proxy'lere politika ve yapılandırmayı dağıtan yönetim katmanı.
 
-{% stepper %}
-{% step %}
-## Uygulama bir servise istek gönderir
-{% endstep %}
+### 1. Uygulama bir servise istek gönderir
 
-{% step %}
-## İstek önce kendi sidecar'ına gider
-{% endstep %}
+### 2. İstek önce kendi sidecar'ına gider
 
-{% step %}
-## Sidecar isteği işler
+### 3. Sidecar isteği işler
 
 Sidecar şifreler (mTLS), yönlendirir, yeniden dener, metrik ve iz toplar.
-{% endstep %}
 
-{% step %}
-## Karşı servisin sidecar'ı isteği iletir
+### 4. Karşı servisin sidecar'ı isteği iletir
 
 Karşı servisin sidecar'ı isteği alıp uygulamaya iletir.
-{% endstep %}
-{% endstepper %}
 
 Uygulama kodu değişmez, ortak kaygılar altyapı katmanında çözülür.
 

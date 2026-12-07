@@ -12,23 +12,13 @@ Kurumda birçok bağımsız sistem aynı iş fonksiyonlarına (müşteri sorgula
 * **ESB (Enterprise Service Bus):** Yönlendirme, dönüşüm ve protokol çevirisi yapan merkezi aracı.
 * **Servis kayıt defteri:** Servislerin keşfedilmesini sağlar.
 
-{% stepper %}
-{% step %}
-## Servisler sözleşmeleriyle yayınlanır
-{% endstep %}
+### 1. Servisler sözleşmeleriyle yayınlanır
 
-{% step %}
-## İstemci servisi ESB aracılığıyla çağırır
-{% endstep %}
+### 2. İstemci servisi ESB aracılığıyla çağırır
 
-{% step %}
-## ESB mesajı yönlendirir, gerekirse biçimini dönüştürür
-{% endstep %}
+### 3. ESB mesajı yönlendirir, gerekirse biçimini dönüştürür
 
-{% step %}
-## Servis yanıt verir
-{% endstep %}
-{% endstepper %}
+### 4. Servis yanıt verir
 
 SOA kurumsal yeniden kullanıma, mikroservisler ise bağımsız dağıtıma odaklanır.
 

@@ -16,37 +16,25 @@ Sorumluluk üç role ayrılır:
 
 Tipik web akışı:
 
-{% stepper %}
-{% step %}
-## Kullanıcı bir istek gönderir
+### 1. Kullanıcı bir istek gönderir
 
 Kullanıcı bir istek gönderir (URL, form).
-{% endstep %}
 
-{% step %}
-## Router isteği yönlendirir
+### 2. Router isteği yönlendirir
 
 Router isteği ilgili Controller eylemine yönlendirir.
-{% endstep %}
 
-{% step %}
-## Controller girdiyi işler
+### 3. Controller girdiyi işler
 
 Controller girdiyi doğrular ve Model'den veri ister veya durum değiştirir.
-{% endstep %}
 
-{% step %}
-## Controller sonucu View'a verir
+### 4. Controller sonucu View'a verir
 
 Controller sonucu View'a verir.
-{% endstep %}
 
-{% step %}
-## View yanıtı üretir
+### 5. View yanıtı üretir
 
 View HTML üretir ve yanıt olarak döner.
-{% endstep %}
-{% endstepper %}
 
 Masaüstü MVC'sinde View, Model'i doğrudan gözlemleyebilir. Web MVC'sinde ise View yalnızca Controller'ın verdiği veriyi çizer.
 

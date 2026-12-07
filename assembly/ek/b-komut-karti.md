@@ -82,4 +82,3 @@
 | `%macro` / `%endmacro`             | makro                                 |
 | `%include "dosya"`                 | dosya dahil et                        |
 | `default rel`                      | RIP-göreli adreslemeyi varsayılan yap |
-

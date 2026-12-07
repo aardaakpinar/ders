@@ -10,23 +10,13 @@ MVC'de View ile Model arasındaki bağ ve Controller'ın arayüze sızması, sun
 
 View, yalnızca iki iş yapar: kullanıcı olaylarını Presenter'a iletmek ve Presenter'ın verdiği veriyi göstermek. Presenter, View'ı somut sınıfıyla değil **arayüzüyle** tanır.
 
-{% stepper %}
-{% step %}
-## Kullanıcı bir butona tıklar
-{% endstep %}
+### 1. Kullanıcı bir butona tıklar
 
-{% step %}
-## View bu olayı Presenter'a iletir
-{% endstep %}
+### 2. View bu olayı Presenter'a iletir
 
-{% step %}
-## Presenter girdiyi View arayüzünden okur, Model'i çağırır
-{% endstep %}
+### 3. Presenter girdiyi View arayüzünden okur, Model'i çağırır
 
-{% step %}
-## Presenter sonucu View arayüzünün metotlarıyla (showError, navigate vb.) ekrana yansıtır
-{% endstep %}
-{% endstepper %}
+### 4. Presenter sonucu View arayüzünün metotlarıyla (showError, navigate vb.) ekrana yansıtır
 
 Testte gerçek View yerine sahte (mock) bir View verilir, böylece ekran olmadan tüm sunum mantığı sınanır.
 

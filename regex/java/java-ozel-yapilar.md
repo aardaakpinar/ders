@@ -2,9 +2,9 @@
 
 Java regex motorunda mutlak anchor'lar (`\A`, `\Z`, `\z`) ve possessive quantifier'lar (`*+`, `++`, `?+`, `{n,m}+`) bulunur. Ortak kurallar [Anchors](../baslangic/anchors.md) ve [Greedy ve Lazy Quantifier'lar](../orta/greedy-ve-lazy.md) sayfalarındadır.
 
-{% hint style="info" %}
-Buradaki örnekler doğrudan Java API'sini kullanır; `Pattern`, `Matcher`, `find()` ve `matches()` yalnızca bu tür Java sayfalarında görünür.
-{% endhint %}
+> **Bilgi**
+>
+> Buradaki örnekler doğrudan Java API'sini kullanır; `Pattern`, `Matcher`, `find()` ve `matches()` yalnızca bu tür Java sayfalarında görünür.
 
 #### 1. Mutlak anchor'lar: `\A`, `\Z` ve `\z`
 
@@ -40,9 +40,9 @@ System.out.println(Pattern.compile("\\Asatır\\z", Pattern.MULTILINE)
         .matcher(metin).find());                        // false
 ```
 
-{% hint style="warning" %}
-Son satır sonu karakterini kabul edip etmemek önemliyse `$` yerine `\Z` veya `\z` kullanılmalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Son satır sonu karakterini kabul edip etmemek önemliyse `$` yerine `\Z` veya `\z` kullanılmalıdır.
 
 #### 2. Possessive quantifier'lar
 
@@ -66,9 +66,9 @@ System.out.println("aaaa".matches("a{2,4}+a")); // false
 
 `a+` dört `a` karakterini tüketip son `a` için birini geri bırakır. `a++` geri bırakmadığı için sonda `a` kalmaz ve eşleşme başarısız olur. `{2,4}+` aynı şekilde maksimum tekrarla devam eder.
 
-{% hint style="info" %}
-Possessive quantifier gereksiz geri izlemeyi azaltabilir. Ancak eşleşme davranışını değiştirdiği için yalnızca sonucun doğruluğundan emin olunduğunda kullanılmalıdır.
-{% endhint %}
+> **Bilgi**
+>
+> Possessive quantifier gereksiz geri izlemeyi azaltabilir. Ancak eşleşme davranışını değiştirdiği için yalnızca sonucun doğruluğundan emin olunduğunda kullanılmalıdır.
 
 #### 3. Adlandırılmış grup ve backreference
 
@@ -108,6 +108,6 @@ System.out.println(pattern.matcher("ali@example")
         .replaceAll(Matcher.quoteReplacement(sabit))); // $1
 ```
 
-{% hint style="warning" %}
-`quoteReplacement()` kullanılmazsa yukarıdaki `$1` birinci grubun değeriyle değiştirilir.
-{% endhint %}
+> **Uyarı**
+>
+> `quoteReplacement()` kullanılmazsa yukarıdaki `$1` birinci grubun değeriyle değiştirilir.

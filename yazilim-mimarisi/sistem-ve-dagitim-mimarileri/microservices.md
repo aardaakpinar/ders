@@ -10,31 +10,21 @@ Büyük bir monolitte her değişiklik tüm uygulamanın yeniden dağıtılması
 
 Her servis bir iş yeteneğine odaklanır ve kendi veritabanını yönetir. Servisler ağ üzerinden HTTP/gRPC ile veya olaylarla haberleşir.
 
-{% stepper %}
-{% step %}
-## Sınırları belirleyin
+### 1. Sınırları belirleyin
 
 Sınırlar iş alanına göre belirlenir (bounded context).
-{% endstep %}
 
-{% step %}
-## Servisleri bağımsız yönetin
+### 2. Servisleri bağımsız yönetin
 
 Her servis bağımsız geliştirilir, test edilir ve dağıtılır.
-{% endstep %}
 
-{% step %}
-## Sözleşmeler kullanın
+### 3. Sözleşmeler kullanın
 
 Servisler sözleşmeler (API şeması) ile konuşur.
-{% endstep %}
 
-{% step %}
-## Ortak kaygıları çözün
+### 4. Ortak kaygıları çözün
 
 Ortak kaygılar (giriş noktası, gözlemlenebilirlik, direnç) altyapı desenleriyle çözülür.
-{% endstep %}
-{% endstepper %}
 
 Başlamadan önce kendinize şunları sorun: Birden fazla bağımsız ekip var mı? Parçalar farklı hızda ölçekleniyor mu? CI/CD, izleme ve loglama olgun mu?
 

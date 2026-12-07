@@ -2,9 +2,9 @@
 
 Regex literal'i (`/desen/bayraklar`) yazım anında bellidir. Kullanıcı girdisi, yapılandırma dosyası veya bir değişken desenin parçası olacaksa `RegExp` yapıcısını kullanırız.
 
-{% hint style="info" %}
-Java'da karşılığı `Pattern.compile()`, güvenli literal arama için `Pattern.quote()` ve `Matcher.quoteReplacement()`dır; bkz. [Java'ya özgü yapılar](../java/java-ozel-yapilar.md) ve [Java'da escaping](../java/java-escaping.md).
-{% endhint %}
+> **Bilgi**
+>
+> Java'da karşılığı `Pattern.compile()`, güvenli literal arama için `Pattern.quote()` ve `Matcher.quoteReplacement()`dır; bkz. [Java'ya özgü yapılar](../java/java-ozel-yapilar.md) ve [Java'da escaping](../java/java-escaping.md).
 
 #### 1. Literal vs. yapıcı
 
@@ -72,9 +72,9 @@ console.log(re.test("exampleXcom")); // false
 console.log(re.test("example.com")); // true
 ```
 
-{% hint style="danger" %}
-`RegExp.escape()` yardımcı fonksiyonu yeni ECMAScript tekliflerindedir ve her ortamda bulunmaz. Yukarıdaki küçük fonksiyon taşınabilir çözümdür. Kullanıcı girdisinden desen üretirken [ReDoS](../ileri/redos.md) riskini de göz önünde bulundurmak gerekir.
-{% endhint %}
+> **Dikkat**
+>
+> `RegExp.escape()` yardımcı fonksiyonu yeni ECMAScript tekliflerindedir ve her ortamda bulunmaz. Yukarıdaki küçük fonksiyon taşınabilir çözümdür. Kullanıcı girdisinden desen üretirken [ReDoS](../ileri/redos.md) riskini de göz önünde bulundurmak gerekir.
 
 #### 4. `lastIndex` tuzağı
 
@@ -135,9 +135,9 @@ console.log(bulunan?.[0]); // "123"
 
 `RegExpExecArray`, eşleşme dizisinin `index`, `input` ve `groups` alanlarını da taşır tip olarak. `groups` her zaman mevcut olmadığı için optional chaining (`?.`) kullanılır.
 
-{% hint style="info" %}
-`v` bayrağı (unicodeSets) yeni motorlarda `u` modunun yerine geçebilir; karakter sınıflarında küme işlemlerini destekler. Bu kursun örnekleri `u` ile çalışır; `v` desteği hedef ortama göre ayrıca kontrol edilmelidir.
-{% endhint %}
+> **Bilgi**
+>
+> `v` bayrağı (unicodeSets) yeni motorlarda `u` modunun yerine geçebilir; karakter sınıflarında küme işlemlerini destekler. Bu kursun örnekleri `u` ile çalışır; `v` desteği hedef ortama göre ayrıca kontrol edilmelidir.
 
 #### Alıştırmalar
 **1. `new RegExp("\\d+")` ile `/\d+/` aynı deseni mi üretir?**

@@ -10,25 +10,15 @@ Mikroservislerde her servisin kendi veritabanı vardır. Tek bir ACID transactio
 
 Her adım, kendi servisinde yerel bir transaction'dır. Her adımın bir **telafi (compensating) işlemi** vardır.
 
-{% stepper %}
-{% step %}
-## Sipariş oluşturulur
-{% endstep %}
+### 1. Sipariş oluşturulur
 
-{% step %}
-## Ödeme alınır
-{% endstep %}
+### 2. Ödeme alınır
 
-{% step %}
-## Stok rezerve edilir
-{% endstep %}
+### 3. Stok rezerve edilir
 
-{% step %}
-## Kargo planlanır
+### 4. Kargo planlanır
 
 Bir adım başarısız olursa, tamamlanmış adımların telafi işlemleri ters sırayla çalışır (stok iadesi, ödeme iadesi, siparişin iptali).
-{% endstep %}
-{% endstepper %}
 
 ## Yapı
 

@@ -12,31 +12,21 @@ Her yeni özelliğin çekirdeğe eklenmesi ürünü şişirir, çekirdeği kır�
 * **Eklenti:** Belirli bir özelliği bağımsız sağlar.
 * **Sözleşme:** Eklentilerin çekirdekle nasıl konuşacağını tanımlayan arayüz.
 
-{% stepper %}
-{% step %}
-## Çekirdek başlar
+### 1. Çekirdek başlar
 
 Çekirdek başlar ve eklenti kayıt defterini hazırlar.
-{% endstep %}
 
-{% step %}
-## Eklentiler kaydolur
+### 2. Eklentiler kaydolur
 
 Eklentiler kendilerini kaydeder.
-{% endstep %}
 
-{% step %}
-## Eklentiler çağrılır
+### 3. Eklentiler çağrılır
 
 Çekirdek belirli noktalarda (hook) eklentileri çağırır.
-{% endstep %}
 
-{% step %}
-## Eklentiler yönetilir
+### 4. Eklentiler yönetilir
 
 Eklentiler bağımsız eklenir, kaldırılır veya güncellenir.
-{% endstep %}
-{% endstepper %}
 
 ## Yapı
 

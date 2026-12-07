@@ -2,13 +2,22 @@
 
 JavaScript'te regex'i iki nesne üzerinden kullanabiliriz: `RegExp` nesnesinin kendi metotları ve `String` nesnesinin regex kabul eden metotları. Hangisini seçeceğimiz, sonucun türünü (boolean, dizi, iterator, yeni metin) belirler.
 
-{% hint style="info" %}
-Ortak regex sözdizimi [ortak çekirdekte](../README.md), Java API'si [Java'da pratik kullanım](../java/java-pratik-kullanim.md) sayfasındadır.
-{% endhint %}
+> **Bilgi**
+>
+> Ortak regex sözdizimi [ortak çekirdekte](../README.md), Java API'si [Java'da pratik kullanım](../java/java-pratik-kullanim.md) sayfasındadır.
 
 #### 1. Metotların haritası
 
-<table data-search="false"><thead><tr><th>Metot</th><th>Nerede?</th><th>Dönüş</th><th>Ne için?</th></tr></thead><tbody><tr><td><code>test()</code></td><td><code>RegExp</code></td><td><code>boolean</code></td><td>Format doğrulama</td></tr><tr><td><code>exec()</code></td><td><code>RegExp</code></td><td>dizi veya <code>null</code></td><td>Ayrıntılı eşleşme, gruplar, indeksler</td></tr><tr><td><code>match()</code></td><td><code>String</code></td><td>dizi veya <code>null</code></td><td>İlk eşleşme veya tüm eşleşmeler</td></tr><tr><td><code>matchAll()</code></td><td><code>String</code></td><td>iterator</td><td>Tüm eşleşmeler + gruplar + indeksler</td></tr><tr><td><code>replace()</code></td><td><code>String</code></td><td>yeni metin</td><td>İlk eşleşmeyi değiştirme</td></tr><tr><td><code>replaceAll()</code></td><td><code>String</code></td><td>yeni metin</td><td>Tüm eşleşmeleri değiştirme</td></tr><tr><td><code>search()</code></td><td><code>String</code></td><td>index veya <code>-1</code></td><td>İlk eşleşmenin konumu</td></tr><tr><td><code>split()</code></td><td><code>String</code></td><td>dizi</td><td>Metni desenle bölme</td></tr></tbody></table>
+| Metot | Nerede? | Dönüş | Ne için? |
+| --- | --- | --- | --- |
+| `test()` | `RegExp` | `boolean` | Format doğrulama |
+| `exec()` | `RegExp` | dizi veya `null` | Ayrıntılı eşleşme, gruplar, indeksler |
+| `match()` | `String` | dizi veya `null` | İlk eşleşme veya tüm eşleşmeler |
+| `matchAll()` | `String` | iterator | Tüm eşleşmeler + gruplar + indeksler |
+| `replace()` | `String` | yeni metin | İlk eşleşmeyi değiştirme |
+| `replaceAll()` | `String` | yeni metin | Tüm eşleşmeleri değiştirme |
+| `search()` | `String` | index veya `-1` | İlk eşleşmenin konumu |
+| `split()` | `String` | dizi | Metni desenle bölme |
 
 #### 2. `test()` — hızlı doğrulama
 
@@ -20,9 +29,9 @@ console.log(format.test("29/11/2026")); // false
 
 `test()` yalnızca `true`/`false` verir; eşleşen metni veya grupları döndürmez. Bu yüzden "geçerli mi?" sorusunun en sade cevabıdır.
 
-{% hint style="warning" %}
-Desende `g` veya `y` bayrağı varsa `test()` stateful hâle gelir ve `lastIndex`'i değiştirir. Doğrulama regex'lerinde `g`/`y` kullanmayın; bkz. [Flag'ler](./js-flagler.md).
-{% endhint %}
+> **Uyarı**
+>
+> Desende `g` veya `y` bayrağı varsa `test()` stateful hâle gelir ve `lastIndex`'i değiştirir. Doğrulama regex'lerinde `g`/`y` kullanmayın; bkz. [Flag'ler](./js-flagler.md).
 
 #### 3. `exec()` — eşleşmenin ayrıntısı
 
@@ -131,9 +140,9 @@ console.log(sonuc); // "fiyat 24 ve 14"
 
 Fonksiyon argümanları sırayla: eşleşme, gruplar, offset, tüm metin (ve isimli gruplar için son argüman `groups` nesnesi).
 
-{% hint style="danger" %}
-Kullanıcıdan gelen metni değiştirme dizisi olarak doğrudan vermek `$&` gibi kalıpların yanlış yorumlanmasına yol açabilir. Sabit metin yerine fonksiyon kullanmak güvenlidir: `.replace(desen, () => kullaniciMetni)`.
-{% endhint %}
+> **Dikkat**
+>
+> Kullanıcıdan gelen metni değiştirme dizisi olarak doğrudan vermek `$&` gibi kalıpların yanlış yorumlanmasına yol açabilir. Sabit metin yerine fonksiyon kullanmak güvenlidir: `.replace(desen, () => kullaniciMetni)`.
 
 #### 7. `search()` ve `split()`
 

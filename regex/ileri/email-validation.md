@@ -2,9 +2,9 @@
 
 Email doğrulama, regex kurslarının klasik kapanış konusudur: çalışıyor gibi görünen bir kalıp yazmak kolay, güvenilir bir sınır tasarlamak zordur. Burada amaç RFC 5322'nin tamamını tek regex ile taklit etmek değil, JavaScript tarafında format kontrolünü doğru yere koymaktır. Java karşılığı [java-pratik-kullanim.md](../java/java-pratik-kullanim.md) sayfasındadır.
 
-{% hint style="danger" %}
-Regex bir email adresinin **formatını** kontrol edebilir; adresin gerçekten var olduğunu, posta kutusunun teslim alabildiğini veya kullanıcının o adrese erişebildiğini kanıtlayamaz. Gerçek kanıt, doğrulama e-postası ve onay akışıdır.
-{% endhint %}
+> **Dikkat**
+>
+> Regex bir email adresinin **formatını** kontrol edebilir; adresin gerçekten var olduğunu, posta kutusunun teslim alabildiğini veya kullanıcının o adrese erişebildiğini kanıtlayamaz. Gerçek kanıt, doğrulama e-postası ve onay akışıdır.
 
 #### 1. Önce Sınırı Doğru Çizmek
 
@@ -16,9 +16,9 @@ Regex bir email adresinin **formatını** kontrol edebilir; adresin gerçekten v
 | Adres bu kullanıcıya mı ait? | Hayır | Onay e-postası / token |
 | Domain şirket politikasına uygun mu? | Kısmen | Ayrı iş kuralı / whitelist |
 
-{% hint style="info" %}
-Format kontrolü tek başına bir doğrulama katmanıdır. "Sadece şirket domain'i kabul et" gibi kurallar ayrı bir iş kuralıdır; aynı regex'in içine gömülmesi sorumlulukları karıştırır.
-{% endhint %}
+> **Bilgi**
+>
+> Format kontrolü tek başına bir doğrulama katmanıdır. "Sadece şirket domain'i kabul et" gibi kurallar ayrı bir iş kuralıdır; aynı regex'in içine gömülmesi sorumlulukları karıştırır.
 
 #### 2. Pratik Format Kuralları
 
@@ -34,9 +34,9 @@ Bu kursta kullanılacak pratik sınırlar şunlardır:
 | TLD | En az 2 harf |
 | Unicode/IDN | Bu basit ASCII regex kapsamı dışındadır; IDN için punycode/IDNA akışı ayrı tasarlanmalıdır |
 
-{% hint style="warning" %}
-Aşağıdaki kalıp **RFC 5322'nin tamamını kapsadığını iddia etmez**. Yaygın ASCII email formatları için pragmatik bir filtredir. Tırnaklı local part, yorumlar, eski sözdizimi köşeleri ve tam IDN desteği bu kalıbın kapsamı dışındadır.
-{% endhint %}
+> **Uyarı**
+>
+> Aşağıdaki kalıp **RFC 5322'nin tamamını kapsadığını iddia etmez**. Yaygın ASCII email formatları için pragmatik bir filtredir. Tırnaklı local part, yorumlar, eski sözdizimi köşeleri ve tam IDN desteği bu kalıbın kapsamı dışındadır.
 
 #### 3. Pragmatik JS Deseni
 
@@ -74,13 +74,13 @@ const adres = "user@example.com";
 adres.match(EMAIL); // ["user@example.com"] — eşleşme yoksa null
 ```
 
-{% hint style="info" %}
-Domain label kuralı için lookaround kullanımı, kalıbı okunabilir tutar. Lookaround sözdizimini hatırlamak için [Lookahead ve Lookbehind](../orta/lookahead-ve-lookbehind.md) sayfasına bakılabilir. Metotların davranışı [js-metodlar.md](../javascript-typescript/js-metodlar.md) sayfasındadır.
-{% endhint %}
+> **Bilgi**
+>
+> Domain label kuralı için lookaround kullanımı, kalıbı okunabilir tutar. Lookaround sözdizimini hatırlamak için [Lookahead ve Lookbehind](../orta/lookahead-ve-lookbehind.md) sayfasına bakılabilir. Metotların davranışı [js-metodlar.md](../javascript-typescript/js-metodlar.md) sayfasındadır.
 
-{% hint style="warning" %}
-Bu desen tamamen ASCII'dir; `u` bayrağı eklemek sonucu değiştirmez. Unicode harf veya IDN desteği gerekiyorsa `u` bayrağıyla `\p{L}` gibi sınıflar ve ayrı bir punycode/IDNA akışı tasarlanmalıdır; bkz. [js-flagler.md](../javascript-typescript/js-flagler.md).
-{% endhint %}
+> **Uyarı**
+>
+> Bu desen tamamen ASCII'dir; `u` bayrağı eklemek sonucu değiştirmez. Unicode harf veya IDN desteği gerekiyorsa `u` bayrağıyla `\p{L}` gibi sınıflar ve ayrı bir punycode/IDNA akışı tasarlanmalıdır; bkz. [js-flagler.md](../javascript-typescript/js-flagler.md).
 
 #### 4. Normalizasyon ve Güvenli Kontrol Sırası
 
@@ -97,9 +97,9 @@ flowchart TD
     G --> H["Token ile erişim kanıtlanır"]
 ```
 
-{% hint style="warning" %}
-Domain kısmı genellikle case-insensitive kabul edilir; bu nedenle `toLowerCase()` ile normalize edilebilir. Local part teknik olarak case-sensitive olabilir; bu sayfadaki pragmatik örnekte saklanan değer olduğu gibi korunur, yalnızca format kontrolü yapılır.
-{% endhint %}
+> **Uyarı**
+>
+> Domain kısmı genellikle case-insensitive kabul edilir; bu nedenle `toLowerCase()` ile normalize edilebilir. Local part teknik olarak case-sensitive olabilir; bu sayfadaki pragmatik örnekte saklanan değer olduğu gibi korunur, yalnızca format kontrolü yapılır.
 
 #### 5. Java Sürümü
 
@@ -127,17 +127,17 @@ Gerçek doğrulama akışı genellikle şöyledir:
 4. Token veya bağlantı ile erişimi kanıtla.
 5. Ancak bundan sonra adresi "doğrulanmış" kabul et.
 
-{% hint style="success" %}
-İyi bir email doğrulama tasarımı, regex'i tek otorite olarak değil; hızlı ve ucuz bir ön kontrol olarak kullanır.
-{% endhint %}
+> **İpucu**
+>
+> İyi bir email doğrulama tasarımı, regex'i tek otorite olarak değil; hızlı ve ucuz bir ön kontrol olarak kullanır.
 
 #### 7. ReDoS ve Güvenlik Notu
 
 Email regex'leri sık sık gereksiz karmaşık hale getirilir. İç içe tekrarlar, belirsiz alternatifler ve çok uzun geri izleme zincirleri format kazancı sağlamadan performans riski oluşturabilir.
 
-{% hint style="warning" %}
-Regex'i karmaşıklaştırmadan önce uzunluk sınırı koymak, basit ve ölçülü bir kalıp seçmek daha güvenlidir. Güvenlik tarafı için [ReDoS](./redos.md) sayfası okunmalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Regex'i karmaşıklaştırmadan önce uzunluk sınırı koymak, basit ve ölçülü bir kalıp seçmek daha güvenlidir. Güvenlik tarafı için [ReDoS](./redos.md) sayfası okunmalıdır.
 
 #### Alıştırmalar
 ##### 1. Soru

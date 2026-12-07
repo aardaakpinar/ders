@@ -111,4 +111,3 @@ Stack sonsuz değildir (Linux'ta varsayılan 8 MB). Sonsuz özyineleme veya deva
 1. Üç register'ı (`rax`, `rbx`, `rcx`) push edip ters sırada pop et.
 2. `push rax` komutunu `sub` ve `mov` ile elle yaz. GDB'de her ikisinin `rsp`'ye etkisini karşılaştır.
 3. Bir string'i stack kullanarak ters çevir (her karakteri push et, sonra pop ederek yaz).
-

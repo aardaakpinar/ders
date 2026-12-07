@@ -32,9 +32,9 @@ print(m.group("yil"), m.group("ay"))  # 2026 11
 tek = re.fullmatch(r"(?P<harf>[a-z])-(?P=harf)", "a-a")
 ```
 
-{% hint style="warning" %}
-Python `re` içinde isimli geri başvuru `(?P=ad)` yazılır; `\k<ad>` yazımı `.NET` ve PCRE2 sözdizimidir, standart `re` ile çalışmaz.
-{% endhint %}
+> **Uyarı**
+>
+> Python `re` içinde isimli geri başvuru `(?P=ad)` yazılır; `\k<ad>` yazımı `.NET` ve PCRE2 sözdizimidir, standart `re` ile çalışmaz.
 
 #### 3. Lookbehind sınırı ve Python 3.11
 

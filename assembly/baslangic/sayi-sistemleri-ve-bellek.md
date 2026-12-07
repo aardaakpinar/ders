@@ -19,7 +19,17 @@
 
 Bilgisayar ikilik (binary) çalışır. Onaltılık (hex) ise ikilik sayıların kısa yazımıdır: **4 bit = 1 hex basamağı**.
 
-<table data-search="false"><thead><tr><th>Onluk</th><th>İkilik</th><th>Hex</th></tr></thead><tbody><tr><td>0</td><td>0000</td><td>0</td></tr><tr><td>5</td><td>0101</td><td>5</td></tr><tr><td>9</td><td>1001</td><td>9</td></tr><tr><td>10</td><td>1010</td><td>A</td></tr><tr><td>11</td><td>1011</td><td>B</td></tr><tr><td>12</td><td>1100</td><td>C</td></tr><tr><td>13</td><td>1101</td><td>D</td></tr><tr><td>14</td><td>1110</td><td>E</td></tr><tr><td>15</td><td>1111</td><td>F</td></tr></tbody></table>
+| Onluk | İkilik | Hex |
+| --- | --- | --- |
+| 0 | 0000 | 0 |
+| 5 | 0101 | 5 |
+| 9 | 1001 | 9 |
+| 10 | 1010 | A |
+| 11 | 1011 | B |
+| 12 | 1100 | C |
+| 13 | 1101 | D |
+| 14 | 1110 | E |
+| 15 | 1111 | F |
 
 Örnek: `0xA5` = `1010 0101` = 165 (onluk).
 
@@ -119,6 +129,3 @@ Düşük adres   └──────────────────┘
 4. `0xCA`
 
 </details>
-
-
-

@@ -10,23 +10,15 @@ Basit bir uygulamada nesne ile veritabanı arasında ayrı mapper, repository ve
 
 Her sınıf bir tabloya karşılık gelir. Nesne, kendi `find`, `save` ve `delete` metotlarına sahiptir.
 
-{% stepper %}
-{% step %}
-## `User.find(1)`
+### 1. `User.find(1)`
 
 Veritabanından kaydı alıp nesneyi oluşturur.
-{% endstep %}
 
-{% step %}
-## Alanları değiştirin
-{% endstep %}
+### 2. Alanları değiştirin
 
-{% step %}
-## `user.save()`
+### 3. `user.save()`
 
 Değişikliği veritabanına yazar.
-{% endstep %}
-{% endstepper %}
 
 Veri erişimi ve iş mantığı aynı sınıfta olduğu için hızlı geliştirilir. Ancak iş kuralı arttıkça sınıf iki sorumluluğu birden taşır.
 

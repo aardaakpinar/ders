@@ -1,7 +1,5 @@
 # Serverless FaaS
 
-
-
 > Kod fonksiyon olarak yazılır, sunucu yönetimini bulut sağlayıcı üstlenir. Fonksiyon bir olayla tetiklenir ve kullanım kadar ücretlendirilir.
 
 ## Problem
@@ -12,25 +10,15 @@ Düzensiz veya seyrek çalışan işler için sürekli açık sunucu tutmak, kul
 
 Fonksiyon, bir tetikleyiciyle (HTTP isteği, kuyruk mesajı, dosya yükleme, zamanlayıcı) çalışır.
 
-{% stepper %}
-{% step %}
-## Bir olay gerçekleşir
-{% endstep %}
+### 1. Bir olay gerçekleşir
 
-{% step %}
-## Platform fonksiyonu gerekirse yeni bir örnekle başlatır
-{% endstep %}
+### 2. Platform fonksiyonu gerekirse yeni bir örnekle başlatır
 
-{% step %}
-## Fonksiyon işini yapar ve sonuç döner
-{% endstep %}
+### 3. Fonksiyon işini yapar ve sonuç döner
 
-{% step %}
-## Kullanılmayan örnekler kapatılır
+### 4. Kullanılmayan örnekler kapatılır
 
 Ücret çalışma süresine göre hesaplanır.
-{% endstep %}
-{% endstepper %}
 
 Fonksiyonlar durumsuz (stateless) olmalıdır. Kalıcı veri harici bir depoya yazılır.
 

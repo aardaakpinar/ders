@@ -14,25 +14,15 @@ Araya bir katman konur. Bu katman:
 * Dış modeli kendi domain modelinize çevirir (**translator**).
 * Yeni domain'e yalnızca temiz, kendi dilinizde veri sunar (**facade**).
 
-{% stepper %}
-{% step %}
-## Domain bir arayüz üzerinden veri ister
-{% endstep %}
+### 1. Domain bir arayüz üzerinden veri ister
 
-{% step %}
-## ACL, eski sistemi çağırır
-{% endstep %}
+### 2. ACL, eski sistemi çağırır
 
-{% step %}
-## Gelen veriyi kendi modele çevirir
-{% endstep %}
+### 3. Gelen veriyi kendi modele çevirir
 
-{% step %}
-## Domain yalnızca kendi modelini görür
+### 4. Domain yalnızca kendi modelini görür
 
 Eski sistem değişirse yalnızca ACL güncellenir.
-{% endstep %}
-{% endstepper %}
 
 ## Yapı
 

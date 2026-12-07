@@ -10,23 +10,13 @@ Yeni bir ürünün ilk aşamasında en büyük risk, ürün fikrinin doğru olup
 
 Arayüz, iş mantığı ve veri erişimi aynı kod tabanında ve aynı süreçte çalışır. Modüller birbirini doğrudan fonksiyon çağrısıyla kullanır. Tek bir veritabanı vardır.
 
-{% stepper %}
-{% step %}
-## Tek kod tabanı geliştirilir
-{% endstep %}
+### 1. Tek kod tabanı geliştirilir
 
-{% step %}
-## Tek derleme çıktısı üretilir
-{% endstep %}
+### 2. Tek derleme çıktısı üretilir
 
-{% step %}
-## Tek birim olarak sunucuya dağıtılır
-{% endstep %}
+### 3. Tek birim olarak sunucuya dağıtılır
 
-{% step %}
-## Ölçekleme, birimin birden fazla kopyasını çalıştırarak yapılır
-{% endstep %}
-{% endstepper %}
+### 4. Ölçekleme, birimin birden fazla kopyasını çalıştırarak yapılır
 
 Monolit "kötü mimari" demek değildir. İyi organize edilmiş bir monolit, çoğu proje için en doğru başlangıçtır.
 

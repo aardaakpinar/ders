@@ -10,25 +10,15 @@ Merkezi sunucu hem maliyetlidir hem de tek hata noktasıdır. Çok büyük dosya
 
 Her düğüm kaynaklarını (depolama, bant genişliği, işlem gücü) ağa sunar ve diğer düğümlerin kaynaklarını kullanır.
 
-{% stepper %}
-{% step %}
-## Düğüm ağa katılır ve diğer düğümleri keşfeder
+### 1. Düğüm ağa katılır ve diğer düğümleri keşfeder
 
 DHT, tracker veya sinyalleşme sunucusu kullanılır.
-{% endstep %}
 
-{% step %}
-## Düğümler doğrudan birbirleriyle bağlantı kurar
-{% endstep %}
+### 2. Düğümler doğrudan birbirleriyle bağlantı kurar
 
-{% step %}
-## Veri düğümler arasında paylaşılır veya çoğaltılır
-{% endstep %}
+### 3. Veri düğümler arasında paylaşılır veya çoğaltılır
 
-{% step %}
-## Düğüm eklendikçe ağın toplam kapasitesi artar
-{% endstep %}
-{% endstepper %}
+### 4. Düğüm eklendikçe ağın toplam kapasitesi artar
 
 Tam merkezsiz (saf) ve melez (keşif için merkezi bir bileşen olan) türleri vardır.
 

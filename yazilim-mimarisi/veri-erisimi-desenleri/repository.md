@@ -10,29 +10,18 @@ Domain kodu SQL, ORM sorguları ve veritabanı detaylarıyla doluysa iş kuralla
 
 Domain katmanı bir `Repository` arayüzü tanımlar (`getById`, `add`, `remove`). Altyapı katmanı bu arayüzü gerçek bir veritabanıyla uygular.
 
-{% stepper %}
-{% step %}
-## Use case repository arayüzünü çağırır
-{% endstep %}
+### 1. Use case repository arayüzünü çağırır
 
-{% step %}
-## Repository uygulaması veritabanından veriyi alıp domain nesnesine çevirir
-{% endstep %}
+### 2. Repository uygulaması veritabanından veriyi alıp domain nesnesine çevirir
 
-{% step %}
-## Domain mantığı çalışır
-{% endstep %}
+### 3. Domain mantığı çalışır
 
-{% step %}
-## Değişiklik repository ile kaydedilir
-{% endstep %}
-{% endstepper %}
+### 4. Değişiklik repository ile kaydedilir
 
 Genel kural: tablo başına değil, **aggregate başına** bir repository tanımlanır. ORM zaten benzer bir soyutlama sunuyorsa üzerine anlamsız bir sarmalama eklenmez.
 
 ## Kod örneği
 
-{% code title="TypeScript" expandable="true" collapsedlinecount="1" %}
 ```ts
 interface OrderRepository {
   getById(id: string): Promise<Order | null>;
@@ -59,7 +48,6 @@ class InMemoryOrderRepository implements OrderRepository {
   async remove(id: string) { this.store.delete(id); }
 }
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

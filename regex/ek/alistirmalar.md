@@ -2,9 +2,9 @@
 
 Bu sayfadaki on iki alıştırma, temel karakter kümelerinden güvenli quantifier kullanımına kadar kademeli olarak ilerler. Her soruda girdi ve beklenen sonuç açıkça verilir; çözümler gizli bloklardadır. Desenleri önce kâğıt üzerinde kurmak, ardından çözüm bloğuyla karşılaştırmak önerilir.
 
-{% hint style="info" %}
-Bütün örnekler JavaScript motoru içindir. Ham desenler `text`, çalıştırılabilir örnekler `javascript` bloklarında gösterilir. Regex literal'inde `/^\d+$/` yazılır; aynı desen `new RegExp("^\\d+$")` ile de kurulabilir. Kullanılan metotlar ve bayraklar [js-metodlar.md](../javascript-typescript/js-metodlar.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında ayrıntılıdır.
-{% endhint %}
+> **Bilgi**
+>
+> Bütün örnekler JavaScript motoru içindir. Ham desenler `text`, çalıştırılabilir örnekler `javascript` bloklarında gösterilir. Regex literal'inde `/^\d+$/` yazılır; aynı desen `new RegExp("^\\d+$")` ile de kurulabilir. Kullanılan metotlar ve bayraklar [js-metodlar.md](../javascript-typescript/js-metodlar.md) ve [js-flagler.md](../javascript-typescript/js-flagler.md) sayfalarında ayrıntılıdır.
 
 #### 1. Yalnızca rakamlar
 
@@ -326,9 +326,9 @@ desen.test("123");   // false
 
 **Neden çalışır?** `\p{L}` herhangi bir Unicode harfini temsil eder; bu sınıfın kullanılabilmesi için `u` bayrağı gerekir. `\w` ise JS'te varsayılan olarak ASCII'dir ve `u` bayrağı onu genişletmez. Büyük/küçük harf duyarsız karşılaştırma istenirse `iu` bayrakları eklenir; `i` tek başına `\w` ile çalışırken Unicode katlaması için `u` gereklidir.
 
-{% hint style="warning" %}
-`İ` ve `ı` harflerinin durum dönüşümü Unicode'da özel kurallara tabidir; bayraklarla her iki eşleşme de her zaman beklenen sonucu vermeyebilir. Bu harfler açıkça hedefleniyorsa `[iİıI]` gibi bir karakter kümesi kullanılmalıdır. Bayrakların tam listesi [js-flagler.md](../javascript-typescript/js-flagler.md) sayfasındadır.
-{% endhint %}
+> **Uyarı**
+>
+> `İ` ve `ı` harflerinin durum dönüşümü Unicode'da özel kurallara tabidir; bayraklarla her iki eşleşme de her zaman beklenen sonucu vermeyebilir. Bu harfler açıkça hedefleniyorsa `[iİıI]` gibi bir karakter kümesi kullanılmalıdır. Bayrakların tam listesi [js-flagler.md](../javascript-typescript/js-flagler.md) sayfasındadır.
 
 </details>
 

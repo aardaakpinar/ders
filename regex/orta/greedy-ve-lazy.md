@@ -18,9 +18,9 @@ Bu noktada iki temel eşleşme stratejisi bulunuyor.
 | Greedy   | Mümkün olduğunca fazla tüketir. | Var          |
 | Lazy     | Mümkün olduğunca az tüketir.    | Var          |
 
-{% hint style="info" %}
-Java'da `*+`, `++`, `?+` ve `{n,m}+` gibi possessive quantifier'lar da bulunur. Geri izleme yapmadıkları için [Java'ya özel yapılar](../java/java-ozel-yapilar.md) sayfasında ele alınır.
-{% endhint %}
+> **Bilgi**
+>
+> Java'da `*+`, `++`, `?+` ve `{n,m}+` gibi possessive quantifier'lar da bulunur. Geri izleme yapmadıkları için [Java'ya özel yapılar](../java/java-ozel-yapilar.md) sayfasında ele alınır.
 
 #### 2. Greedy Quantifiers
 
@@ -64,9 +64,9 @@ flowchart TD
 
 Burada motor ilk denemesinde başarılı olamadı. Ancak tükettiği bir karakteri geri bırakarak başarılı bir eşleşme elde etti.
 
-{% hint style="warning" %}
-Backtracking'in temel mantığı budur.
-{% endhint %}
+> **Uyarı**
+>
+> Backtracking'in temel mantığı budur.
 
 #### 4. Lazy Quantifiers
 
@@ -106,9 +106,9 @@ Eşleşme sayısı (`.matchAll()` ile): **4**. Her etiket ayrı bir eşleşme ol
 
 Lazy quantifier ilk mümkün olan kapanış işaretinde durabilir.
 
-{% hint style="warning" %}
-Ancak bu davranış, regex'in kalan kısmının başarılı olmasına bağlıdır. Lazy her zaman tek karakter tüketir veya her zaman daha hızlıdır diye bir kural yoktur.
-{% endhint %}
+> **Uyarı**
+>
+> Ancak bu davranış, regex'in kalan kısmının başarılı olmasına bağlıdır. Lazy her zaman tek karakter tüketir veya her zaman daha hızlıdır diye bir kural yoktur.
 
 ##### 4.1. Greedy ve Lazy karşılaştırması
 
@@ -119,9 +119,9 @@ Ancak bu davranış, regex'in kalan kısmının başarılı olmasına bağlıdı
 | `/\<.*\>/g`  | Greedy | `<b>Hello</b><b>World</b>` | 1              | `<b>Hello</b><b>World</b>` |
 | `/\<.*?\>/g` | Lazy   | `<b>Hello</b><b>World</b>` | 4              | Her etiket ayrı            |
 
-{% hint style="info" %}
-Simülatör JavaScript regex motorunu kullanır. Örnek greedy ve lazy davranışlarıyla uyumludur; tam bir HTML parser değildir.
-{% endhint %}
+> **Bilgi**
+>
+> Simülatör JavaScript regex motorunu kullanır. Örnek greedy ve lazy davranışlarıyla uyumludur; tam bir HTML parser değildir.
 
 #### 5. Greedy ve Lazy için arama sırası
 
@@ -132,9 +132,9 @@ Bir quantifier'ın tüketebileceği karakter sayısının 1 ile 5 arasında oldu
 | Greedy   | Büyükten küçüğe: 5, 4, 3, 2, 1 |
 | Lazy     | Küçükten büyüğe: 1, 2, 3, 4, 5 |
 
-{% hint style="info" %}
-Basitleştirilmiş model: Tek bir quantifier için mümkün olan tekrar sayılarının denenme sırası.
-{% endhint %}
+> **Bilgi**
+>
+> Basitleştirilmiş model: Tek bir quantifier için mümkün olan tekrar sayılarının denenme sırası.
 
 Greedy için:
 
@@ -166,7 +166,16 @@ Input olarak `aaaa` verildiğinde motor `a` karakterlerini farklı şekillerde g
 
 Aynı dört karakterin olası gruplandırmaları:
 
-<table data-search="false"><thead><tr><th>#</th><th>Gruplandırma</th></tr></thead><tbody><tr><td>1</td><td><code>aaaa</code></td></tr><tr><td>2</td><td><code>a</code> <code>aaa</code></td></tr><tr><td>3</td><td><code>aa</code> <code>aa</code></td></tr><tr><td>4</td><td><code>aaa</code> <code>a</code></td></tr><tr><td>5</td><td><code>a</code> <code>a</code> <code>aa</code></td></tr><tr><td>6</td><td><code>a</code> <code>aa</code> <code>a</code></td></tr><tr><td>7</td><td><code>aa</code> <code>a</code> <code>a</code></td></tr><tr><td>8</td><td><code>a</code> <code>a</code> <code>a</code> <code>a</code></td></tr></tbody></table>
+| # | Gruplandırma |
+| --- | --- |
+| 1 | `aaaa` |
+| 2 | `a` `aaa` |
+| 3 | `aa` `aa` |
+| 4 | `aaa` `a` |
+| 5 | `a` `a` `aa` |
+| 6 | `a` `aa` `a` |
+| 7 | `aa` `a` `a` |
+| 8 | `a` `a` `a` `a` |
 
 Olası gruplandırma: **8**
 
@@ -191,9 +200,9 @@ $$
 | ----------------------------- | ------- | ------------------ |
 | 4 (`aaaa`)                    | $2^{3}$ | 8                  |
 
-{% hint style="info" %}
-Bu sayı matematiksel olarak mümkün olan gruplandırmaları gösterir; gerçek regex motorunun kesin işlem sayısı değildir. Motor optimizasyonları sonucu değiştirebilir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu sayı matematiksel olarak mümkün olan gruplandırmaları gösterir; gerçek regex motorunun kesin işlem sayısı değildir. Motor optimizasyonları sonucu değiştirebilir.
 
 Bu tür üstel büyüme, belirli regex motorlarında **Catastrophic Backtracking** problemine neden olabilir.
 
@@ -203,9 +212,9 @@ $$
 O(2^n)
 $$
 
-{% hint style="warning" %}
-Siber güvenlik açısından bu durum **ReDoS (Regular Expression Denial of Service)** zafiyetine dönüşebilir.
-{% endhint %}
+> **Uyarı**
+>
+> Siber güvenlik açısından bu durum **ReDoS (Regular Expression Denial of Service)** zafiyetine dönüşebilir.
 
 #### 7. Email doğrulaması açısından önemi
 
@@ -219,9 +228,9 @@ Email doğrulaması doğrudan kullanıcı girdisi üzerinde çalışır. Dolayı
 - [ ] Tek bir karmaşık regex yerine doğrulamayı küçük kurallara böl.
 - [ ] Geçerli girdilerin yanında uzun ve geçersiz girdileri de test et.
 
-{% hint style="info" %}
-Örneğin gerçek nokta karakterini aramak için `.*?` gibi geniş bir ifade kullanmak yerine doğrudan ilgili karakteri ve izin verilen karakter kümelerini tanımlamak daha kontrollü bir yaklaşımdır.
-{% endhint %}
+> **Bilgi**
+>
+> Örneğin gerçek nokta karakterini aramak için `.*?` gibi geniş bir ifade kullanmak yerine doğrudan ilgili karakteri ve izin verilen karakter kümelerini tanımlamak daha kontrollü bir yaklaşımdır.
 
 #### Alıştırmalar
 

@@ -1,32 +1,11 @@
----
-hidden: true
-noIndex: true
-layout:
-  width: wide
-  title:
-    visible: true
-  description:
-    visible: false
-  tableOfContents:
-    visible: false
-  outline:
-    visible: false
-  pagination:
-    visible: true
-  metadata:
-    visible: true
-  tags:
-    visible: true
-  actions:
-    visible: false
-  anchors:
-    visible: false
----
-
 # Öğrendiklerimi paylaşıyorum.
 
 Türkçe kaynağı az olan ve öğrenirken zorlandığım konular için hazırladığım kişisel bir ders arşivi. Hem kendim öğrenmek hem de başkalarının öğrenmesini kolaylaştırmak için.
 
 ## Dersler
 
-<table data-view="cards"><thead><tr><th data-type="content-ref"></th><th data-hidden></th></tr></thead><tbody><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/EfvLor8FJ5ZGCPahLkZT/">Assembly</a></td><td></td></tr><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/sE0k7qpD8EM5UW5ZCb2s/">Yazılım mimarisi</a></td><td></td></tr><tr><td><a href="https://app.gitbook.com/o/KGgvjjHd3kOYbpxNvzXy/s/PFSN1Re6qKHMc3RwWSLS/">Regex</a></td><td></td></tr></tbody></table>
+| Ders | İçerik |
+| --- | --- |
+| [Assembly](assembly/README.md) | Sıfırdan başlayıp Linux üzerinde x86-64 assembly yazmayı öğreten, uygulamalı ve Türkçe bir ders. |
+| [Yazılım mimarisi](yazilim-mimarisi/README.md) | Yazılım mimarisinde sık kullanılan 44 desen ve mimari stili sade bir dille anlatan rehber. |
+| [Regex](regex/README.md) | Regex'in dilden bağımsız temellerini, Java ve JavaScript/TypeScript API'lerini örneklerle anlatan ders. |

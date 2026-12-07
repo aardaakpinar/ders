@@ -10,31 +10,21 @@ Büyük bir sistemde tek bir "Müşteri" modeli herkesi memnun etmeye çalışı
 
 Her bounded context kendi modelini ve kendi dilini taşır. Aynı kavram farklı bağlamlarda farklı modellenir.
 
-{% stepper %}
-{% step %}
-## İş alanı konuşmaları ve olay fırtınası
+### 1. İş alanı konuşmaları ve olay fırtınası
 
 İş alanı konuşmaları ve olay fırtınası (event storming) ile dil değişimlerinin olduğu yerler bulunur.
-{% endstep %}
 
-{% step %}
-## Bağlam sınırını çizme
+### 2. Bağlam sınırını çizme
 
 Her tutarlı dil alanı için bir bağlam sınırı çizilir.
-{% endstep %}
 
-{% step %}
-## Context map oluşturma
+### 3. Context map oluşturma
 
 Bağlamlar arası ilişkiler bir context map ile belgelenir.
-{% endstep %}
 
-{% step %}
-## Açık sözleşmelerle iletişim
+### 4. Açık sözleşmelerle iletişim
 
 Bağlamlar arası iletişim açık sözleşmelerle (API, olay) yapılır.
-{% endstep %}
-{% endstepper %}
 
 Bounded context çoğu zaman bir mikroservis veya modüler monolit modülü için en iyi sınır adayıdır.
 

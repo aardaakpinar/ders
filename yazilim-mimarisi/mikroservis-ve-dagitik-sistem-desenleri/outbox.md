@@ -8,31 +8,21 @@ Veritabanına yazıp aynı anda broker'a mesaj göndermek atomik değildir. Biri
 
 ## Çözüm ve çalışma mantığı
 
-{% stepper %}
-{% step %}
-### İş verisi ve olay yazılır
+#### 1. İş verisi ve olay yazılır
 
 İş verisi ve olay, aynı transaction içinde yazılır (`orders` ve `outbox` tabloları).
-{% endstep %}
 
-{% step %}
-### Transaction onaylanır
+#### 2. Transaction onaylanır
 
 İkisi birlikte kaydedilir veya hiçbiri kaydedilmez.
-{% endstep %}
 
-{% step %}
-### Relay süreci mesajları okur
+#### 3. Relay süreci mesajları okur
 
 **Relay** süreci `outbox` tablosunu periyodik okur (veya değişiklik akışını CDC ile izler).
-{% endstep %}
 
-{% step %}
-### Mesaj broker'a iletilir
+#### 4. Mesaj broker'a iletilir
 
 Mesajı broker'a iletir ve kaydı "yayınlandı" olarak işaretler.
-{% endstep %}
-{% endstepper %}
 
 Mesajlar **en az bir kez** (at-least-once) teslim edilir, yani tekrarlanabilir. Bu nedenle tüketiciler idempotent olmalıdır. Gelen mesaj kimliklerini kaydederek tekrarı engelleyen yöntem **Inbox Pattern** olarak bilinir.
 

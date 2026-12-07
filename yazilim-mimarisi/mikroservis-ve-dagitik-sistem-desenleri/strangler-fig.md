@@ -10,27 +10,15 @@ Büyük bir eski sistemi baştan yazmak (big bang rewrite) uzun sürer, riskli o
 
 Adı, ağaçları sarıp zamanla yerini alan incir türünden gelir.
 
-{% stepper %}
-{% step %}
-## Eski sistemin önüne bir proxy / facade koyun
-{% endstep %}
+### 1. Eski sistemin önüne bir proxy / facade koyun
 
-{% step %}
-## Taşınacak bir özellik seçin ve yeni sistemde yeniden yazın
-{% endstep %}
+### 2. Taşınacak bir özellik seçin ve yeni sistemde yeniden yazın
 
-{% step %}
-## Proxy ile bu özelliğin trafiğini yeni sisteme yönlendirin
-{% endstep %}
+### 3. Proxy ile bu özelliğin trafiğini yeni sisteme yönlendirin
 
-{% step %}
-## Süreci özellik özellik tekrarlayın
-{% endstep %}
+### 4. Süreci özellik özellik tekrarlayın
 
-{% step %}
-## Eski sistemde hiçbir şey kalmayınca kapatın
-{% endstep %}
-{% endstepper %}
+### 5. Eski sistemde hiçbir şey kalmayınca kapatın
 
 Her adımda sorun çıkarsa trafik tekrar eski sisteme çevrilebilir. Veri ve model farkları için sıklıkla bir ACL gerekir.
 

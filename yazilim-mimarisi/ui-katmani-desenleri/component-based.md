@@ -10,31 +10,21 @@ Büyük bir arayüzü tek parça yazmak, aynı görünümün farklı yerlerde te
 
 Her bileşen kendi görünümünü, stilini ve yerel durumunu taşır. Bileşenler ağaç yapısında iç içe geçer.
 
-{% stepper %}
-{% step %}
-## Arayüzü bölün
+### 1. Arayüzü bölün
 
 Arayüz küçük, tek sorumluluklu bileşenlere bölünür (Button, Price, ProductCard).
-{% endstep %}
 
-{% step %}
-## Veriyi aktarın
+### 2. Veriyi aktarın
 
 Veri yukarıdan aşağıya `props` ile akar.
-{% endstep %}
 
-{% step %}
-## Olayları bildirin
+### 3. Olayları bildirin
 
 Olaylar aşağıdan yukarıya geri çağrılarla (callback) bildirilir.
-{% endstep %}
 
-{% step %}
-## Ortak durumu yönetin
+### 4. Ortak durumu yönetin
 
 Ortak durum ortak üst bileşende veya bir durum yönetim aracında tutulur.
-{% endstep %}
-{% endstepper %}
 
 İyi bileşenler "sunum" (nasıl görünür) ve "kapsayıcı" (veriyi nereden alır) sorumluluklarını ayırır.
 

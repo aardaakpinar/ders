@@ -2,9 +2,9 @@
 
 Anchor'lar karakter tüketmez; eşleşmenin metnin neresinde başlayıp biteceğini belirtir. `^` başlangıç, `$` bitiş, `\b` kelime sınırıdır.
 
-{% hint style="info" %}
-Bu konu, email format doğrulaması için önemlidir.
-{% endhint %}
+> **Bilgi**
+>
+> Bu konu, email format doğrulaması için önemlidir.
 
 #### 1. Anchors nedir?
 
@@ -17,9 +17,9 @@ Anchor, regex motoruna bir karakteri değil, **metin içerisindeki bir konumu** 
 | `\b`   | Word Boundary — kelime sınırı |
 | `\B`   | Kelime sınırı olmayan konum   |
 
-{% hint style="info" %}
-Java'nın `\A`, `\Z` ve `\z` mutlak anchor'ları [Java'ya özel yapılar](../java/java-ozel-yapilar.md) sayfasındadır; buradaki örnekler JavaScript regex literal'leriyle yazılmıştır.
-{% endhint %}
+> **Bilgi**
+>
+> Java'nın `\A`, `\Z` ve `\z` mutlak anchor'ları [Java'ya özel yapılar](../java/java-ozel-yapilar.md) sayfasındadır; buradaki örnekler JavaScript regex literal'leriyle yazılmıştır.
 
 Öncelikle en sık kullanılan `^` ve `$` ifadelerinden başlayalım.
 
@@ -35,9 +35,9 @@ Regex motoruna eşleşmenin başlangıç konumunda olması gerektiğini söyler.
 | `^abc` | `xyzabc` | No Match |
 | `^abc` | `abcxyz` | Match    |
 
-{% hint style="info" %}
-`^` kullanıldığında eşleşmenin başlangıçta bulunması gerekir.
-{% endhint %}
+> **Bilgi**
+>
+> `^` kullanıldığında eşleşmenin başlangıçta bulunması gerekir.
 
 | Input       | `abc` | `^abc` |
 | ----------- | ----- | ------ |
@@ -54,9 +54,9 @@ Bu tablo, JavaScript'te regex literal'i ve `.test()` çağrısının arama davra
 /^abc/.test("abcxyz"); // true
 ```
 
-{% hint style="warning" %}
-`^abc` ifadesi metnin yalnızca `abc`'den oluşmasını zorunlu tutmaz. Sadece `abc` ile başlamasını gerektirir.
-{% endhint %}
+> **Uyarı**
+>
+> `^abc` ifadesi metnin yalnızca `abc`'den oluşmasını zorunlu tutmaz. Sadece `abc` ile başlamasını gerektirir.
 
 #### 3. End Anchor — `$`
 
@@ -115,15 +115,15 @@ Hazır girdiler:
 | `xyzabcxyz` |
 | `ABC`       |
 
-{% hint style="info" %}
-Simülatör JavaScript regex motoruyla arama yapar.
-{% endhint %}
+> **Bilgi**
+>
+> Simülatör JavaScript regex motoruyla arama yapar.
 
 #### 5. Anchors karakter tüketmez — Zero Width Assertion
 
-{% hint style="warning" %}
-Bu önemli bir teknik ayrıntıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Bu önemli bir teknik ayrıntıdır.
 
 Şimdiye kadar öğrendiğimiz karakter kümeleri ve literal karakterler metin içerisinden karakter tüketiyordu.
 
@@ -154,9 +154,9 @@ pattern.test("abcxyz"); // false
 pattern.test("xyzabc"); // false
 ```
 
-{% hint style="info" %}
-Java'da metin içinde arama ve tam metin doğrulaması ayrı metotlarla yapılır. Bu ayrım için [Java Pattern ve Matcher](../java/java-pattern-ve-matcher.md) sayfasına bakabilirsin.
-{% endhint %}
+> **Bilgi**
+>
+> Java'da metin içinde arama ve tam metin doğrulaması ayrı metotlarla yapılır. Bu ayrım için [Java Pattern ve Matcher](../java/java-pattern-ve-matcher.md) sayfasına bakabilirsin.
 
 #### 7. Email doğrulamasına uygulayalım
 
@@ -172,9 +172,9 @@ Basitleştirilmiş bir local part kuralımız olsun:
 
 Artık bu kuralları regex ile ifade etmek için gereken temel bilgilere sahipsin.
 
-{% hint style="warning" %}
-Ancak henüz noktanın başlangıçta, sonda ve ardışık şekilde bulunmasını engellemedik. Bunun için Grouping konusuna ihtiyacımız olacak.
-{% endhint %}
+> **Uyarı**
+>
+> Ancak henüz noktanın başlangıçta, sonda ve ardışık şekilde bulunmasını engellemedik. Bunun için Grouping konusuna ihtiyacımız olacak.
 
 #### Alıştırmalar
 

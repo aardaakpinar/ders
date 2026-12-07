@@ -56,9 +56,9 @@ console.log(metin.match(/\b(\w+)\s+\1\b/g)); // ["kelime kelime", "tekrar tekrar
 | `\1`       | Birinci grubun yakaladığı metni ister    |
 | `\b`       | Kelimenin bittiğini doğrular             |
 
-{% hint style="info" %}
-JavaScript regex literallerinde ters eğik çizgi bir kez yazılır: `/\b(\w+)\s+\1\b/`. Pattern'i bir dizeden oluşturduğunda kaçış kuralları farklıdır; bkz. [Dinamik pattern](../javascript-typescript/js-dinamik-pattern.md).
-{% endhint %}
+> **Bilgi**
+>
+> JavaScript regex literallerinde ters eğik çizgi bir kez yazılır: `/\b(\w+)\s+\1\b/`. Pattern'i bir dizeden oluşturduğunda kaçış kuralları farklıdır; bkz. [Dinamik pattern](../javascript-typescript/js-dinamik-pattern.md).
 
 Bir grup eşleşmeye katılmadıysa geri referans başarısız olur:
 
@@ -92,9 +92,9 @@ for (const eslesme of "kelime kelime tekrar tekrar".matchAll(pattern)) {
 }
 ```
 
-{% hint style="info" %}
-İsimlendirilmiş gruplar da numaralandırılır. `(?<sozcuk>\w+)` hem Group 1'dir hem de `sozcuk` adına sahiptir; `\1` ve `\k<sozcuk>` aynı yakalanan metni işaret eder. Ayrıntı: [JS isimli gruplar](../javascript-typescript/js-named-gruplar.md).
-{% endhint %}
+> **Bilgi**
+>
+> İsimlendirilmiş gruplar da numaralandırılır. `(?<sozcuk>\w+)` hem Group 1'dir hem de `sozcuk` adına sahiptir; `\1` ve `\k<sozcuk>` aynı yakalanan metni işaret eder. Ayrıntı: [JS isimli gruplar](../javascript-typescript/js-named-gruplar.md).
 
 #### 4. Etiket eşleştirme örneği
 
@@ -116,13 +116,13 @@ for (const eslesme of metin.matchAll(pattern)) {
 | `<\/\k<etiket>>`      | Yalnızca aynı adla kapanan etiket         |
 | `s` bayrağı           | `.` karakterinin satır sonlarını da kapsaması |
 
-{% hint style="info" %}
-Değiştirme tarafındaki isimli grup yazımı JavaScript ve Java arasında farklıdır; bkz. 5. bölüm. Bayrakların tam listesi için [JS bayrakları](../javascript-typescript/js-flagler.md) sayfasına bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> Değiştirme tarafındaki isimli grup yazımı JavaScript ve Java arasında farklıdır; bkz. 5. bölüm. Bayrakların tam listesi için [JS bayrakları](../javascript-typescript/js-flagler.md) sayfasına bakılabilir.
 
-{% hint style="danger" %}
-Bu örnek bir HTML parser değildir. İç içe aynı etiketler, büyük/küçük harf farkı, attribute'lar ve bozuk HTML doğru şekilde işlenmez. Gerçek HTML için bir parser kullanılmalıdır.
-{% endhint %}
+> **Dikkat**
+>
+> Bu örnek bir HTML parser değildir. İç içe aynı etiketler, büyük/küçük harf farkı, attribute'lar ve bozuk HTML doğru şekilde işlenmez. Gerçek HTML için bir parser kullanılmalıdır.
 
 #### 5. Değiştirme tarafı: `$1` ve `$<ad>`
 
@@ -145,9 +145,9 @@ console.log(a); // 28/11/2026
 console.log(b); // 28/11/2026
 ```
 
-{% hint style="warning" %}
-JavaScript'te isimli grup referansı yalnızca `$<ad>` biçimindedir; `$ad` yazılırsa sabit metin olarak kalır. Java'da aynı iş için `${ad}` kullanılır; bu fark [Java'ya özel yapılar](../java/java-ozel-yapilar.md) sayfasında anlatılır.
-{% endhint %}
+> **Uyarı**
+>
+> JavaScript'te isimli grup referansı yalnızca `$<ad>` biçimindedir; `$ad` yazılırsa sabit metin olarak kalır. Java'da aynı iş için `${ad}` kullanılır; bu fark [Java'ya özel yapılar](../java/java-ozel-yapilar.md) sayfasında anlatılır.
 
 Sabit `$` karakterini kopyalamak için `$$` yazılır; `$&` ise eşleşmenin tamamını verir:
 
@@ -178,9 +178,9 @@ Geri referans, motorun daha önce yakaladığı metni her adımda karşılaştı
 
 Detaylı risk değerlendirmesi [ReDoS](../ileri/redos.md) sayfasında bulunabilir.
 
-{% hint style="success" %}
-Kural: eşleşmeyi doğrulamak için geri referans, çıktıyı yeniden düzenlemek için `$1` / `$<ad>` kullanılır. Bu iki sözdizimini ayrı yönler olarak düşünmek çoğu hatayı önler.
-{% endhint %}
+> **İpucu**
+>
+> Kural: eşleşmeyi doğrulamak için geri referans, çıktıyı yeniden düzenlemek için `$1` / `$<ad>` kullanılır. Bu iki sözdizimini ayrı yönler olarak düşünmek çoğu hatayı önler.
 
 #### Alıştırmalar
 **1. `\b(\w+)\s+\1\b` ifadesi hangi girdiyle eşleşir?**

@@ -15,9 +15,9 @@ Quantifier, kendisinden hemen önce gelen regex öğesinin kaç defa tekrar edeb
 
 Örnek eşleşme: `a` `b` `c`
 
-{% hint style="info" %}
-Tam olarak üç küçük ASCII harfi eşleştirilir.
-{% endhint %}
+> **Bilgi**
+>
+> Tam olarak üç küçük ASCII harfi eşleştirilir.
 
 Temel quantifier operatörleri:
 
@@ -77,9 +77,9 @@ Burada `b` karakteri hiç bulunmayabilir veya istediğimiz kadar tekrar edebilir
 | 3 tekrar | `abbbc`        |
 | 4 tekrar | `abbbbc`       |
 
-{% hint style="warning" %}
-Burada önemli nokta, `*` operatörünün **sıfır tekrara da izin vermesidir.** Dolayısıyla `[a-z]*` boş String ile de tam olarak eşleşebilir.
-{% endhint %}
+> **Uyarı**
+>
+> Burada önemli nokta, `*` operatörünün **sıfır tekrara da izin vermesidir.** Dolayısıyla `[a-z]*` boş String ile de tam olarak eşleşebilir.
 
 #### 4. Plus — `+`
 
@@ -106,9 +106,9 @@ $$
 | 1             | Evet  | Evet | Evet  |
 | 2 ve üzeri    | Hayır | Evet | Evet  |
 
-{% hint style="info" %}
-Email local part'ının boş olmasını istemediğimiz için bir karakter kümesinden en az bir karakter kabul etmemiz gerektiğinde `+`, `*` operatöründen daha uygun olacaktır.
-{% endhint %}
+> **Bilgi**
+>
+> Email local part'ının boş olmasını istemediğimiz için bir karakter kümesinden en az bir karakter kabul etmemiz gerektiğinde `+`, `*` operatöründen daha uygun olacaktır.
 
 #### 5. Belirli sayıda tekrar — `{n}`
 
@@ -159,21 +159,21 @@ $$
 0\leq 4\leq 5
 $$
 
-{% hint style="success" %}
-Match
-{% endhint %}
+> **İpucu**
+>
+> Match
 
-{% hint style="info" %}
-Simülatör JavaScript regex motorunu kullanır; temel quantifier kuralları ortaktır.
-{% endhint %}
+> **Bilgi**
+>
+> Simülatör JavaScript regex motorunu kullanır; temel quantifier kuralları ortaktır.
 
 #### 6. Quantifier hangi öğeyi etkiler?
 
 Burası regex yazarken en çok dikkat etmen gereken noktalardan biri.
 
-{% hint style="warning" %}
-Quantifier bütün regex'i değil, **hemen önceki öğeyi** etkiler.
-{% endhint %}
+> **Uyarı**
+>
+> Quantifier bütün regex'i değil, **hemen önceki öğeyi** etkiler.
 
 | Regex     | Tekrar edilen öğe | Örnek eşleşme |
 | --------- | ----------------- | ------------- |
@@ -226,9 +226,9 @@ Burada $|S|$ karakter kümesinin eleman sayısı, $k$ ise tekrar sayısıdır.
 | Hesap                      | $3^{2}$ |
 | Farklı String kombinasyonu | 9     |
 
-{% hint style="info" %}
-Daha önce UUID'nin bit kapasitesini hesaplarken kullandığımız kombinatorik mantığının aynısı burada da karşımıza çıkıyor.
-{% endhint %}
+> **Bilgi**
+>
+> Daha önce UUID'nin bit kapasitesini hesaplarken kullandığımız kombinatorik mantığının aynısı burada da karşımıza çıkıyor.
 
 #### 8. Email doğrulamasına uygulayalım
 
@@ -254,11 +254,11 @@ Local part uzunluğunun minimum 1, maksimum 64 olmasını istiyorsak öğrendiğ
 
 Bu noktada hangi quantifier'ın kullanılacağı, önceki bölümlerde öğrenilen kurallarla belirlenebilir.
 
-{% hint style="warning" %}
-**Dikkat**
-
-Sadece karakter kümesi ve uzunluk kontrolü yeterli değildir. Noktanın başta, sonda veya ardışık bulunması gibi kuralları henüz çözmedik. Ayrıca bu küme bütün RFC karakterlerini kapsamıyor; öğrenme amaçlı basitleştirilmiş bir örnek.
-{% endhint %}
+> **Uyarı**
+>
+> **Dikkat**
+>
+> Sadece karakter kümesi ve uzunluk kontrolü yeterli değildir. Noktanın başta, sonda veya ardışık bulunması gibi kuralları henüz çözmedik. Ayrıca bu küme bütün RFC karakterlerini kapsamıyor; öğrenme amaçlı basitleştirilmiş bir örnek.
 
 #### 9. Alıştırma
 
@@ -268,11 +268,21 @@ Bu ifadeleri JavaScript flavor seçili [regex101](https://regex101.com/?flavor=j
 
 Deneyebileceğin ifadeler:
 
-<table data-search="false"><thead><tr><th>İfade</th></tr></thead><tbody><tr><td><code>[a-z]?</code></td></tr><tr><td><code>[a-z]*</code></td></tr><tr><td><code>[a-z]+</code></td></tr><tr><td><code>[a-z]{3}</code></td></tr><tr><td><code>[a-z]{3,}</code></td></tr><tr><td><code>[a-z]{3,6}</code></td></tr><tr><td><code>ab*c</code></td></tr><tr><td><code>ab+c</code></td></tr><tr><td><code>(ab){3}</code></td></tr></tbody></table>
+| İfade |
+| --- |
+| `[a-z]?` |
+| `[a-z]*` |
+| `[a-z]+` |
+| `[a-z]{3}` |
+| `[a-z]{3,}` |
+| `[a-z]{3,6}` |
+| `ab*c` |
+| `ab+c` |
+| `(ab){3}` |
 
-{% hint style="info" %}
-Simülatör JavaScript regex motorunu kullanır ve tam metin eşleşmesi yapar; temel quantifier kuralları diller arasında ortaktır.
-{% endhint %}
+> **Bilgi**
+>
+> Simülatör JavaScript regex motorunu kullanır ve tam metin eşleşmesi yapar; temel quantifier kuralları diller arasında ortaktır.
 
 #### Alıştırmalar
 

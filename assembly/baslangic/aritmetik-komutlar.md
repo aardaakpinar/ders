@@ -119,4 +119,3 @@ Linux çıkış kodu **yalnızca alt 8 bittir** (0–255). `exit(300)` → kabuk
 2. `a * a + b * b` değerini hesapla (a=3, b=4 → 25).
 3. `-100 / 7`'yi `idiv` ile hesapla. Bölüm ve kalan ne çıkıyor? (Çıkış kodunda negatif sayılar nasıl görünür? Dene ve nedenini düşün.)
 4. `rdx`'i sıfırlamadan `div` yapmayı dene ve ne olduğunu gözle.
-

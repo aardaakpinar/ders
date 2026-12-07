@@ -2,9 +2,9 @@
 
 Literal karakterler olduğu gibi eşleşir; character class `[...]` tek bir karakter için izin verilen seçenekleri tanımlar.
 
-{% hint style="warning" %}
-Amacımız regex ifadelerini ezberlemek değil, gördüğümüzde okuyabilmek ve ihtiyacımıza göre kendimiz oluşturabilmek.
-{% endhint %}
+> **Uyarı**
+>
+> Amacımız regex ifadelerini ezberlemek değil, gördüğümüzde okuyabilmek ve ihtiyacımıza göre kendimiz oluşturabilmek.
 
 #### 1. Literal Characters
 
@@ -29,9 +29,9 @@ Regex motoru normal arama işleminde metnin tamamının eşleşmesini zorunlu tu
 | `abc` | `ABC`      | Eşleşme yok   |
 | `abc` | `aabbcc`   | Eşleşme yok   |
 
-{% hint style="warning" %}
-Regex varsayılan olarak büyük-küçük harfe duyarlıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Regex varsayılan olarak büyük-küçük harfe duyarlıdır.
 
 ##### 1.1. Regex motoru nasıl arama yapıyor?
 
@@ -43,9 +43,9 @@ flowchart LR
     B --> C["Index 1<br/>Aramaya devam"]
 ```
 
-{% hint style="info" %}
-Basitleştirilmiş arama modeli. Regex motoru ilk konumda eşleşme bulamadığında bir sonraki konumdan aramaya devam eder.
-{% endhint %}
+> **Bilgi**
+>
+> Basitleştirilmiş arama modeli. Regex motoru ilk konumda eşleşme bulamadığında bir sonraki konumdan aramaya devam eder.
 
 #### 2. Character Classes
 
@@ -70,9 +70,9 @@ Bu ifade `abc` kelimesini aramaz. Yalnızca `a`, `b` veya `c` karakterlerinden *
 | `abc` | Evet  | Evet, ayrı karakterler olarak |
 | `d`   | Hayır | Hayır                         |
 
-{% hint style="info" %}
-Bu tablo metin içerisinde arama davranışını gösteriyor, tam metin eşleşmesini değil.
-{% endhint %}
+> **Bilgi**
+>
+> Bu tablo metin içerisinde arama davranışını gösteriyor, tam metin eşleşmesini değil.
 
 ##### 2.1. Matematiksel mantığı
 
@@ -98,9 +98,9 @@ $$
 b\in S
 $$
 
-{% hint style="success" %}
-Match — Karakter kümeye ait.
-{% endhint %}
+> **İpucu**
+>
+> Match — Karakter kümeye ait.
 
 #### 3. Character Ranges — Karakter aralıkları
 
@@ -145,9 +145,9 @@ $$
 | -------- | ----------------------- | ----------- | -------- | ----- |
 | `b`      | 98                      | `0x62`      | `[a-z]`  | Match |
 
-{% hint style="warning" %}
-Bu nedenle `[a-z]` bütün dillerdeki küçük harfler anlamına gelmez. Örneğin `ç`, `ş`, `ğ`, `ü` bu aralığa dahil değildir.
-{% endhint %}
+> **Uyarı**
+>
+> Bu nedenle `[a-z]` bütün dillerdeki küçük harfler anlamına gelmez. Örneğin `ç`, `ş`, `ğ`, `ü` bu aralığa dahil değildir.
 
 #### 4. Combining Character Classes
 
@@ -170,9 +170,9 @@ $$
 S=A\cup B\cup C
 $$
 
-{% hint style="warning" %}
-Dikkat: 62 karaktere izin veriyor olmamız, 62 karakter uzunluğunda bir String'i eşleştirdiğimiz anlamına gelmiyor. Bu regex hâlâ yalnızca **tek bir karakteri** eşleştirir.
-{% endhint %}
+> **Uyarı**
+>
+> Dikkat: 62 karaktere izin veriyor olmamız, 62 karakter uzunluğunda bir String'i eşleştirdiğimiz anlamına gelmiyor. Bu regex hâlâ yalnızca **tek bir karakteri** eşleştirir.
 
 Birden fazla karakteri eşleştirmek için bir sonraki konumuz olan Quantifiers'a ihtiyacımız olacak.
 
@@ -209,7 +209,16 @@ Aşağıdaki araçta öğrendiğimiz ifadeleri deneyebilirsin. Eşleşen karakte
 
 Hazır ifadeler:
 
-<table data-search="false"><thead><tr><th>Hazır ifade</th></tr></thead><tbody><tr><td><code>[a-z]</code></td></tr><tr><td><code>[A-Z]</code></td></tr><tr><td><code>[0-9]</code></td></tr><tr><td><code>[a-zA-Z0-9]</code></td></tr><tr><td><code>[^a-zA-Z]</code></td></tr><tr><td><code>[abc]</code></td></tr><tr><td><code>gmail</code></td></tr><tr><td><code>[@.]</code></td></tr></tbody></table>
+| Hazır ifade |
+| --- |
+| `[a-z]` |
+| `[A-Z]` |
+| `[0-9]` |
+| `[a-zA-Z0-9]` |
+| `[^a-zA-Z]` |
+| `[abc]` |
+| `gmail` |
+| `[@.]` |
 
 Aynı denemeyi JavaScript'te bir regex literal ile doğrudan yapabilirsin:
 
@@ -219,9 +228,9 @@ const lettersAndDigits = input.match(/[a-zA-Z0-9]/g);
 console.log(lettersAndDigits.length); // 19
 ```
 
-{% hint style="info" %}
-Bu eğitim aracı JavaScript regex motorunu kullanır. Buradaki karakter kümeleri motor bağımsız aynı mantığa sahiptir; Java'da String literal içinden regex yazmanın ek kuralları için [Java'da escaping](../java/java-escaping.md) sayfasına bakabilirsin.
-{% endhint %}
+> **Bilgi**
+>
+> Bu eğitim aracı JavaScript regex motorunu kullanır. Buradaki karakter kümeleri motor bağımsız aynı mantığa sahiptir; Java'da String literal içinden regex yazmanın ek kuralları için [Java'da escaping](../java/java-escaping.md) sayfasına bakabilirsin.
 
 #### Alıştırmalar
 

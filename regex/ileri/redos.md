@@ -2,9 +2,9 @@
 
 ReDoS (Regular Expression Denial of Service), kötü yazılmış bir regex'in girdiye bağlı olarak üstel zaman tüketmesi ve uygulamayı yavaşlatmasıdır. Sözdizimi doğru ve beklenen sonucu üreten bir desen bile güvenlik zafiyeti olabilir. Örüntüler JavaScript regex literalleriyle gösterilir; risk değerlendirmesi motor bağımsız ilkeleri içerir.
 
-{% hint style="warning" %}
-Buradaki problem regex'in yanlış sonuç üretmesi değil, **sonucu üretmek için harcadığı işlemci zamanı ve kaynak miktarıdır.**
-{% endhint %}
+> **Uyarı**
+>
+> Buradaki problem regex'in yanlış sonuç üretmesi değil, **sonucu üretmek için harcadığı işlemci zamanı ve kaynak miktarıdır.**
 
 ```mermaid
 flowchart TD
@@ -77,9 +77,9 @@ Karakterler arasındaki sınır düğmelerine basarak yeni gruplar oluşturulur;
 | Oluşturulan grup sayısı   | 4                  |
 | Tüm olası gruplandırmalar | 8                  |
 
-{% hint style="info" %}
-Simülatör JavaScript motorunu kullanır; gruplandırma sayıları bu motorun backtracking davranışını görselleştirir.
-{% endhint %}
+> **Bilgi**
+>
+> Simülatör JavaScript motorunu kullanır; gruplandırma sayıları bu motorun backtracking davranışını görselleştirir.
 
 Her sınır için iki farklı karar verebiliyoruz:
 
@@ -92,9 +92,9 @@ $$
 2^{n-1}
 $$
 
-{% hint style="warning" %}
-Bu büyüme lineer değil, üsteldir (exponential).
-{% endhint %}
+> **Uyarı**
+>
+> Bu büyüme lineer değil, üsteldir (exponential).
 
 #### 4. Algoritmik karmaşıklık
 
@@ -120,19 +120,19 @@ for (let n = 5; n <= 20; n += 5) {
 }
 ```
 
-{% hint style="info" %}
-Değerler teorik büyümeyi temsil eder, gerçek motor işlem sayısı veya performans ölçümü değildir.
-{% endhint %}
+> **Bilgi**
+>
+> Değerler teorik büyümeyi temsil eder, gerçek motor işlem sayısı veya performans ölçümü değildir.
 
 Burada dikkat etmen gereken şey, input uzunluğunun birkaç karakter artmasının bile üstel karmaşıklığa sahip bir algoritmada çok büyük fark oluşturabilmesidir.
 
-{% hint style="warning" %}
-Ölçümü sınırlı girdilerle yapın: `n` değerini çok büyütmek tarayıcı sekmesini veya Node.js sürecini dondurabilir.
-{% endhint %}
+> **Uyarı**
+>
+> Ölçümü sınırlı girdilerle yapın: `n` değerini çok büyütmek tarayıcı sekmesini veya Node.js sürecini dondurabilir.
 
-{% hint style="warning" %}
-Her ReDoS problemi üstel büyümek zorunda değildir. Karesel ve diğer süperlineer karmaşıklıklar da hizmet engelleme problemine dönüşebilir. Ayrıca kullanılan motorun sürümü ve optimizasyonları gerçek davranışı değiştirebilir.
-{% endhint %}
+> **Uyarı**
+>
+> Her ReDoS problemi üstel büyümek zorunda değildir. Karesel ve diğer süperlineer karmaşıklıklar da hizmet engelleme problemine dönüşebilir. Ayrıca kullanılan motorun sürümü ve optimizasyonları gerçek davranışı değiştirebilir.
 
 #### 5. Sistem seviyesinde ne oluyor?
 
@@ -158,17 +158,17 @@ flowchart LR
     Q -.-> T4["Thread 4<br/>Regex ile meşgul"]
 ```
 
-{% hint style="info" %}
-Thread pool kullanan bir sunucunun temsili kaynak tüketimi.
-{% endhint %}
+> **Bilgi**
+>
+> Thread pool kullanan bir sunucunun temsili kaynak tüketimi.
 
 Regex motoru uzun süre CPU üzerinde çalıştığında istekleri işleyen thread'ler meşgul kalabilir. Yeni istekler kuyrukta birikir, response time artar ve sistem normal kullanıcılara hizmet veremeyebilir.
 
 Burada veritabanında, authentication mekanizmasında veya authorization mekanizmasında herhangi bir hata bulunması gerekmiyor.
 
-{% hint style="warning" %}
-Tek başına hatalı tasarlanmış bir validation mekanizması buna sebep olabilir.
-{% endhint %}
+> **Uyarı**
+>
+> Tek başına hatalı tasarlanmış bir validation mekanizması buna sebep olabilir.
 
 #### 6. Riskli regex tasarımları nasıl anlaşılır?
 
@@ -176,7 +176,7 @@ Tek başına hatalı tasarlanmış bir validation mekanizması buna sebep olabil
 | ------------------------ | --------------------------------------- |
 | `(a+)+`                  | Nested Quantifiers                      |
 | `(a*)*`                  | İç içe tekrar ve boş eşleşmeler         |
-| <code>(a&#124;aa)+</code> | Birbiriyle örtüşen alternatifler        |
+| (a\|aa)+ | Birbiriyle örtüşen alternatifler        |
 | `.*.*`                   | Aynı karakterleri tüketebilen tekrarlar |
 | `([a-z]+)*`              | Belirsiz grup sınırları                 |
 
@@ -187,9 +187,9 @@ console.log(cakisma.test("aaaa!")); // false — aynı metin birden fazla yolla 
 
 Burada ortak bir özellik var: **Aynı metin birden fazla şekilde eşleştirilebiliyor.**
 
-{% hint style="warning" %}
-Ancak bu yapıların görülmesi tek başına kesin bir ReDoS tespiti değildir. Regex'in geri kalanı, kullanılan eşleşme metodu, girdi sınırları ve motorun davranışı da değerlendirilmelidir.
-{% endhint %}
+> **Uyarı**
+>
+> Ancak bu yapıların görülmesi tek başına kesin bir ReDoS tespiti değildir. Regex'in geri kalanı, kullanılan eşleşme metodu, girdi sınırları ve motorun davranışı da değerlendirilmelidir.
 
 #### 7. ReDoS nasıl önlenir?
 
@@ -210,9 +210,9 @@ console.log(risky.test("aaab"), sade.test("aaab")); // true true
 
 Her iki ifade de tam eşleşme açısından bir veya daha fazla `a` karakterini kabul eder. Ancak ikinci ifadede karakterleri farklı gruplara ayırmaya gerek kalmaz.
 
-{% hint style="warning" %}
-Capturing Group sonuçlarına ihtiyaç duyuluyorsa bu değişikliğin onları da etkileyebileceği unutulmamalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Capturing Group sonuçlarına ihtiyaç duyuluyorsa bu değişikliğin onları da etkileyebileceği unutulmamalıdır.
 
 ##### 7.2. Input uzunluğunu sınırlandırmak
 
@@ -242,15 +242,15 @@ function emailFormatiniKontrolEt(value) {
 }
 ```
 
-{% hint style="info" %}
-Uzunluk kontrolünün regex'den önce uygulandığını gösteren basitleştirilmiş bir örnektir; email kurallarının tamamı için [Email doğrulaması](./email-validation.md) sayfasına bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> Uzunluk kontrolünün regex'den önce uygulandığını gösteren basitleştirilmiş bir örnektir; email kurallarının tamamı için [Email doğrulaması](./email-validation.md) sayfasına bakılabilir.
 
 Bu yaklaşım gereksiz regex işlemlerini engeller.
 
-{% hint style="warning" %}
-Ancak tek başına ReDoS'a karşı kesin koruma sağlamaz; üstel karmaşıklığa sahip bir regex için 254 karakter de oldukça büyük olabilir.
-{% endhint %}
+> **Uyarı**
+>
+> Ancak tek başına ReDoS'a karşı kesin koruma sağlamaz; üstel karmaşıklığa sahip bir regex için 254 karakter de oldukça büyük olabilir.
 
 ##### 7.3. Geri bırakmayı engelleyen yapılar
 
@@ -262,13 +262,13 @@ Bazı motorlar possessive quantifier (`a++`) veya atomic group (`(?>...)`) ile t
 | `a+?` | Yapabilir                                  | Var                |
 | `a++` | Kendi tükettiği karakterleri geri bırakmaz | Yok                |
 
-{% hint style="warning" %}
-JavaScript possessive quantifier ve atomic group desteklemez. Bu nedenle her dilde aynı çözüm uygulanamaz; motorun sunduğu alternatifler değerlendirilmelidir. Java tarafındaki yapılar için [Java'ya özel yapılar](../java/java-ozel-yapilar.md) ve [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfalarına bakılabilir.
-{% endhint %}
+> **Uyarı**
+>
+> JavaScript possessive quantifier ve atomic group desteklemez. Bu nedenle her dilde aynı çözüm uygulanamaz; motorun sunduğu alternatifler değerlendirilmelidir. Java tarafındaki yapılar için [Java'ya özel yapılar](../java/java-ozel-yapilar.md) ve [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfalarına bakılabilir.
 
-{% hint style="warning" %}
-Geri bırakmayı engelleyen yapılar regex'in kabul ettiği girdileri değiştirebilir. Bu nedenle her quantifier'ı bu şekilde değiştirmek doğru değildir.
-{% endhint %}
+> **Uyarı**
+>
+> Geri bırakmayı engelleyen yapılar regex'in kabul ettiği girdileri değiştirebilir. Bu nedenle her quantifier'ı bu şekilde değiştirmek doğru değildir.
 
 ##### 7.4. Farklı regex motoru kullanmak
 
@@ -283,9 +283,9 @@ Bütün regex motorları aynı algoritmayla çalışmaz.
 | `regex` crate     | Rust      | En kötü durumda girdi uzunluğuna göre lineer eşleşme (sabit pattern için) |
 | `regexp`          | Go        | Lineer zaman garantili eşleşme                                            |
 
-{% hint style="info" %}
-Lineer zaman garantisi sağlayan motorlar backreference veya lookaround gibi bazı özellikleri desteklemeyebilir.
-{% endhint %}
+> **Bilgi**
+>
+> Lineer zaman garantisi sağlayan motorlar backreference veya lookaround gibi bazı özellikleri desteklemeyebilir.
 
 OWASP da güvenilmeyen girdilerin işlendiği durumlarda bu tür motorların değerlendirilmesini öneriyor.
 
@@ -303,13 +303,13 @@ flowchart TD
     S6 --> S7["7. Sonuç<br/>Doğrulanmış değer saklanır."]
 ```
 
-{% hint style="info" %}
-Önerilen doğrulama sırası şöyledir. Normalizasyonun ayrıntıları ve regex tasarımı ayrı konulardır.
-{% endhint %}
+> **Bilgi**
+>
+> Önerilen doğrulama sırası şöyledir. Normalizasyonun ayrıntıları ve regex tasarımı ayrı konulardır.
 
-{% hint style="warning" %}
-Domain whitelist kontrolü, teknik format doğrulamasından ayrı tutulmalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Domain whitelist kontrolü, teknik format doğrulamasından ayrı tutulmalıdır.
 
 #### Alıştırmalar
 ##### Regex — ReDoS Testi

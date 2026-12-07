@@ -2,9 +2,9 @@
 
 Lookbehind, mevcut konumun **soluna** bakar ve karakter tüketmeden koşul kontrol eder. Dört lookaround yapısı [Lookahead ve Lookbehind](../orta/lookahead-ve-lookbehind.md) sayfasındadır; burada JavaScript motorunun destek sınırları ele alınır.
 
-{% hint style="info" %}
-Lookbehind ECMAScript 2018 (ES2018) ile dile girdi. MDN'e göre özellik tarayıcılar genelinde **Mart 2023'ten beri** yaygın olarak kullanılabilir. Node.js 10+ ve modern Chrome/Edge/Firefox/Safari sürümleri destekler.
-{% endhint %}
+> **Bilgi**
+>
+> Lookbehind ECMAScript 2018 (ES2018) ile dile girdi. MDN'e göre özellik tarayıcılar genelinde **Mart 2023'ten beri** yaygın olarak kullanılabilir. Node.js 10+ ve modern Chrome/Edge/Firefox/Safari sürümleri destekler.
 
 #### 1. Dört yapının JS karşılığı
 
@@ -53,9 +53,9 @@ console.log(/(?<=([ab]+)([bc]+))$/.exec("abc"));
 // ["", "a", "bc"]  — geriye doğru eşleşme nedeniyle grup dağılımı soldan değildir
 ```
 
-{% hint style="warning" %}
-Eski V8 sürümleri ve bazı eski JavaScriptCore sürümleri yalnızca sabit uzunluklu lookbehind'i desteklerdi. `(?<=ID-\d+)` gibi değişken uzunluklu ifadeler bu ortamlarda `SyntaxError` verebilir. Geniş uyumluluk isteniyorsa sabit uzunluk (`\d{3}`) veya alternatif yakalama çözümü kullanılmalıdır.
-{% endhint %}
+> **Uyarı**
+>
+> Eski V8 sürümleri ve bazı eski JavaScriptCore sürümleri yalnızca sabit uzunluklu lookbehind'i desteklerdi. `(?<=ID-\d+)` gibi değişken uzunluklu ifadeler bu ortamlarda `SyntaxError` verebilir. Geniş uyumluluk isteniyorsa sabit uzunluk (`\d{3}`) veya alternatif yakalama çözümü kullanılmalıdır.
 
 Java tarafında durum farklıdır: `java.util.regex` yalnızca **sınırlı uzunluklu** lookbehind'e izin verir ve `\d+` gibi sınırsız tekrarları reddeder. Bu ayrıntı [Java'ya özgü yapılar](../java/java-ozel-yapilar.md) sayfasındadır.
 

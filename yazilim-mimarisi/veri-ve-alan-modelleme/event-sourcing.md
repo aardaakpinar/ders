@@ -10,29 +10,19 @@ Geleneksel veritabanları yalnızca son durumu tutar. "Bu bakiye nasıl oluştu?
 
 Her durum değişikliği **değiştirilemez bir olay** olarak olay deposuna eklenir.
 
-{% stepper %}
-{% step %}
-## Komut gelir
+### 1. Komut gelir
 
 Mevcut olaylar yüklenir ve durum yeniden oluşturulur.
-{% endstep %}
 
-{% step %}
-## İş kuralları kontrol edilir
-{% endstep %}
+### 2. İş kuralları kontrol edilir
 
-{% step %}
-## Yeni olaylar eklenir
+### 3. Yeni olaylar eklenir
 
 Yeni olay(lar) olay deposuna eklenir (yalnızca ekleme, güncelleme veya silme yoktur).
-{% endstep %}
 
-{% step %}
-## Olaylar yayınlanır
+### 4. Olaylar yayınlanır
 
 Olaylar yayınlanır ve projeksiyonlar (okuma modelleri) güncellenir.
-{% endstep %}
-{% endstepper %}
 
 Uzun olay akışlarını her seferinde baştan oynatmamak için belirli aralıklarla **snapshot** alınır.
 
@@ -46,7 +36,6 @@ OrderCreated -> ItemAdded -> ItemAdded -> OrderPaid
 
 ## Kod örneği
 
-{% code title="TypeScript" expandable="true" collapsedlinecount="1" %}
 ```ts
 type Event =
   | { type: "AccountOpened"; id: string }
@@ -73,7 +62,6 @@ const events: Event[] = [
 ];
 Account.replay(events).balance; // 380
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

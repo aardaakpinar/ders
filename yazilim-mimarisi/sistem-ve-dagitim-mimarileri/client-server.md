@@ -10,25 +10,17 @@ Veriyi ve iş mantığını her kullanıcının cihazına dağıtmak güvenlik, 
 
 Sunucu, kaynakları ve iş mantığını merkezi olarak tutar. İstemci arayüzü sunar ve sunucuya istek gönderir.
 
-{% stepper %}
-{% step %}
-## İstemci istek gönderir
+### 1. İstemci istek gönderir
 
 İstemci istek gönderir (HTTP, gRPC, WebSocket).
-{% endstep %}
 
-{% step %}
-## Sunucu isteği işler
+### 2. Sunucu isteği işler
 
 Sunucu isteği doğrular, işler ve yanıt üretir.
-{% endstep %}
 
-{% step %}
-## İstemci yanıtı gösterir
+### 3. İstemci yanıtı gösterir
 
 İstemci yanıtı kullanıcıya gösterir.
-{% endstep %}
-{% endstepper %}
 
 Sunucu durumsuz (stateless) tasarlanırsa birden fazla kopya çalıştırılarak kolayca ölçeklenir.
 

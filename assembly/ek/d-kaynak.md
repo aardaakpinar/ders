@@ -17,7 +17,6 @@
 
 **Kitaplar (İngilizce)**
 
-* _Programming from the Ground Up_ (Jonathan Bartlett), ücretsiz, 32 bit AT\&T ama kavramlar için çok iyi
+* _Programming from the Ground Up_ (Jonathan Bartlett), ücretsiz, 32 bit AT&T ama kavramlar için çok iyi
 * _Modern X86 Assembly Language Programming_ (Daniel Kusswurm)
 * _Computer Systems: A Programmer's Perspective_ (Bryant & O'Hallaron), assembly ve bellek sistemini C üzerinden anlatan klasik
-

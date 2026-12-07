@@ -190,4 +190,3 @@ nasm -f elf64 -g -F dwarf ornek.asm -o ornek.o && ld ornek.o -o ornek
 2. `mov rax, dizi` ile `mov rax, [dizi]` arasındaki farkı kendi cümlelerinle yaz.
 3. İki değişkenin değerini takas eden bir program yaz (önce `xchg` ile, sonra sadece `mov` ile).
 4. `lea` ile `rdi * 9` hesapla. İpucu: `[rdi + rdi*8]`
-

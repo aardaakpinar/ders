@@ -64,9 +64,9 @@ _start:
     loop .dongu
 ```
 
-{% hint style="info" %}
-`syscall` komutu `rcx`'i bozduğu için döngü içinde syscall varsa sayaç olarak `rcx` **kullanma**; `r12`–`r15` kullan.
-{% endhint %}
+> **Bilgi**
+>
+> `syscall` komutu `rcx`'i bozduğu için döngü içinde syscall varsa sayaç olarak `rcx` **kullanma**; `r12`–`r15` kullan.
 
 #### Örnek: faktöriyel (5!)
 

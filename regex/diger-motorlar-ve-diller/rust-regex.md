@@ -25,9 +25,9 @@ for cap in re.captures_iter("2026-11-29\n2026-12-01") {
 - Atomik grup ve possessive quantifier yoktur.
 - `\p{L}` gibi Unicode sınıfları varsayılan olarak kullanılabilir.
 
-{% hint style="info" %}
-Bu sınırlamalar hata değil, tasarım kararıdır. Crate, her girdi için doğrusal zamanlı eşleşme garantisi verir; bu da [ReDoS](../ileri/redos.md) riskini ortadan kaldırır.
-{% endhint %}
+> **Bilgi**
+>
+> Bu sınırlamalar hata değil, tasarım kararıdır. Crate, her girdi için doğrusal zamanlı eşleşme garantisi verir; bu da [ReDoS](../ileri/redos.md) riskini ortadan kaldırır.
 
 Lookaround veya backreference gerekiyorsa `fancy-regex` gibi bir krate geçilebilir. Bu durumda geri izleme geri gelir ve çalışma süresi girdiye bağlı hâle gelir.
 

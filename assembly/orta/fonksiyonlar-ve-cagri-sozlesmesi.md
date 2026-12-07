@@ -212,4 +212,3 @@ Fonksiyonda `[rbp + 16]` = 7. argüman, `[rbp + 24]` = 8. argüman.
 3. `strlen`, `yazdir_string(rdi=adres)` ve `yazdir_sayi` fonksiyonlarından oluşan küçük bir "kütüphane" oluştur.
 4. `yazdir_sayi`'yı negatif sayıları da yazdıracak şekilde genişlet (önce `-` yaz, sonra `neg` ile pozitif yap).
 5. GDB'de `faktoriyel(4)` çağrısında her `call` sonrası stack'i izle.
-

@@ -10,31 +10,21 @@ Mikroservis mimarisinde istemci onlarca servisin adresini, kimlik doğrulama yö
 
 Gateway, istemci ile servisler arasına konur.
 
-{% stepper %}
-{% step %}
-## İstekleri gateway'e gönderme
+### 1. İstekleri gateway'e gönderme
 
 İstemci tüm istekleri gateway'e gönderir.
-{% endstep %}
 
-{% step %}
-## Ortak işleri gerçekleştirme
+### 2. Ortak işleri gerçekleştirme
 
 Gateway kimlik doğrulama, hız sınırlama ve loglama gibi ortak işleri yapar.
-{% endstep %}
 
-{% step %}
-## İsteği yönlendirme
+### 3. İsteği yönlendirme
 
 İsteği ilgili servise yönlendirir.
-{% endstep %}
 
-{% step %}
-## Yanıtları birleştirme
+### 4. Yanıtları birleştirme
 
 Gerekirse birden fazla servisin yanıtını birleştirip tek yanıt döner.
-{% endstep %}
-{% endstepper %}
 
 Tipik görevleri: yönlendirme, kimlik doğrulama, hız sınırlama (rate limiting), önbellekleme, yanıt birleştirme, SSL sonlandırma, loglama.
 

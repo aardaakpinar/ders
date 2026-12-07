@@ -2,9 +2,9 @@
 
 Numaralı gruplar (`$1`, `\1`) kısa ifadelerde yeterlidir; ama bir regex büyüdüğünde "2. grup neydi?" sorusunu hatırlamak zorlaşır. İsimli gruplar, yakalanan parçaya anlamlı bir ad verir ve kodu okunabilir hâle getirir.
 
-{% hint style="info" %}
-İsimli grup sözdizimi Java ve JavaScript'te benzerdir: `(?<ad>...)`. Farklar değiştirme tarafındadır: JavaScript `$<ad>`, Java `${ad}` kullanır. Java ayrıntısı için [Java'ya özgü yapılar](../java/java-ozel-yapilar.md) sayfasına bakılabilir.
-{% endhint %}
+> **Bilgi**
+>
+> İsimli grup sözdizimi Java ve JavaScript'te benzerdir: `(?<ad>...)`. Farklar değiştirme tarafındadır: JavaScript `$<ad>`, Java `${ad}` kullanır. Java ayrıntısı için [Java'ya özgü yapılar](../java/java-ozel-yapilar.md) sayfasına bakılabilir.
 
 #### 1. Tanımlama ve okuma
 
@@ -71,9 +71,9 @@ const sonuc = "ahmet yılmaz".replace(
 console.log(sonuc); // "YILMAZ, ahmet"
 ```
 
-{% hint style="warning" %}
-Değiştirme dizisindeki `$` karakterleri özel anlam taşır (`$&`, `$1`, `$<ad>`, `$$`). Kullanıcıdan gelen sabit metni değiştirme dizisi olarak vermek yerine `( ) => kullaniciMetni` fonksiyonunu kullanmak daha güvenlidir. Bkz. [RegExp ve String metotları](./js-metodlar.md).
-{% endhint %}
+> **Uyarı**
+>
+> Değiştirme dizisindeki `$` karakterleri özel anlam taşır (`$&`, `$1`, `$<ad>`, `$$`). Kullanıcıdan gelen sabit metni değiştirme dizisi olarak vermek yerine `( ) => kullaniciMetni` fonksiyonunu kullanmak daha güvenlidir. Bkz. [RegExp ve String metotları](./js-metodlar.md).
 
 #### 4. Log satırını ayrıştırma
 

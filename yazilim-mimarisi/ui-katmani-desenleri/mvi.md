@@ -10,31 +10,21 @@ Arayüzde birden fazla durum parçası (yükleniyor, hata, veri) birbirinden ba�
 
 Ekranın tamamı **tek bir durum nesnesiyle** ifade edilir.
 
-{% stepper %}
-{% step %}
-## Kullanıcı eylemi
+### 1. Kullanıcı eylemi
 
 Kullanıcı bir eylem yapar ve bu bir Intent'e dönüşür.
-{% endstep %}
 
-{% step %}
-## Yeni durum üretimi
+### 2. Yeni durum üretimi
 
 Reducer, mevcut durum ile Intent'i alıp **yeni** bir durum üretir.
-{% endstep %}
 
-{% step %}
-## Görünümün çizilmesi
+### 3. Görünümün çizilmesi
 
 View yeni durumu çizer.
-{% endstep %}
 
-{% step %}
-## Yan etkiler
+### 4. Yan etkiler
 
 Yan etkiler (ağ çağrısı) ayrı bir katmanda yürür ve sonuçları yeni bir Intent olarak geri gelir.
-{% endstep %}
-{% endstepper %}
 
 Durum her seferinde yeniden üretildiği için geçmiş kaydedilebilir, hata ayıklama kolaylaşır.
 
@@ -50,7 +40,6 @@ Intent --> Reducer --> State --> View
 
 Kod örnekleri varsayılan olarak gizlidir. Görmek için başlığa tıklayın.
 
-{% code title="Kodu göster: TypeScript" expandable="true" %}
 ```ts
 type State = { count: number; loading: boolean };
 type Intent = { type: "INC" } | { type: "DEC" } | { type: "RESET" };
@@ -65,7 +54,6 @@ function reduce(state: State, intent: Intent): State {
   }
 }
 ```
-{% endcode %}
 
 ## Ne zaman kullanılır
 

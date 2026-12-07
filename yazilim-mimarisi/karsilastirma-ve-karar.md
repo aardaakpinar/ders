@@ -61,7 +61,15 @@ flowchart TD
 
 ## Sık yapılan hatalar
 
-<table data-search="false"><thead><tr><th>Hata</th><th>Açıklama</th></tr></thead><tbody><tr><td>Moda odaklı seçim</td><td>Gerek yokken popüler deseni kullanmak</td></tr><tr><td>Dağıtık monolit</td><td>Mikroservisler birbirine sıkı bağlı ve birlikte dağıtılıyor</td></tr><tr><td>Anemic Domain Model</td><td>Entity'ler yalnızca veri taşıyor, tüm mantık servislerde</td></tr><tr><td>Şişman controller</td><td>İş mantığı controller'a doldurulmuş</td></tr><tr><td>Her yerde generic repository</td><td>ORM üstüne anlamsız sarmalama</td></tr><tr><td>Paylaşılan veritabanı</td><td>Birden fazla servis aynı tablolara yazıyor</td></tr><tr><td>Aşırı soyutlama</td><td>İhtiyaçtan fazla katman ve arayüz</td></tr></tbody></table>
+| Hata | Açıklama |
+| --- | --- |
+| Moda odaklı seçim | Gerek yokken popüler deseni kullanmak |
+| Dağıtık monolit | Mikroservisler birbirine sıkı bağlı ve birlikte dağıtılıyor |
+| Anemic Domain Model | Entity'ler yalnızca veri taşıyor, tüm mantık servislerde |
+| Şişman controller | İş mantığı controller'a doldurulmuş |
+| Her yerde generic repository | ORM üstüne anlamsız sarmalama |
+| Paylaşılan veritabanı | Birden fazla servis aynı tablolara yazıyor |
+| Aşırı soyutlama | İhtiyaçtan fazla katman ve arayüz |
 
 ## Kontrol listesi
 

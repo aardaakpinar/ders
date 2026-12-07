@@ -167,4 +167,3 @@ _start:
 3. Bir string içinde belirli bir karakterin kaç kez geçtiğini say.
 4. `atoi` ile klavyeden bir sayı oku (`read` ile) ve çıkış kodu olarak ver.
 5. Bir string'i büyük harfe çeviren program yaz.
-

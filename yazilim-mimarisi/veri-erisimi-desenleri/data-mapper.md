@@ -10,25 +10,15 @@ Domain modeli ile veritabanı şeması farklı şekillerde olabilir. Nesneyi do�
 
 Bir **mapper**, domain nesnesini veritabanı satırına ve satırı domain nesnesine çevirir.
 
-{% stepper %}
-{% step %}
-## Repository veriyi veritabanından satır olarak alır.
-{% endstep %}
+### 1. Repository veriyi veritabanından satır olarak alır.
 
-{% step %}
-## Mapper satırı domain nesnesine çevirir.
-{% endstep %}
+### 2. Mapper satırı domain nesnesine çevirir.
 
-{% step %}
-## Domain nesnesi iş kuralını çalıştırır.
-{% endstep %}
+### 3. Domain nesnesi iş kuralını çalıştırır.
 
-{% step %}
-## Kaydederken mapper nesneyi satıra çevirir.
+### 4. Kaydederken mapper nesneyi satıra çevirir.
 
 Domain nesnesi veritabanı kolonlarını, ID üretimini veya kaydetme mantığını bilmez.
-{% endstep %}
-{% endstepper %}
 
 ## Yapı
 

@@ -10,27 +10,17 @@ Katmanlı mimaride iş mantığı veri katmanına bağımlıdır. Veritabanı ve
 
 Halkalar içten dışa: **Domain Model**, **Domain Services**, **Application Services**, **Infrastructure / UI / Tests**.
 
-{% stepper %}
-{% step %}
-## İç halkalar dış halkaları bilmez
-{% endstep %}
+### 1. İç halkalar dış halkaları bilmez
 
-{% step %}
-## İç halka, ihtiyaç duyduğu dış işlevi bir arayüz olarak tanımlar
+### 2. İç halka, ihtiyaç duyduğu dış işlevi bir arayüz olarak tanımlar
 
 Örneğin `InvoiceRepository`.
-{% endstep %}
 
-{% step %}
-## Dış halka bu arayüzü uygular
+### 3. Dış halka bu arayüzü uygular
 
 Örneğin PostgreSQL ile.
-{% endstep %}
 
-{% step %}
-## Çalışma anında bağımlılık enjeksiyonu ile ikisi birleştirilir
-{% endstep %}
-{% endstepper %}
+### 4. Çalışma anında bağımlılık enjeksiyonu ile ikisi birleştirilir
 
 Bağımlılık yönü bu sayede tersine çevrilir: veritabanı domain'e bağımlıdır, domain veritabanına değil.
 

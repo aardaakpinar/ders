@@ -13,7 +13,7 @@ ld program.o -o program
 
 #### GDB'yi Intel sözdizimine ayarla
 
-GDB varsayılan olarak AT\&T gösterir. Kalıcı olarak Intel yapmak için:
+GDB varsayılan olarak AT&T gösterir. Kalıcı olarak Intel yapmak için:
 
 ```
 echo "set disassembly-flavor intel" >> ~/.gdbinit
@@ -25,7 +25,28 @@ echo "set disassembly-flavor intel" >> ~/.gdbinit
 gdb ./program
 ```
 
-<table data-search="false"><thead><tr><th>Komut</th><th>Kısaltma</th><th>Ne yapar</th></tr></thead><tbody><tr><td><code>break _start</code></td><td><code>b _start</code></td><td><code>_start</code>'a durak noktası koy</td></tr><tr><td><code>break program.asm:12</code></td><td></td><td>12. satıra durak koy</td></tr><tr><td><code>run</code></td><td><code>r</code></td><td>Programı çalıştır</td></tr><tr><td><code>starti</code></td><td></td><td>İlk komutta dur</td></tr><tr><td><code>stepi</code></td><td><code>si</code></td><td><strong>Tek komut</strong> ilerle (<code>call</code>'un içine girer)</td></tr><tr><td><code>nexti</code></td><td><code>ni</code></td><td>Tek komut ilerle (<code>call</code>'u atlar)</td></tr><tr><td><code>continue</code></td><td><code>c</code></td><td>Sonraki durak noktasına kadar çalış</td></tr><tr><td><code>info registers</code></td><td><code>i r</code></td><td>Tüm register'ları göster</td></tr><tr><td><code>info registers rax</code></td><td></td><td>Sadece <code>rax</code></td></tr><tr><td><code>print $rax</code></td><td><code>p $rax</code></td><td><code>rax</code>'ı onluk göster</td></tr><tr><td><code>print/x $rax</code></td><td><code>p/x $rax</code></td><td>Hex göster</td></tr><tr><td><code>print/t $al</code></td><td></td><td>İkilik göster</td></tr><tr><td><code>x/8xb &#x26;mesaj</code></td><td></td><td>Bellekten 8 bayt, hex</td></tr><tr><td><code>x/4xg $rsp</code></td><td></td><td>Stack'ten 4 quadword, hex</td></tr><tr><td><code>x/s &#x26;mesaj</code></td><td></td><td>String olarak göster</td></tr><tr><td><code>x/5i $rip</code></td><td></td><td>Sıradaki 5 komutu göster</td></tr><tr><td><code>disassemble</code></td><td><code>disas</code></td><td>Geçerli bölgeyi göster</td></tr><tr><td><code>layout asm</code></td><td></td><td>Üstte kaynak/asm penceresi (TUI)</td></tr><tr><td><code>layout regs</code></td><td></td><td>Register penceresi</td></tr><tr><td><code>quit</code></td><td><code>q</code></td><td>Çık</td></tr></tbody></table>
+| Komut | Kısaltma | Ne yapar |
+| --- | --- | --- |
+| `break _start` | `b _start` | `_start`'a durak noktası koy |
+| `break program.asm:12` |  | 12. satıra durak koy |
+| `run` | `r` | Programı çalıştır |
+| `starti` |  | İlk komutta dur |
+| `stepi` | `si` | **Tek komut** ilerle (`call`'un içine girer) |
+| `nexti` | `ni` | Tek komut ilerle (`call`'u atlar) |
+| `continue` | `c` | Sonraki durak noktasına kadar çalış |
+| `info registers` | `i r` | Tüm register'ları göster |
+| `info registers rax` |  | Sadece `rax` |
+| `print $rax` | `p $rax` | `rax`'ı onluk göster |
+| `print/x $rax` | `p/x $rax` | Hex göster |
+| `print/t $al` |  | İkilik göster |
+| `x/8xb &mesaj` |  | Bellekten 8 bayt, hex |
+| `x/4xg $rsp` |  | Stack'ten 4 quadword, hex |
+| `x/s &mesaj` |  | String olarak göster |
+| `x/5i $rip` |  | Sıradaki 5 komutu göster |
+| `disassemble` | `disas` | Geçerli bölgeyi göster |
+| `layout asm` |  | Üstte kaynak/asm penceresi (TUI) |
+| `layout regs` |  | Register penceresi |
+| `quit` | `q` | Çık |
 
 `x` komutunun biçimi: `x/<adet><biçim><boyut> <adres>`
 

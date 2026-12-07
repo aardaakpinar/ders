@@ -2,9 +2,9 @@
 
 Java ve JavaScript/TypeScript dışında kalan yaygın motorlar aşağıdaki sayfalarda ayrı ayrı anlatılır. Desenin taşınabilirliği, hedef motorun desteklediği yapılara bağlıdır; aynı ifade bir motorunda derlenip diğerinde reddedilebilir.
 
-{% hint style="info" %}
-Ortak çekirdek örnekleri JavaScript motoruna, Java bölümü `java.util.regex` motoruna göre yazılmıştır. Burada bu iki motor tekrar edilmez; farklı davranışlar ve motorlara özgü çıkış yolları gösterilir. Motor tablosu [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasındadır.
-{% endhint %}
+> **Bilgi**
+>
+> Ortak çekirdek örnekleri JavaScript motoruna, Java bölümü `java.util.regex` motoruna göre yazılmıştır. Burada bu iki motor tekrar edilmez; farklı davranışlar ve motorlara özgü çıkış yolları gösterilir. Motor tablosu [Araçlar ve motor farkları](../ek/araclar-ve-motor-farklari.md) sayfasındadır.
 
 #### 1. Sayfalar
 
@@ -24,9 +24,9 @@ Ortak çekirdek örnekleri JavaScript motoruna, Java bölümü `java.util.regex`
 | PCRE2 | Var | Var | Var | Recursion, backtracking kontrolü, JIT |
 | Rust `regex` | Yok | Yok | Yok | Doğrusal zaman, Unicode varsayılan |
 
-{% hint style="warning" %}
-Tablo motorların varsayılan davranışını özetler; sürüm ve derleme seçenekleri sonucu değiştirebilir. Bir desenin taşınabilir olduğunu söylemek için hedef motor üzerinde test yapılmalı, regex101 gibi araçlarda doğru flavor seçilmelidir.
-{% endhint %}
+> **Uyarı**
+>
+> Tablo motorların varsayılan davranışını özetler; sürüm ve derleme seçenekleri sonucu değiştirebilir. Bir desenin taşınabilir olduğunu söylemek için hedef motor üzerinde test yapılmalı, regex101 gibi araçlarda doğru flavor seçilmelidir.
 
 #### Alıştırmalar
 ##### 1. Soru
