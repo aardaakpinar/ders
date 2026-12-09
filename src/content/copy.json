@@ -101,9 +101,9 @@
 	},
 	"docs": {
 		"lang": "tr",
-		"title": "Ders",
+		"title": "Lessons",
 		"description": "Türkçe kaynağı az olan konular için hazırladığım kişisel ders arşivi.",
-		"home": "Ana sayfa",
+		"home": "Home",
 		"navAria": "Ders gezinmesi",
 		"coursesAria": "Dersler",
 		"menu": "Menü",
