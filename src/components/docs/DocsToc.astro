@@ -1,0 +1,34 @@
+---
+/** "Bu sayfada": the page's own headings. Highlighting is done by scripts/toc.ts. */
+import { getCopy } from "@/lib/content";
+
+interface Heading {
+	depth: number;
+	slug: string;
+	text: string;
+}
+
+interface Props {
+	headings: Heading[];
+}
+
+const { docs } = await getCopy();
+const items = Astro.props.headings.filter((heading) => heading.depth >= 2 && heading.depth <= 4);
+// Lessons sometimes jump from h1 straight to h4, so indent relative to the shallowest heading.
+const base = Math.min(...items.map((heading) => heading.depth));
+---
+
+{
+	items.length >= 2 && (
+		<nav class="docs-toc" aria-label={docs.tocHeading} data-toc>
+			<p class="docs-toc-title">{docs.tocHeading}</p>
+			<ol>
+				{items.map((item) => (
+					<li data-level={Math.min(item.depth - base, 2)}>
+						<a href={`#${item.slug}`}>{item.text}</a>
+					</li>
+				))}
+			</ol>
+		</nav>
+	)
+}

@@ -1,0 +1,81 @@
+---
+import { render } from "astro:content";
+import DocsLayout from "@/components/docs/DocsLayout.astro";
+import DocsToc from "@/components/docs/DocsToc.astro";
+import Footer from "@/components/Footer.astro";
+import { getCopy, getSite } from "@/lib/content";
+import { dersUrl, editUrl, excerpt, getDocs, neighbors, type Course, type DocPage } from "@/lib/ders";
+
+export async function getStaticPaths() {
+	const docs = await getDocs();
+	return docs.courses.flatMap((course) => course.pages.map((page) => ({ params: { slug: page.slug }, props: { course, page } })));
+}
+
+interface Props {
+	course: Course;
+	page: DocPage;
+}
+
+const [copy, site, docs] = await Promise.all([getCopy(), getSite(), getDocs()]);
+const { course, page } = Astro.props;
+const { Content, headings } = await render(page.entry);
+const { previous, next } = neighbors(course, page.slug);
+const section = course.groupOf.get(page.slug);
+const isCourseRoot = page.slug === course.slug;
+const description = page.entry.data.description ?? (excerpt(page.entry.body) || course.description);
+---
+
+<DocsLayout
+	title={isCourseRoot ? `${course.name} | ${copy.docs.title} | ${site.name}` : `${page.title} | ${course.name} | ${site.name}`}
+	description={description}
+	courses={docs.courses}
+	course={course}
+	current={page.slug}
+>
+	<div class="docs-content">
+		<article class="docs-article">
+			<nav class="docs-crumbs" aria-label="breadcrumb">
+				<a href={dersUrl("")}>{copy.docs.title}</a>
+				<a href={course.url}>{course.name}</a>
+				{section && <span>{section}</span>}
+			</nav>
+
+			<div class="prose">
+				<Content />
+			</div>
+
+			<footer class="docs-footer">
+				<a class="docs-edit" href={editUrl(page)} target="_blank" rel="noopener">{copy.docs.edit}</a>
+				{
+					(previous || next) && (
+						<nav class="docs-pager" aria-label={copy.docs.pagerAria}>
+							{previous ? (
+								<a class="docs-pager-link" href={previous.url} rel="prev">
+									<small>{copy.docs.previous}</small>
+									<span>{previous.slug === course.slug ? copy.docs.overview : previous.title}</span>
+								</a>
+							) : (
+								<span />
+							)}
+							{next && (
+								<a class="docs-pager-link docs-pager-link--next" href={next.url} rel="next">
+									<small>{copy.docs.next}</small>
+									<span>{next.title}</span>
+								</a>
+							)}
+						</nav>
+					)
+				}
+			</footer>
+			<Footer />
+		</article>
+
+		<div class="docs-toc-col">
+			<DocsToc headings={headings} />
+		</div>
+	</div>
+
+	<script>
+		import "@/scripts/toc";
+	</script>
+</DocsLayout>

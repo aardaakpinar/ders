@@ -1,0 +1,134 @@
+{
+	"hero": {
+		"heading": {
+			"lead": "I'm",
+			"accent": "Arda Akpınar"
+		},
+		"intro": "I am a software developer and cyber security student. I work on open-source software and ideas that keep me curious.",
+		"avatarAlt": "Arda Akpınar",
+		"navLabel": "Sections"
+	},
+	"nav": {
+		"about": {
+			"id": "about",
+			"label": "About"
+		},
+		"work": {
+			"id": "work",
+			"label": "Projects"
+		},
+		"contact": {
+			"id": "contact",
+			"label": "Contact"
+		}
+	},
+	"about": {
+		"heading": {
+			"lead": "Curiosity became",
+			"accent": "creating."
+		},
+		"experienceHeading": "Experience",
+		"educationHeading": "Education",
+		"previous": "Previous",
+		"next": "Next",
+		"stackHeading": {
+			"lead": "Things I Work",
+			"accent": "With."
+		},
+		"stackLabel": "Technologies I use"
+	},
+	"projects": {
+		"heading": {
+			"lead": "A few selected",
+			"accent": "projects."
+		},
+		"source": "Source",
+		"website": "Website",
+		"button": "See all"
+	},
+	"contact": {
+		"heading": {
+			"lead": "Have an idea?",
+			"accent": "Let's talk."
+		},
+		"button": "Email me"
+	},
+	"blog": {
+		"title": "Blog",
+		"heading": {
+			"lead": "Things thought",
+			"accent": "about."
+		},
+		"description": "Arda Akpınar's writing on software, cyber security, and more.",
+		"home": "Home",
+		"navAria": "Blog navigation",
+		"navPosts": "Posts",
+		"latest": "Latest post",
+		"allPostsHeading": "All posts",
+		"empty": "No posts yet, check back soon.",
+		"searchLabel": "Search posts",
+		"searchPlaceholder": "Search by title or tag",
+		"searchEmpty": "No posts match your search. Try another word or clear the box.",
+		"topicsHeading": "Topics",
+		"allTopics": "All topics",
+		"aboutHeading": "About the author",
+		"authorBio": "I build software and do security research. This is where I write down what I learn.",
+		"subscribeHeading": "Follow along",
+		"subscribeText": "New posts show up in the RSS feed. Add it to your reader.",
+		"subscribeButton": "Subscribe via RSS",
+		"minutesRead": "{n} min read",
+		"updatedOn": "Updated {date}",
+		"tagTitle": "Posts tagged “{tag}”",
+		"tagDescription": "Everything I've written about {tag}.",
+		"tocHeading": "On this page",
+		"shareHeading": "Share this post",
+		"copyLink": "Copy link",
+		"copied": "Link copied",
+		"shareOnX": "Share on X",
+		"shareOnLinkedIn": "Share on LinkedIn",
+		"newer": "Newer post",
+		"older": "Older post",
+		"moreAria": "More posts",
+		"backToTop": "Back to top"
+	},
+	"notFound": {
+		"title": "Page not found",
+		"heading": {
+			"lead": "This page",
+			"accent": "is not here."
+		},
+		"button": "Return home"
+	},
+	"docs": {
+		"lang": "tr",
+		"title": "Ders",
+		"description": "Türkçe kaynağı az olan konular için hazırladığım kişisel ders arşivi.",
+		"home": "Ana sayfa",
+		"navAria": "Ders gezinmesi",
+		"coursesAria": "Dersler",
+		"menu": "Menü",
+		"closeMenu": "Menüyü kapat",
+		"overview": "Genel bakış",
+		"other": "Diğer",
+		"pages": "{n} sayfa",
+		"start": "Derse başla",
+		"tocHeading": "Bu sayfada",
+		"previous": "Önceki",
+		"next": "Sonraki",
+		"pagerAria": "Önceki ve sonraki sayfa",
+		"edit": "GitHub'da düzenle",
+		"empty": "Henüz ders yok. İçerik çekilemedi, `npm run sync:ders` komutunu çalıştır.",
+		"copy": "Kopyala",
+		"copied": "Kopyalandı",
+		"anchor": "Bu başlığın bağlantısı",
+		"diagramError": "Diyagram çizilemedi.",
+		"searchOpen": "Ara",
+		"searchLabel": "Derslerde ara",
+		"searchPlaceholder": "Derslerde ara…",
+		"searchHint": "Yazmaya başla. ↑ ↓ ile gez, Enter ile aç.",
+		"searchLoading": "Arama dizini yükleniyor…",
+		"searchError": "Arama dizini yüklenemedi. Sayfayı yenileyip tekrar dene.",
+		"searchEmpty": "“{q}” için sonuç bulunamadı.",
+		"searchClose": "Aramayı kapat"
+	}
+}

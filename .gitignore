@@ -1,0 +1,8 @@
+# Site build output / dependencies
+node_modules/
+dist/
+.astro/
+
+# OS / editor
+*.log
+.DS_Store

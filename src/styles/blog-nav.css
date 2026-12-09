@@ -1,0 +1,65 @@
+/* Sticky top bar for every blog page. */
+.blog-nav {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	border-bottom: 1px solid var(--line);
+	background: var(--color-glass);
+	-webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
+	backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
+}
+.blog-nav-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	height: 60px;
+}
+.blog-nav-brand {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 10px;
+	color: var(--ink);
+	font-size: 17px;
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.02em;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.blog-nav-brand span {
+	color: var(--acid);
+	font-weight: var(--weight-medium);
+}
+.blog-nav-links {
+	display: flex;
+	gap: 4px;
+}
+.blog-nav-links a {
+	padding: 7px 14px;
+	border-radius: var(--radius-pill);
+	color: var(--muted);
+	font-size: 15px;
+	text-decoration: none;
+	transition:
+		color var(--duration-fast) var(--ease-standard),
+		background var(--duration-fast) var(--ease-standard);
+}
+.blog-nav-links a:hover {
+	color: var(--ink);
+}
+.blog-nav-links a[aria-current="page"] {
+	background: var(--color-accent-soft);
+	color: var(--acid);
+}
+@media (max-width: 520px) {
+	.blog-nav-inner {
+		gap: 12px;
+	}
+	.blog-nav-brand {
+		font-size: 15px;
+	}
+	.blog-nav-links a {
+		padding: 7px 10px;
+		font-size: 14px;
+	}
+}
