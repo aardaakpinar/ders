@@ -4,6 +4,7 @@
  * Without a `course` (the landing page) there is no sidebar.
  */
 import BaseLayout from "@/components/BaseLayout.astro";
+import BackToTop from "@/components/docs/BackToTop.astro";
 import DocsSearch from "@/components/docs/DocsSearch.astro";
 import DocsSidebar from "@/components/docs/DocsSidebar.astro";
 import SiteNav from "@/components/SiteNav.astro";
@@ -38,6 +39,7 @@ const { title, description, course, current = "" } = Astro.props;
 		</div>
 
 		<DocsSearch />
+		<BackToTop />
 	</div>
 
 	<script>

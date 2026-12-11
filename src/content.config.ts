@@ -76,6 +76,7 @@ const copy = defineCollection({
 			copy: z.string(),
 			copied: z.string(),
 			anchor: z.string(),
+			backToTop: z.string(),
 			diagramError: z.string(),
 			searchOpen: z.string(),
 			searchLabel: z.string(),

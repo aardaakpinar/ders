@@ -4,6 +4,10 @@ const openButton = document.querySelector<HTMLButtonElement>("[data-site-menu-op
 const closeButton = document.querySelector<HTMLButtonElement>("[data-site-menu-close]");
 
 if (menu && openButton) {
+	const setPageLocked = (locked: boolean) => {
+		document.documentElement.classList.toggle("site-menu-open", locked);
+	};
+
 	const close = () => {
 		if (menu.open) menu.close();
 	};
@@ -11,6 +15,7 @@ if (menu && openButton) {
 	openButton.addEventListener("click", () => {
 		if (menu.open) return;
 		menu.showModal();
+		setPageLocked(true);
 		openButton.setAttribute("aria-expanded", "true");
 		// The course tree can be long; bring the current lesson into view.
 		const current = menu.querySelector<HTMLElement>(".site-menu-course [aria-current='page']");
@@ -18,6 +23,7 @@ if (menu && openButton) {
 	});
 
 	menu.addEventListener("close", () => {
+		setPageLocked(false);
 		openButton.setAttribute("aria-expanded", "false");
 	});
 

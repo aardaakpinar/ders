@@ -76,7 +76,6 @@
 	flex: none;
 	align-items: center;
 	gap: 10px;
-	margin-right: 4px;
 	padding: 7px 10px 7px 14px;
 	border: 1px solid var(--line);
 	border-radius: var(--radius-pill);
@@ -121,7 +120,6 @@
 		display: none;
 	}
 	.docs-search-btn {
-		margin-right: 0;
 		padding: 8px;
 	}
 }
@@ -175,8 +173,14 @@
 	height: 100%;
 	padding: 0 24px calc(24px + env(safe-area-inset-bottom));
 	overflow-y: auto;
+	overscroll-behavior: contain;
 	border-left: 1px solid var(--line);
 	background: var(--color-background);
+}
+/* The drawer owns the scroll; the page behind it must not move. */
+html.site-menu-open,
+html.site-menu-open body {
+	overflow: hidden;
 }
 /* Stays put while the course tree scrolls underneath. */
 .site-menu-head {
