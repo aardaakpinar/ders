@@ -16,7 +16,7 @@ interface Props {
 	page: DocPage;
 }
 
-const [copy, site, docs] = await Promise.all([getCopy(), getSite(), getDocs()]);
+const [copy, site] = await Promise.all([getCopy(), getSite()]);
 const { course, page } = Astro.props;
 const { Content, headings } = await render(page.entry);
 const { previous, next } = neighbors(course, page.slug);
@@ -28,7 +28,6 @@ const description = page.entry.data.description ?? (excerpt(page.entry.body) || 
 <DocsLayout
 	title={isCourseRoot ? `${course.name} | ${copy.docs.title} | ${site.name}` : `${page.title} | ${course.name} | ${site.name}`}
 	description={description}
-	courses={docs.courses}
 	course={course}
 	current={page.slug}
 >

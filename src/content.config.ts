@@ -62,7 +62,6 @@ const copy = defineCollection({
 			description: z.string(),
 			home: z.string(),
 			navAria: z.string(),
-			coursesAria: z.string(),
 			menu: z.string(),
 			closeMenu: z.string(),
 			overview: z.string(),

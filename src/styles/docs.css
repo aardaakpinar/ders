@@ -164,25 +164,6 @@
 .docs-sidebar-inner {
 	padding: 28px 16px 56px 24px;
 }
-.docs-course-switch {
-	display: none;
-	flex-wrap: wrap;
-	gap: 6px;
-	margin-bottom: 24px;
-}
-.docs-course-switch a {
-	padding: 4px 12px;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-pill);
-	color: var(--muted);
-	font-size: 14px;
-	text-decoration: none;
-}
-.docs-course-switch a[aria-current="true"] {
-	border-color: var(--acid);
-	background: var(--color-accent-soft);
-	color: var(--acid);
-}
 .docs-course-title {
 	margin: 0 0 14px;
 	font-size: 19px;
@@ -714,9 +695,6 @@
 	}
 	.docs-drawer-open {
 		overflow: hidden;
-	}
-	.docs-course-switch {
-		display: flex;
 	}
 	.docs-content {
 		padding-inline: 20px;

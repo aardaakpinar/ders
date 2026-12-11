@@ -7,7 +7,7 @@ import { getDocs } from "@/lib/ders";
 const [copy, site, docs] = await Promise.all([getCopy(), getSite(), getDocs()]);
 ---
 
-<DocsLayout title={`${docs.title} | ${site.name}`} description={docs.intro} courses={docs.courses}>
+<DocsLayout title={`${docs.title} | ${site.name}`} description={docs.intro}>
 	<div class="docs-landing site-shell">
 		<header class="docs-masthead">
 			<h1>{docs.title}</h1>

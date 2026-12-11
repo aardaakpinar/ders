@@ -4,14 +4,13 @@ import { dersUrl, type Course, type NavItem } from "@/lib/ders";
 
 interface Props {
 	course: Course;
-	courses: Course[];
 	/** Slug of the page being read. */
 	current: string;
 }
 
 const [copy, site] = await Promise.all([getCopy(), getSite()]);
 const { docs } = copy;
-const { course, courses, current } = Astro.props;
+const { course, current } = Astro.props;
 
 const contains = (item: NavItem): boolean => item.slug === current || item.children.some(contains);
 ---
@@ -24,10 +23,6 @@ const contains = (item: NavItem): boolean => item.slug === current || item.child
 		</button>
 	</div>
 	<div class="docs-sidebar-inner">
-		<nav class="docs-course-switch" aria-label={docs.coursesAria}>
-			{courses.map((item) => <a href={item.url} aria-current={item.slug === course.slug ? "true" : undefined}>{item.name}</a>)}
-		</nav>
-
 		<p class="docs-course-title"><a href={course.url}>{course.name}</a></p>
 
 		<nav class="docs-nav" aria-label={course.name}>

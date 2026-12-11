@@ -13,14 +13,13 @@ import "@/styles/docs.css";
 interface Props {
 	title: string;
 	description?: string;
-	courses: Course[];
 	course?: Course;
 	current?: string;
 }
 
 const [copy, site] = await Promise.all([getCopy(), getSite()]);
 const { docs, blog } = copy;
-const { title, description, courses, course, current = "" } = Astro.props;
+const { title, description, course, current = "" } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} lang={docs.lang}>
@@ -56,7 +55,7 @@ const { title, description, courses, course, current = "" } = Astro.props;
 		</header>
 
 		<div class:list={["docs-shell", !course && "docs-shell--landing"]}>
-			{course && <DocsSidebar course={course} courses={courses} current={current} />}
+			{course && <DocsSidebar course={course} current={current} />}
 			<main class="docs-main"><slot /></main>
 		</div>
 
