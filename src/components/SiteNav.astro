@@ -1,0 +1,76 @@
+---
+/**
+ * Sticky top bar shared by every page. Mirrors the portfolio's BlogNav,
+ * with the docs search and a single right-side menu that also holds the
+ * course tree on docs pages.
+ */
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { getCopy, getSite } from "@/lib/content";
+import { dersUrl, type Course } from "@/lib/ders";
+import "@/styles/site-nav.css";
+
+interface Props {
+	/** Which top-level link is the current page. */
+	current?: "home" | "docs";
+	/** Course pages span the wider docs shell instead of the site shell. */
+	wide?: boolean;
+	/** Course being read; its tree is added to the mobile menu. */
+	course?: Course;
+	/** Slug of the current page, used to mark it in the course tree. */
+	docCurrent?: string;
+}
+
+const [copy, site] = await Promise.all([getCopy(), getSite()]);
+const { blog, docs } = copy;
+const { current = "docs", wide = false, course, docCurrent = "" } = Astro.props;
+---
+
+<header class="blog-nav">
+	<div class:list={["blog-nav-inner", wide ? "docs-nav-wide" : "site-shell"]}>
+		<div class="docs-nav-lead">
+			<a class="blog-nav-brand" href={dersUrl("")}>{site.name}<span>{docs.title}</span></a>
+		</div>
+		<div class="blog-nav-actions">
+			<button type="button" class="docs-search-btn" data-docs-search-open aria-label={docs.searchLabel}>
+				<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+				<span>{docs.searchOpen}</span>
+				<kbd>Ctrl K</kbd>
+			</button>
+			<nav class="blog-nav-links" aria-label={docs.navAria}>
+				<a href="/" aria-current={current === "home" ? "page" : undefined}>{docs.home}</a>
+				<a href="/blog/">{blog.title}</a>
+				<a href={dersUrl("")} aria-current={current === "docs" ? "page" : undefined}>{docs.title}</a>
+			</nav>
+			<button type="button" class="blog-nav-toggle" data-site-menu-open aria-expanded="false" aria-controls="site-menu" aria-haspopup="dialog" aria-label={docs.menu}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<dialog class="site-menu" id="site-menu" data-site-menu aria-label={docs.navAria}>
+	<div class="site-menu-panel">
+		<div class="site-menu-head">
+			<span class="site-menu-brand">{site.name}<span>{docs.title}</span></span>
+			<button type="button" class="site-menu-close" data-site-menu-close aria-label={docs.closeMenu}>
+				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+			</button>
+		</div>
+		<nav class="site-menu-links" aria-label={docs.navAria}>
+			<a href="/" aria-current={current === "home" ? "page" : undefined}>{docs.home}</a>
+			<a href="/blog/">{blog.title}</a>
+			<a href={dersUrl("")} aria-current={current === "docs" ? "page" : undefined}>{docs.title}</a>
+		</nav>
+		{
+			course && (
+				<div class="site-menu-course">
+					<DocsNav course={course} current={docCurrent} />
+				</div>
+			)
+		}
+	</div>
+</dialog>
+
+<script>
+	import "@/scripts/site-menu";
+</script>

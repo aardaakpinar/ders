@@ -66,12 +66,13 @@ const description = page.entry.data.description ?? (excerpt(page.entry.body) || 
 					)
 				}
 			</footer>
-			<Footer />
 		</article>
 
 		<div class="docs-toc-col">
 			<DocsToc headings={headings} />
 		</div>
+
+		<Footer />
 	</div>
 
 	<script>

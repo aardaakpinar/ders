@@ -6,8 +6,9 @@
 import BaseLayout from "@/components/BaseLayout.astro";
 import DocsSearch from "@/components/docs/DocsSearch.astro";
 import DocsSidebar from "@/components/docs/DocsSidebar.astro";
-import { getCopy, getSite } from "@/lib/content";
-import { dersUrl, type Course } from "@/lib/ders";
+import SiteNav from "@/components/SiteNav.astro";
+import { getCopy } from "@/lib/content";
+import type { Course } from "@/lib/ders";
 import "@/styles/docs.css";
 
 interface Props {
@@ -17,8 +18,7 @@ interface Props {
 	current?: string;
 }
 
-const [copy, site] = await Promise.all([getCopy(), getSite()]);
-const { docs, blog } = copy;
+const { docs } = await getCopy();
 const { title, description, course, current = "" } = Astro.props;
 ---
 
@@ -30,36 +30,13 @@ const { title, description, course, current = "" } = Astro.props;
 		data-anchor={docs.anchor}
 		data-diagram-error={docs.diagramError}
 	>
-		<header class="docs-topbar">
-			<div class:list={["docs-topbar-inner", !course && "site-shell"]}>
-				{
-					course && (
-						<button type="button" class="docs-menu-btn" data-docs-menu aria-expanded="false" aria-controls="docs-sidebar" aria-label={docs.menu}>
-							<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-						</button>
-					)
-				}
-				<a class="docs-brand" href={dersUrl("")}>{site.name}<span>{docs.title}</span></a>
-
-				<div class="docs-topbar-actions">
-					<button type="button" class="docs-search-btn" data-docs-search-open aria-label={docs.searchLabel}>
-						<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-						<span>{docs.searchOpen}</span>
-						<kbd>Ctrl K</kbd>
-					</button>
-					<a class="docs-home" href="/">{docs.home}</a>
-					<a class="docs-home" href="/blog/">{blog.title}</a>
-					<a class="docs-home" href="/ders/" aria-current="true">{docs.title}</a>
-				</div>
-			</div>
-		</header>
+		<SiteNav wide={Boolean(course)} course={course} docCurrent={current} />
 
 		<div class:list={["docs-shell", !course && "docs-shell--landing"]}>
 			{course && <DocsSidebar course={course} current={current} />}
 			<main class="docs-main"><slot /></main>
 		</div>
 
-		{course && <div class="docs-scrim" data-docs-scrim hidden></div>}
 		<DocsSearch />
 	</div>
 

@@ -1,48 +1,6 @@
 /** Docs pages: mobile menu, copy buttons, heading anchors, Mermaid diagrams. */
 
-const root = document.documentElement;
 const docs = document.querySelector<HTMLElement>(".docs");
-
-function initDrawer() {
-	const menu = document.querySelector<HTMLButtonElement>("[data-docs-menu]");
-	const close = document.querySelector<HTMLButtonElement>("[data-docs-menu-close]");
-	const scrim = document.querySelector<HTMLElement>("[data-docs-scrim]");
-	const sidebar = document.getElementById("docs-sidebar");
-	if (!menu || !sidebar) return;
-
-	const setOpen = (open: boolean) => {
-		root.classList.toggle("docs-drawer-open", open);
-		menu.setAttribute("aria-expanded", String(open));
-		if (scrim) scrim.hidden = !open;
-	};
-
-	menu.addEventListener("click", () => {
-		const open = !root.classList.contains("docs-drawer-open");
-		setOpen(open);
-		// The drawer is `visibility: hidden` until the class lands, so focus on the next frame.
-		if (open) requestAnimationFrame(() => close?.focus());
-	});
-	close?.addEventListener("click", () => {
-		setOpen(false);
-		menu.focus();
-	});
-	scrim?.addEventListener("click", () => {
-		setOpen(false);
-		menu.focus();
-	});
-	sidebar.addEventListener("click", (event) => {
-		if ((event.target as HTMLElement).closest("a")) setOpen(false);
-	});
-	document.addEventListener("keydown", (event) => {
-		if (event.key === "Escape" && root.classList.contains("docs-drawer-open")) {
-			setOpen(false);
-			menu.focus();
-		}
-	});
-	window.matchMedia("(min-width: 1001px)").addEventListener("change", (event) => {
-		if (event.matches) setOpen(false);
-	});
-}
 
 /** Center the current page in the sidebar so a deep link does not start at the top of a long list. */
 function revealCurrent() {
@@ -145,7 +103,6 @@ async function initDiagrams() {
 	}
 }
 
-initDrawer();
 revealCurrent();
 initCodeBlocks();
 initAnchors();

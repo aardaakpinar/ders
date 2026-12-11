@@ -1,0 +1,269 @@
+/* Sticky top bar shared by every page. Mirrors the portfolio's BlogNav. */
+.blog-nav {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	border-bottom: 1px solid var(--line);
+	background: var(--color-glass);
+	-webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
+	backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
+}
+.blog-nav-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	height: 60px;
+}
+/* Course pages are wider than the site shell so the bar lines up with the docs sidebar. */
+.docs-nav-wide {
+	max-width: 1500px;
+	margin-inline: auto;
+	padding-inline: 24px;
+}
+.docs-nav-lead {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+.blog-nav-brand {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 10px;
+	color: var(--ink);
+	font-size: 17px;
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.02em;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.blog-nav-brand span {
+	color: var(--acid);
+	font-weight: var(--weight-medium);
+}
+.blog-nav-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.blog-nav-links {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.blog-nav-links a {
+	padding: 7px 14px;
+	border-radius: var(--radius-pill);
+	color: var(--muted);
+	font-size: 15px;
+	text-decoration: none;
+	transition:
+		color var(--duration-fast) var(--ease-standard),
+		background var(--duration-fast) var(--ease-standard);
+}
+.blog-nav-links a:hover {
+	color: var(--ink);
+}
+.blog-nav-links a[aria-current="page"] {
+	background: var(--color-accent-soft);
+	color: var(--acid);
+}
+
+/* Docs additions: search trigger. */
+.docs-search-btn {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	margin-right: 4px;
+	padding: 7px 10px 7px 14px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-pill);
+	background: var(--panel);
+	color: var(--muted);
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+	transition:
+		border-color var(--duration-fast) var(--ease-standard),
+		color var(--duration-fast) var(--ease-standard);
+}
+.docs-search-btn:hover {
+	border-color: var(--color-accent-line);
+	color: var(--ink);
+}
+.docs-search-btn kbd {
+	padding: 1px 7px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-xs);
+	font: inherit;
+	font-size: 12px;
+}
+.blog-nav-toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	margin-right: -8px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius-circle);
+	background: none;
+	color: var(--ink);
+	cursor: pointer;
+}
+
+@media (max-width: 640px) {
+	.docs-search-btn span,
+	.docs-search-btn kbd {
+		display: none;
+	}
+	.docs-search-btn {
+		margin-right: 0;
+		padding: 8px;
+	}
+}
+@media (max-width: 520px) {
+	.blog-nav-inner {
+		gap: 12px;
+	}
+	.blog-nav-brand {
+		font-size: 15px;
+	}
+	.blog-nav-links a {
+		padding: 7px 10px;
+		font-size: 14px;
+	}
+}
+/* Narrow screens: the section links move into the right-side drawer. */
+@media (max-width: 1000px) {
+	.blog-nav-links {
+		display: none;
+	}
+	.blog-nav-toggle {
+		display: inline-flex;
+	}
+}
+
+/* Right-side navigation drawer. */
+.site-menu {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--ink);
+}
+.site-menu[open] {
+	display: flex;
+	justify-content: flex-end;
+}
+.site-menu::backdrop {
+	background: rgba(5, 7, 6, 0.6);
+}
+.site-menu-panel {
+	display: flex;
+	flex-direction: column;
+	width: min(340px, 88vw);
+	height: 100%;
+	padding: 0 24px calc(24px + env(safe-area-inset-bottom));
+	overflow-y: auto;
+	border-left: 1px solid var(--line);
+	background: var(--color-background);
+}
+/* Stays put while the course tree scrolls underneath. */
+.site-menu-head {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	height: calc(60px + env(safe-area-inset-top));
+	padding-top: env(safe-area-inset-top);
+	background: var(--color-background);
+}
+.site-menu-brand {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 10px;
+	font-size: 17px;
+	font-weight: var(--weight-bold);
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.site-menu-brand span {
+	color: var(--acid);
+	font-weight: var(--weight-medium);
+}
+.site-menu-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border: 0;
+	border-radius: var(--radius-circle);
+	background: none;
+	color: var(--ink);
+	cursor: pointer;
+}
+.site-menu-links {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	margin-top: 16px;
+}
+.site-menu-links a {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--line);
+	color: var(--ink);
+	font-size: 20px;
+	font-weight: var(--weight-medium);
+	letter-spacing: -0.02em;
+	text-decoration: none;
+	transition: color var(--duration-fast) var(--ease-standard);
+}
+.site-menu-links a:hover,
+.site-menu-links a[aria-current="page"] {
+	color: var(--acid);
+}
+.site-menu-links a:last-child {
+	border-bottom: 0;
+}
+
+/* The course tree inside the mobile menu. */
+.site-menu-course {
+	flex: none;
+	margin-top: 28px;
+	padding-top: 24px;
+	border-top: 1px solid var(--line);
+}
+.site-menu-course .docs-course-title {
+	margin: 0 0 12px;
+	color: var(--muted);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: var(--weight-regular);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.site-menu-course .docs-course-title a {
+	color: inherit;
+}
+.site-menu-course .docs-group summary {
+	font-size: 14px;
+}
+.site-menu-course .docs-link {
+	padding-block: 4px;
+	font-size: 14px;
+}

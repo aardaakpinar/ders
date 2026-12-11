@@ -1,6 +1,8 @@
 ---
-import { getCopy, getSite } from "@/lib/content";
-import { dersUrl, type Course, type NavItem } from "@/lib/ders";
+/** Sticky course column on desktop. On mobile the same tree lives in the site menu. */
+import { getCopy } from "@/lib/content";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import type { Course } from "@/lib/ders";
 
 interface Props {
 	course: Course;
@@ -8,60 +10,12 @@ interface Props {
 	current: string;
 }
 
-const [copy, site] = await Promise.all([getCopy(), getSite()]);
-const { docs } = copy;
+const { docs } = await getCopy();
 const { course, current } = Astro.props;
-
-const contains = (item: NavItem): boolean => item.slug === current || item.children.some(contains);
 ---
 
 <aside class="docs-sidebar" id="docs-sidebar" aria-label={docs.navAria}>
-	<div class="docs-drawer-head">
-		<a class="docs-brand" href={dersUrl("")}>{site.name}<span>{docs.title}</span></a>
-		<button type="button" class="docs-drawer-close" data-docs-menu-close aria-label={docs.closeMenu}>
-			<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
-		</button>
-	</div>
 	<div class="docs-sidebar-inner">
-		<p class="docs-course-title"><a href={course.url}>{course.name}</a></p>
-
-		<nav class="docs-nav" aria-label={course.name}>
-			<ul class="docs-list">
-				<li>
-					<a class="docs-link" href={course.root.url} aria-current={current === course.slug ? "page" : undefined}>{docs.overview}</a>
-				</li>
-			</ul>
-
-			{
-				course.groups.map((group) => {
-					const list = (
-						<ul class="docs-list">
-							{group.items.map((item) => (
-								<li>
-									<a class="docs-link" href={item.url} aria-current={item.slug === current ? "page" : undefined}>{item.title}</a>
-									{item.children.length > 0 && (
-										<ul class="docs-list docs-list--nested">
-											{item.children.map((child) => (
-												<li>
-													<a class="docs-link" href={child.url} aria-current={child.slug === current ? "page" : undefined}>{child.title}</a>
-												</li>
-											))}
-										</ul>
-									)}
-								</li>
-							))}
-						</ul>
-					);
-					return group.title ? (
-						<details class="docs-group" open={group.items.some(contains)}>
-							<summary>{group.title}</summary>
-							{list}
-						</details>
-					) : (
-						<div class="docs-group docs-group--loose">{list}</div>
-					);
-				})
-			}
-		</nav>
+		<DocsNav course={course} current={current} />
 	</div>
 </aside>

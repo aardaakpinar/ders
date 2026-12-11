@@ -1,140 +1,10 @@
 @import "./prose.css";
 
-/* Docs ("Ders"): top bar, course sidebar, lesson page, landing page, search. */
+/* Docs ("Ders"): course sidebar, lesson page, landing page, search. */
 
 .docs {
-	--docs-bar: 56px;
+	--docs-bar: 60px;
 	--docs-side: 290px;
-}
-
-/* Top bar */
-.docs-topbar {
-	position: sticky;
-	top: 0;
-	z-index: 50;
-	height: var(--docs-bar);
-	border-bottom: 1px solid var(--line);
-	background: var(--color-glass);
-	-webkit-backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
-	backdrop-filter: blur(var(--backdrop-blur)) saturate(1.15);
-}
-.docs-topbar-inner {
-	display: flex;
-	align-items: center;
-	gap: 20px;
-	height: 100%;
-	max-width: 1500px;
-	margin-inline: auto;
-	padding-inline: 24px;
-}
-/* The landing page is laid out in the site shell; the bar follows it so the brand lines up. */
-.docs-topbar-inner.site-shell {
-	max-width: none;
-	padding-inline: 0;
-}
-.docs-brand {
-	display: inline-flex;
-	align-items: baseline;
-	gap: 10px;
-	color: var(--ink);
-	font-size: 17px;
-	font-weight: var(--weight-bold);
-	letter-spacing: -0.02em;
-	text-decoration: none;
-	white-space: nowrap;
-}
-.docs-brand span {
-	color: var(--acid);
-	font-weight: var(--weight-medium);
-}
-.docs-courses {
-	display: flex;
-	gap: 2px;
-	margin-left: 12px;
-}
-.docs-courses a,
-.docs-home {
-	padding: 7px 13px;
-	border-radius: var(--radius-pill);
-	color: var(--muted);
-	font-size: 15px;
-	text-decoration: none;
-	white-space: nowrap;
-	transition:
-		color var(--duration-fast) var(--ease-standard),
-		background var(--duration-fast) var(--ease-standard);
-}
-.docs-courses a:hover,
-.docs-home:hover {
-	color: var(--ink);
-}
-.docs-courses a[aria-current="true"],
-.docs-home[aria-current="true"] {
-	background: var(--color-accent-soft);
-	color: var(--acid);
-}
-.docs-topbar-actions {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin-left: auto;
-}
-.docs-search-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 10px;
-	padding: 7px 10px 7px 14px;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-pill);
-	background: var(--panel);
-	color: var(--muted);
-	font: inherit;
-	font-size: 14px;
-	cursor: pointer;
-	transition:
-		border-color var(--duration-fast) var(--ease-standard),
-		color var(--duration-fast) var(--ease-standard);
-}
-.docs-search-btn:hover {
-	border-color: var(--color-accent-line);
-	color: var(--ink);
-}
-.docs-search-btn kbd {
-	padding: 1px 7px;
-	border: 1px solid var(--line);
-	border-radius: var(--radius-xs);
-	font: inherit;
-	font-size: 12px;
-}
-.docs-menu-btn {
-	display: none;
-	align-items: center;
-	justify-content: center;
-	width: 38px;
-	height: 38px;
-	margin-left: -8px;
-	border: 0;
-	border-radius: var(--radius-circle);
-	background: none;
-	color: var(--ink);
-	cursor: pointer;
-}
-
-/* Mobile drawer head: brand + close button. Hidden on desktop, where the sidebar is a column. */
-.docs-drawer-head {
-	display: none;
-}
-.docs-drawer-close {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 38px;
-	height: 38px;
-	border: 0;
-	border-radius: var(--radius-circle);
-	background: none;
-	color: var(--ink);
-	cursor: pointer;
 }
 
 /* Shell: sidebar + page */
@@ -332,6 +202,12 @@
 	min-width: 5.5em;
 }
 
+/* Footer spans the reading column and the table of contents, like the blog. */
+.docs-content > .site-footer {
+	grid-column: 1 / -1;
+	margin-top: 48px;
+}
+
 .docs-footer {
 	margin-top: 64px;
 	padding-top: 24px;
@@ -379,9 +255,6 @@
 .docs-pager-link--next {
 	grid-column: 2;
 	text-align: right;
-}
-.docs-article .site-footer {
-	margin-top: 32px;
 }
 
 /* Table of contents */
@@ -518,14 +391,6 @@
 	border-top: 1px solid var(--line);
 }
 
-/* Drawer scrim */
-.docs-scrim {
-	position: fixed;
-	inset: var(--docs-bar) 0 0;
-	z-index: 55;
-	background: rgba(5, 7, 6, 0.6);
-}
-
 /* Search dialog */
 .docs-search {
 	width: min(640px, calc(100% - 32px));
@@ -648,53 +513,9 @@
 	.docs-shell {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.docs-menu-btn {
-		display: inline-flex;
-	}
-	.docs-courses,
-	.docs-home {
-		display: none;
-	}
+	/* The course tree moves into the right-side site menu. */
 	.docs-sidebar {
-		position: fixed;
-		inset-block: 0;
-		left: 0;
-		z-index: 70;
-		width: min(330px, 88vw);
-		height: 100dvh;
-		border-right: 1px solid var(--line);
-		background: var(--color-background);
-		transform: translateX(-100%);
-		visibility: hidden;
-		transition:
-			transform var(--duration-base) var(--ease-standard),
-			visibility var(--duration-base);
-	}
-	.docs-drawer-head {
-		display: flex;
-		position: sticky;
-		top: 0;
-		z-index: 1;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-		height: calc(var(--docs-bar) + env(safe-area-inset-top));
-		padding: env(safe-area-inset-top) 12px 0 20px;
-		border-bottom: 1px solid var(--line);
-		background: var(--color-background);
-	}
-	.docs-sidebar-inner {
-		padding-bottom: calc(56px + env(safe-area-inset-bottom));
-	}
-	.docs-scrim {
-		inset: 0;
-	}
-	.docs-drawer-open .docs-sidebar {
-		transform: none;
-		visibility: visible;
-	}
-	.docs-drawer-open {
-		overflow: hidden;
+		display: none;
 	}
 	.docs-content {
 		padding-inline: 20px;
@@ -704,20 +525,6 @@
 	}
 }
 @media (max-width: 640px) {
-	.docs-topbar-inner {
-		padding-inline: 16px;
-		gap: 12px;
-	}
-	.docs-topbar-inner.site-shell {
-		padding-inline: 0;
-	}
-	.docs-search-btn span,
-	.docs-search-btn kbd {
-		display: none;
-	}
-	.docs-search-btn {
-		padding: 8px;
-	}
 	.docs-content {
 		padding: 24px 16px 0;
 	}
@@ -737,10 +544,5 @@
 	}
 	.course-grid {
 		grid-template-columns: minmax(0, 1fr);
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.docs-sidebar {
-		transition: none;
 	}
 }
