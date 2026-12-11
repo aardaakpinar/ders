@@ -84,7 +84,7 @@ export function rehypeDersLinks() {
 				if (isExternal(href)) {
 					if (/^https?:/i.test(href)) {
 						props.target = "_blank";
-						props.rel = "noopener";
+						props.rel = "noopener noreferrer";
 					}
 					return;
 				}

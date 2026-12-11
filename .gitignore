@@ -6,3 +6,12 @@ dist/
 # OS / editor
 *.log
 .DS_Store
+
+# Local secrets; never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx

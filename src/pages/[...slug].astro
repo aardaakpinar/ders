@@ -44,7 +44,7 @@ const description = page.entry.data.description ?? (excerpt(page.entry.body) || 
 			</div>
 
 			<footer class="docs-footer">
-				<a class="docs-edit" href={editUrl(page)} target="_blank" rel="noopener">{copy.docs.edit}</a>
+				<a class="docs-edit" href={editUrl(page)} target="_blank" rel="noopener noreferrer">{copy.docs.edit}</a>
 				{
 					(previous || next) && (
 						<nav class="docs-pager" aria-label={copy.docs.pagerAria}>
