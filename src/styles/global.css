@@ -4,9 +4,6 @@
 @import "./layout.css";
 @import "./scrollbar.css";
 
-/* Design-system primitives: available on every page, so class-only usage works everywhere. */
-@import "./section.css";
+/* Design-system primitives shared by every page. */
 @import "./heading.css";
 @import "./button.css";
-@import "./chip.css";
-@import "./link.css";
