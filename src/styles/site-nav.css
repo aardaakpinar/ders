@@ -267,6 +267,10 @@ html.site-menu-open body {
 .site-menu-course .docs-group summary {
 	font-size: 14px;
 }
+.site-menu-course .docs-group-count {
+	display: none;
+}
+
 .site-menu-course .docs-link {
 	padding-block: 4px;
 	font-size: 14px;

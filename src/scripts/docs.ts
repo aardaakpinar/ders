@@ -2,16 +2,6 @@
 
 const docs = document.querySelector<HTMLElement>(".docs");
 
-/** Center the current page in the sidebar so a deep link does not start at the top of a long list. */
-function revealCurrent() {
-	const sidebar = document.getElementById("docs-sidebar");
-	const current = sidebar?.querySelector<HTMLElement>("[aria-current='page']");
-	if (!sidebar || !current) return;
-	let top = 0;
-	for (let node: HTMLElement | null = current; node && node !== sidebar; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
-	sidebar.scrollTop = top - sidebar.clientHeight / 2;
-}
-
 /** Mermaid blocks are left unhighlighted by astro.config.mjs and come out as <pre><code class="language-mermaid">. */
 const isDiagram = (pre: Element) => pre.querySelector(":scope > code.language-mermaid") !== null;
 
@@ -103,7 +93,6 @@ async function initDiagrams() {
 	}
 }
 
-revealCurrent();
 initCodeBlocks();
 initAnchors();
 void initDiagrams();

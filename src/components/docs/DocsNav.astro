@@ -7,15 +7,17 @@ interface Props {
 	course: Course;
 	/** Slug of the page being read. */
 	current: string;
+	/** The desktop sidebar pins the title in its own header. */
+	showTitle?: boolean;
 }
 
 const { docs } = await getCopy();
-const { course, current } = Astro.props;
+const { course, current, showTitle = true } = Astro.props;
 
 const contains = (item: NavItem): boolean => item.slug === current || item.children.some(contains);
 ---
 
-<p class="docs-course-title"><a href={course.url}>{course.name}</a></p>
+{showTitle && <p class="docs-course-title"><a href={course.url}>{course.name}</a></p>}
 
 <nav class="docs-nav" aria-label={course.name}>
 	<ul class="docs-list">
@@ -45,8 +47,11 @@ const contains = (item: NavItem): boolean => item.slug === current || item.child
 				</ul>
 			);
 			return group.title ? (
-				<details class="docs-group" open={group.items.some(contains)}>
-					<summary>{group.title}</summary>
+				<details class="docs-group" data-group={group.title} open={group.items.some(contains)}>
+					<summary>
+						<span class="docs-group-title">{group.title}</span>
+						<span class="docs-group-count">{group.items.length}</span>
+					</summary>
 					{list}
 				</details>
 			) : (

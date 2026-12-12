@@ -1,5 +1,5 @@
 ---
-/** Sticky course column on desktop. On mobile the same tree lives in the site menu. */
+/** Course column on desktop: pinned header, scrolling tree. On mobile the same tree lives in the site menu. */
 import { getCopy } from "@/lib/content";
 import DocsNav from "@/components/docs/DocsNav.astro";
 import type { Course } from "@/lib/ders";
@@ -14,8 +14,38 @@ const { docs } = await getCopy();
 const { course, current } = Astro.props;
 ---
 
-<aside class="docs-sidebar" id="docs-sidebar" aria-label={docs.navAria}>
-	<div class="docs-sidebar-inner">
-		<DocsNav course={course} current={current} />
+<aside class="docs-sidebar" id="docs-sidebar" data-course={course.slug} aria-label={docs.navAria}>
+	<div class="docs-sidebar-scroll">
+		<DocsNav course={course} current={current} showTitle={false} />
 	</div>
 </aside>
+
+<script is:inline>
+	/* Runs before first paint: restore the tree's scroll and open groups so it does not jump on every page change. */
+	(() => {
+		const side = document.getElementById("docs-sidebar");
+		const nav = side && side.querySelector(".docs-sidebar-scroll");
+		if (!side || !nav) return;
+		const key = "ders:sidebar:" + side.dataset.course;
+		let saved = {};
+		try {
+			saved = JSON.parse(sessionStorage.getItem(key) || "{}") || {};
+		} catch (e) {}
+		const groups = Array.from(nav.querySelectorAll("details[data-group]"));
+		if (Array.isArray(saved.open)) groups.forEach((g) => { if (saved.open.indexOf(g.dataset.group) !== -1) g.open = true; });
+		nav.scrollTop = typeof saved.top === "number" ? saved.top : 0;
+		const cur = nav.querySelector("[aria-current='page']");
+		if (cur) {
+			const a = cur.getBoundingClientRect();
+			const b = nav.getBoundingClientRect();
+			if (a.top < b.top + 32 || a.bottom > b.bottom - 32) nav.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+		}
+		const save = () => {
+			try {
+				sessionStorage.setItem(key, JSON.stringify({ top: nav.scrollTop, open: groups.filter((g) => g.open).map((g) => g.dataset.group) }));
+			} catch (e) {}
+		};
+		nav.addEventListener("click", save, true);
+		addEventListener("pagehide", save);
+	})();
+</script>

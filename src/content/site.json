@@ -1,12 +1,12 @@
 {
 	"name": "Arda Akpınar",
 	"lang": "tr",
-	"description": "Türkçe kaynağı az olan konular için hazırladığım kişisel ders arşivi: Assembly, regex ve yazılım mimarisi.",
+	"description": "Personal course archive for topics with limited Turkish resources.",
 	"email": "aardaakpinar@proton.me",
 	"favicon": "/favicon.png",
 	"ogImage": "/og-image.webp",
 	"footer": {
 		"copyright": "© 2026 Arda Akpınar",
-		"tagline": "Bilgi paylaştıkça çoğalır."
+		"tagline": "MADE WITH ❤️."
 	}
 }
