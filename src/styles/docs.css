@@ -239,6 +239,13 @@
 	margin-top: 20px;
 	text-wrap: wrap;
 }
+.docs-article .prose p {
+	text-align: justify;
+	text-justify: inter-word;
+	-webkit-hyphens: auto;
+	hyphens: auto;
+	overflow-wrap: break-word;
+}
 .docs-article .prose h1 {
 	margin: 0;
 	font-size: clamp(32px, 4.4vw, 46px);
