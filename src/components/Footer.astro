@@ -5,4 +5,10 @@ import { getSite } from "@/lib/content";
 const site = await getSite();
 ---
 
-<footer class="site-footer" lang={site.lang}><span>{site.footer.copyright}</span><span>{site.footer.tagline}</span></footer>
+<footer class="site-footer">
+	<a class="sa-credit" href="https://www.simpleanalytics.com?referral=wevit&utm_source=aardaakpinar.github.io&utm_content=badge" referrerpolicy="origin" target="_blank">
+		<span class="sa-credit__logo" aria-label="Simple Analytics"></span>
+	</a>
+	<span>{site.footer.copyright}</span>
+	<span>{site.footer.tagline}</span>
+</footer>

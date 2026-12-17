@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "@/components/docs/DocsLayout.astro";
+import Analytics from "@/components/Analytics.astro";
 import Footer from "@/components/Footer.astro";
 import { getCopy, getSite, fill } from "@/lib/content";
 import { getDocs } from "@/lib/ders";
@@ -14,26 +15,25 @@ const [copy, site, docs] = await Promise.all([getCopy(), getSite(), getDocs()]);
 			<p>{docs.intro}</p>
 		</header>
 
-		{
-			docs.courses.length === 0 ? (
-				<p class="docs-empty">{copy.docs.empty}</p>
-			) : (
-				<div class="course-grid">
-					{docs.courses.map((course) => (
-						<article class="course-card">
-							<div class="course-body">
-								<h2>
-									<a href={course.url}>{course.name}</a>
-								</h2>
-								<p>{course.description}</p>
-								<p class="course-meta">{fill(copy.docs.pages, { n: course.pages.length })}</p>
-							</div>
-						</article>
-					))}
-				</div>
-			)
-		}
+		{docs.courses.length === 0 ? (
+			<p class="docs-empty">{copy.docs.empty}</p>
+		) : (
+			<div class="course-grid">
+				{docs.courses.map((course) => (
+					<article class="course-card">
+						<div class="course-body">
+							<h2>
+								<a href={course.url}>{course.name}</a>
+							</h2>
+							<p>{course.description}</p>
+							<p class="course-meta">{fill(copy.docs.pages, { n: course.pages.length })}</p>
+						</div>
+					</article>
+				))}
+			</div>
+		)}
 
+		<Analytics />
 		<Footer />
 	</div>
 </DocsLayout>

@@ -73,7 +73,7 @@
 }
 .docs-group summary {
 	display: flex;
-	align-items: baseline;
+	align-items: center;
 	gap: 10px;
 	padding: 9px 6px 9px 0;
 	color: var(--ink);
