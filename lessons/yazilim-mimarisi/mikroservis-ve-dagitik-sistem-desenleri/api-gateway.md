@@ -30,11 +30,14 @@ Tipik görevleri: yönlendirme, kimlik doğrulama, hız sınırlama (rate limiti
 
 ## Yapı
 
-```
-Mobil   --+                        +--> Kullanıcı Servisi
-Web     --+--> [ API Gateway ] ----+--> Sipariş Servisi
-3. Parti --+    Auth, Rate limit   +--> Ürün Servisi
-                Routing, Cache
+```mermaid
+flowchart LR
+    M["Mobil"] --> GW["API Gateway<br/>Auth, Rate limit, Routing, Cache"]
+    W["Web"] --> GW
+    T["3. Parti"] --> GW
+    GW --> U["Kullanıcı Servisi"]
+    GW --> O["Sipariş Servisi"]
+    GW --> P["Ürün Servisi"]
 ```
 
 ## Kod örneği
@@ -99,3 +102,4 @@ Kong, NGINX, YARP, AWS API Gateway, Azure API Management, Envoy.
 * [BFF (Backend for Frontend)](bff.md): İstemciye özel evrimi
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Kullanıldığı mimari
 * [Circuit Breaker](circuit-breaker.md): Dayanıklılık için birlikte kullanılır
+

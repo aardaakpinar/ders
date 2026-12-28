@@ -28,11 +28,12 @@ Olaylar geçmiş zamanla adlandırılır (`OrderCreated`), çünkü olmuş bir g
 
 ## Yapı
 
-```
-Sipariş Servisi --> [OrderCreated] --> Message Broker
-                                          +--> Stok Servisi
-                                          +--> E-posta Servisi
-                                          +--> Analitik
+```mermaid
+flowchart LR
+    SS["Sipariş Servisi"] --> E["OrderCreated"] --> B["Message Broker"]
+    B --> ST["Stok Servisi"]
+    B --> EM["E-posta Servisi"]
+    B --> AN["Analitik"]
 ```
 
 ## Mesaj türleri
@@ -110,3 +111,4 @@ Apache Kafka, RabbitMQ, AWS SNS/SQS, Azure Service Bus tabanlı sistemler.
 * [Event Sourcing](../veri-ve-alan-modelleme/event-sourcing.md): Olayların kalıcı kayıt olarak saklanması
 * [Saga Pattern](../mikroservis-ve-dagitik-sistem-desenleri/saga.md): Olaylarla dağıtık iş akışı
 * [Outbox Pattern](../mikroservis-ve-dagitik-sistem-desenleri/outbox.md): Olayı güvenle yayınlama
+

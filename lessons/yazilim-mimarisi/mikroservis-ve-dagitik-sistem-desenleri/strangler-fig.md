@@ -24,10 +24,11 @@ Her adımda sorun çıkarsa trafik tekrar eski sisteme çevrilebilir. Veri ve mo
 
 ## Yapı
 
-```
- İstemci --> [ Proxy / Facade ]
-                  +--> Yeni Servisler  (taşınan özellikler)
-                  +--> Eski Sistem     (henüz taşınmayanlar)
+```mermaid
+flowchart LR
+    C["İstemci"] --> P["Proxy / Facade"]
+    P --> Y["Yeni Servisler<br/>(taşınan özellikler)"]
+    P --> E["Eski Sistem<br/>(henüz taşınmayanlar)"]
 ```
 
 ## Kod örneği
@@ -91,3 +92,4 @@ Martin Fowler tarafından adlandırıldı. Amazon, Netflix gibi şirketlerin mon
 * [Monolithic Architecture](../sistem-ve-dagitim-mimarileri/monolith.md): Taşınacak tipik kaynak
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Tipik hedef
 * [API Gateway](api-gateway.md): Proxy olarak gateway kullanılabilir
+

@@ -30,10 +30,11 @@ Eklentiler bağımsız eklenir, kaldırılır veya güncellenir.
 
 ## Yapı
 
-```
-          +-- Plugin A
-Çekirdek -+-- Plugin B
-          +-- Plugin C
+```mermaid
+flowchart LR
+    K["Çekirdek"] --> PA["Plugin A"]
+    K --> PB["Plugin B"]
+    K --> PC["Plugin C"]
 ```
 
 ## Kod örneği
@@ -93,3 +94,4 @@ VS Code, Eclipse, Webpack, ESLint, WordPress, Chrome eklentileri.
 
 * [Pipe and Filter](pipe-and-filter.md): Eklentilerin bir zincirde çalışması
 * [Modular Monolith](../sistem-ve-dagitim-mimarileri/modular-monolith.md): Modüller arası sıkı sınırlar
+

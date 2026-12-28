@@ -25,8 +25,11 @@ CQRS ayrı veritabanı **gerektirmez**. Aynı veritabanında yalnızca kod ayrı
 
 ## Yapı
 
-```
-Command --> Yazma Modeli --> Yazma DB --(senkronizasyon)--> Okuma DB --> Query
+```mermaid
+flowchart TD
+    CMD["Command"] --> WM["Yazma Modeli"] --> WDB["Yazma DB"]
+    WDB -->|"senkronizasyon"| RDB["Okuma DB"]
+    RDB --> Q["Query"]
 ```
 
 ## Command ve Query karşılaştırması
@@ -102,3 +105,4 @@ Greg Young ve Udi Dahan tarafından yaygınlaştırıldı. E-ticaret ve finans s
 * [Event Sourcing](event-sourcing.md): Sık birlikte kullanılır
 * [Mediator Pattern](../kod-seviyesi-ve-altyapi-desenleri/mediator.md): Komut ve sorgu yönlendirmesi için
 * [Vertical Slice Architecture](../uygulama-ici-mimari-stiller/vertical-slice.md): Doğal eşleşme
+

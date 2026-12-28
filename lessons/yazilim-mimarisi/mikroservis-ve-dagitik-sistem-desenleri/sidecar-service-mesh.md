@@ -28,18 +28,20 @@ Uygulama kodu değişmez, ortak kaygılar altyapı katmanında çözülür.
 
 ## Yapı
 
-```
-+------------- Pod --------------+
-| [ Uygulama ] <--> [ Sidecar ]   |
-|                   log, mTLS,    |
-|                   metrik, proxy |
-+---------------------------------+
+```mermaid
+flowchart LR
+    subgraph POD["Pod"]
+        A["Uygulama"] <--> S["Sidecar<br/>log, mTLS, metrik, proxy"]
+    end
 ```
 
-```
-Servis A <--> [Proxy] ==== mTLS ==== [Proxy] <--> Servis B
-                  ^                     ^
-                  +---- Control Plane ---+
+```mermaid
+flowchart LR
+    SA["Servis A"] <--> PA["Proxy"]
+    PA <-->|"mTLS"| PB["Proxy"]
+    PB <--> SB["Servis B"]
+    CP["Control Plane"] -.-> PA
+    CP -.-> PB
 ```
 
 ## Service Mesh'in sağladıkları
@@ -114,3 +116,4 @@ Istio, Linkerd, Consul Connect, Envoy proxy, Dapr.
 * [Circuit Breaker](circuit-breaker.md): Mesh bu deseni altyapıda sağlar
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Kullanıldığı mimari
 * [API Gateway](api-gateway.md): Gateway ile tamamlayıcı
+

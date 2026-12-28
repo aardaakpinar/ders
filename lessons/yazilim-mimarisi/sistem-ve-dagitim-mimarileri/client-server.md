@@ -26,9 +26,10 @@ Sunucu durumsuz (stateless) tasarlanırsa birden fazla kopya çalıştırılarak
 
 ## Yapı
 
-```
-Client ---- istek ---->  Server
-Client <--- yanıt -----  Server
+```mermaid
+flowchart LR
+    C["Client"] -->|"istek"| S["Server"]
+    S -->|"yanıt"| C
 ```
 
 ## Kod örneği
@@ -82,3 +83,4 @@ Tarayıcı ve web sunucusu, mobil uygulama ve REST API, e-posta istemcisi ve sun
 
 * [Peer-to-Peer (P2P)](peer-to-peer.md): Merkezi sunucusuz alternatif
 * [Microservices](microservices.md): İstemci-sunucunun dağıtık hali
+

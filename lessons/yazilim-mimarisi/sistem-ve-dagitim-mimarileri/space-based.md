@@ -32,12 +32,10 @@ Yük arttıkça işlem birimi sayısı artırılır.
 
 ## Yapı
 
-```
-Client --> Load Balancer --> [İşlem Birimi + Bellek Izgarası] x N
-                                       |
-                              asenkron yazma
-                                       v
-                                  Veritabanı
+```mermaid
+flowchart TD
+    C["Client"] --> LB["Load Balancer"] --> PU["İşlem Birimi + Bellek Izgarası (x N)"]
+    PU -->|"asenkron yazma"| DB["Veritabanı"]
 ```
 
 ## Kod örneği
@@ -107,3 +105,4 @@ Hazelcast, Apache Ignite, Oracle Coherence tabanlı sistemler.
 
 * [Microservices](microservices.md): Dağıtık alternatif
 * [CQRS](../veri-ve-alan-modelleme/cqrs.md): Okuma ve yazma ayrımı fikri
+

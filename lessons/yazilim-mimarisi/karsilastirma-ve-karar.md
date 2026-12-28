@@ -2,14 +2,13 @@
 
 ## Desenler birbirini nasıl tamamlar
 
-```
-                 DDD (iş modeli)
-                       |
- Clean / Onion / Hexagonal  <-- iç yapı -->  CQRS + Mediator + Repository + UoW
-                       |
-         Modular Monolith  -->  Microservices
-                                     |
-          API Gateway, BFF, Saga, Outbox, Circuit Breaker, Sidecar
+```mermaid
+flowchart TD
+    DDD["DDD (iş modeli)"] --> STR["Clean / Onion / Hexagonal"]
+    STR <-->|"iç yapı"| PAT["CQRS + Mediator + Repository + UoW"]
+    STR --> MM["Modular Monolith"]
+    MM --> MS["Microservices"]
+    MS --> DIST["API Gateway, BFF, Saga, Outbox,<br/>Circuit Breaker, Sidecar"]
 ```
 
 ## UI desenleri
@@ -79,3 +78,4 @@ flowchart TD
 * [ ] Dağıtık sistemse idempotency, retry, timeout ve circuit breaker düşünüldü mü?
 * [ ] Gözlemlenebilirlik (log, metrik, trace) planlandı mı?
 * [ ] Karar, bir ADR (Architecture Decision Record) ile belgelendi mi?
+

@@ -22,11 +22,11 @@ Bir adım başarısız olursa, tamamlanmış adımların telafi işlemleri ters 
 
 ## Yapı
 
-```
-Sipariş -> Ödeme -> Stok -> Kargo
-              | hata
-              v
- Stok iade <- Ödeme iade <- Sipariş iptal   (telafi adımları)
+```mermaid
+flowchart TD
+    S["Sipariş"] --> P["Ödeme"] --> ST["Stok"] --> K["Kargo"]
+    P -->|"hata"| SC["Sipariş iptal"]
+    SC -->|"telafi adımları"| PI["Ödeme iade"] --> SI["Stok iade"]
 ```
 
 ## Saga türleri
@@ -111,3 +111,4 @@ Temporal, Camunda, MassTransit Saga, NServiceBus, AWS Step Functions.
 * [EDA (Event-Driven Architecture)](../sistem-ve-dagitim-mimarileri/eda.md): Choreography olaylarla çalışır
 * [Outbox Pattern](outbox.md): Olayları güvenle yayınlamak için
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Kullanıldığı mimari
+

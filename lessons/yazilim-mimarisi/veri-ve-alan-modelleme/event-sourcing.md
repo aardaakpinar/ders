@@ -28,10 +28,12 @@ Uzun olay akışlarını her seferinde baştan oynatmamak için belirli aralıkl
 
 ## Yapı
 
-```
-OrderCreated -> ItemAdded -> ItemAdded -> OrderPaid
-                      | (yeniden oynatma)
-                Siparişin güncel durumu
+```mermaid
+flowchart TD
+    subgraph EVENTS["Olay akışı (yeniden oynatma)"]
+        E1["OrderCreated"] --> E2["ItemAdded"] --> E3["ItemAdded"] --> E4["OrderPaid"]
+    end
+    EVENTS --> S["Siparişin güncel durumu"]
 ```
 
 ## Kod örneği
@@ -102,3 +104,4 @@ EventStoreDB, Axon Framework, Marten. Banka hesap hareketleri benzer bir mantık
 * [CQRS](cqrs.md): Sıklıkla birlikte kullanılır
 * [EDA (Event-Driven Architecture)](../sistem-ve-dagitim-mimarileri/eda.md): Olay tabanlı mimari ile örtüşür
 * [Aggregate, Entity, Value Object, Domain Event](aggregate-entity-value-object-domain-event.md): Aggregate olay üretir
+

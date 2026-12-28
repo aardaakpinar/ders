@@ -18,11 +18,13 @@ Assembly ile makine kodu arasında (neredeyse) birebir eşleşme vardır. Bir **
 
 #### Diller arasındaki konum
 
-```
-Python / JavaScript   → Çok yüksek seviye (yorumlayıcı)
-C / C++ / Rust / Go   → Yüksek seviye (derleyici → makine kodu)
-Assembly              → Makine kodunun metin hali
-Makine kodu           → CPU'nun çalıştırdığı baytlar
+```mermaid
+flowchart TD
+    PY["Python / JavaScript<br/>Çok yüksek seviye (yorumlayıcı)"]
+    C["C / C++ / Rust / Go<br/>Yüksek seviye (derleyici → makine kodu)"]
+    AS["Assembly<br/>Makine kodunun metin hali"]
+    MC["Makine kodu<br/>CPU'nun çalıştırdığı baytlar"]
+    PY --> C --> AS --> MC
 ```
 
 C'de yazdığın `x = a + b;` satırı derleyici tarafından birkaç assembly komutuna çevrilir. Assembly'de bu çeviriyi sen yaparsın.
@@ -56,3 +58,4 @@ x86 için iki ana sözdizimi var:
 
 1. `mov rbx, 10` komutunda hedef ve kaynak nedir?
 2. Neden x86-64 assembly bir Raspberry Pi'de (ARM) çalışmaz?
+

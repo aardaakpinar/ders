@@ -23,8 +23,9 @@ Filtreler birbirinden habersiz ve aynı arayüzdedir; bu nedenle sırası deği�
 
 ## Yapı
 
-```
-Kaynak --> [Filtre 1] --> [Filtre 2] --> [Filtre 3] --> Hedef
+```mermaid
+flowchart TD
+    S["Kaynak"] --> F1["Filtre 1"] --> F2["Filtre 2"] --> F3["Filtre 3"] --> H["Hedef"]
 ```
 
 ## Kod örneği
@@ -83,3 +84,4 @@ Unix komut satırı boruları, Express middleware zinciri, Gulp, ETL araçları.
 
 * [Microkernel (Plugin) Architecture](microkernel.md): Eklenti tabanlı benzer yapı
 * [EDA (Event-Driven Architecture)](../sistem-ve-dagitim-mimarileri/eda.md): Olay akışlarında benzer işleme zincirleri
+

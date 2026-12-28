@@ -26,8 +26,9 @@ ViewModel View'ı hiç bilmez, bu nedenle arayüz olmadan test edilebilir.
 
 ## Yapı
 
-```
-View <== binding ==> ViewModel --> Model
+```mermaid
+flowchart LR
+    V["View"] <-->|"binding"| VM["ViewModel"] --> M["Model"]
 ```
 
 ## Kod örneği
@@ -88,3 +89,4 @@ WPF, Xamarin/MAUI, Android Jetpack ViewModel, Vue ve Angular uygulamaları.
 * [MVP (Model-View-Presenter)](mvp.md): Presenter tabanlı alternatif
 * [MVI (Model-View-Intent)](mvi.md): Tek yönlü ve değişmez durum yaklaşımı
 * [Component-Based Architecture](component-based.md): Modern bileşen çerçeveleri bu fikri içerir
+

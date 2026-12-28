@@ -12,11 +12,9 @@ Literal Character, regex motorunun bir karakteri doğrudan aramasıdır.
 
 Örneğin `abc` şeklinde bir regex tanımladığımızda motor sırasıyla `a`, `b` ve `c` karakterlerini arar.
 
-```text
-Regex Pattern :  a  b  c
-Input String  :  x  y  z  a  b  c  d  e
-                          └──┴──┘
-                    abc eşleşmesi bulundu.
+```mermaid
+flowchart LR
+    P["Regex Pattern<br/>a  b  c"] -->|"abc eşleşmesi bulundu"| I["Input String<br/>x  y  z  [a  b  c]  d  e"]
 ```
 
 Regex motoru normal arama işleminde metnin tamamının eşleşmesini zorunlu tutmaz. Metnin herhangi bir bölümünde örüntüyü bulabilir.

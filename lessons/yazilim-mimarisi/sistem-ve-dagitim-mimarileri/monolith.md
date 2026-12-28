@@ -22,10 +22,9 @@ Monolit "kötü mimari" demek değildir. İyi organize edilmiş bir monolit, ço
 
 ## Yapı
 
-```
-+-----------------------------+
-|  UI + İş Mantığı + Veri     |   tek süreç, tek dağıtım
-+-----------------------------+
+```mermaid
+flowchart LR
+    M["UI + İş Mantığı + Veri<br/>tek süreç, tek dağıtım"]
 ```
 
 ## Kod örneği
@@ -88,3 +87,4 @@ Birçok başarılı ürün (örneğin ilk dönem e-ticaret ve SaaS ürünleri) m
 * [Modular Monolith](modular-monolith.md): Monolitin düzenli sürümü
 * [Microservices](microservices.md): Büyüme sonrası olası hedef
 * [Strangler Fig](../mikroservis-ve-dagitik-sistem-desenleri/strangler-fig.md): Monolitten kademeli geçiş yöntemi
+

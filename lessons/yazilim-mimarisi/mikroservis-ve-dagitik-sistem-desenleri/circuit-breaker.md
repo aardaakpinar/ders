@@ -26,12 +26,11 @@ Devre açıkken sistem, bozuk servise yük bindirmez ve toparlanması için zama
 
 ## Yapı
 
-```
-          hata eşiği aşıldı
- CLOSED ------------------> OPEN
-    ^                         | bekleme süresi doldu
-    | başarılı                v
-    +------------------- HALF-OPEN (deneme isteği)
+```mermaid
+flowchart TD
+    CL["CLOSED"] -->|"hata eşiği aşıldı"| OP["OPEN"]
+    OP -->|"bekleme süresi doldu"| HO["HALF-OPEN<br/>(deneme isteği)"]
+    HO -->|"başarılı"| CL
 ```
 
 ## Durumlar
@@ -125,3 +124,4 @@ Netflix Hystrix ile yaygınlaştı. Güncel araçlar: Resilience4j, Polly, oposs
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Kullanıldığı mimari
 * [API Gateway](api-gateway.md): Gateway'de sık uygulanır
 * [Sidecar / Service Mesh](sidecar-service-mesh.md): Service mesh bu işi altyapı düzeyinde yapabilir
+

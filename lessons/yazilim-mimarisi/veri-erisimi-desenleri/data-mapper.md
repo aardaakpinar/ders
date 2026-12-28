@@ -22,8 +22,9 @@ Domain nesnesi veritabanı kolonlarını, ID üretimini veya kaydetme mantığı
 
 ## Yapı
 
-```
-Domain Nesnesi <-- Mapper --> Veritabanı Satırı
+```mermaid
+flowchart LR
+    D["Domain Nesnesi"] <-->|"Mapper"| R["Veritabanı Satırı"]
 ```
 
 ## Active Record ile karşılaştırma
@@ -94,3 +95,4 @@ Hibernate, Entity Framework, Prisma, TypeORM (Data Mapper modu), MikroORM.
 * [Active Record](active-record.md): Alternatif yaklaşım
 * [Repository Pattern](repository.md): Mapper'ı repository kullanır
 * [DTO (Data Transfer Object)](dto.md): Dışarıya açılan veri taşıyıcısı
+

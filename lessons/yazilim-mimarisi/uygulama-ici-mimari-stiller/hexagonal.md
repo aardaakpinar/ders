@@ -33,10 +33,16 @@ Test sırasında gerçek adapter yerine sahte adapter takılır.
 
 ## Yapı
 
-```
-REST  --+                          +-- SQL Adapter
-CLI   --+--> [Port IN]  CORE  [Port OUT] --+-- Mail Adapter
-Test  --+                          +-- Queue Adapter
+```mermaid
+flowchart TD
+    R["REST"] --> PI["Port IN"]
+    CL["CLI"] --> PI
+    T["Test"] --> PI
+    PI --> CORE["CORE"]
+    CORE --> PO["Port OUT"]
+    PO --> SA["SQL Adapter"]
+    PO --> MA["Mail Adapter"]
+    PO --> QA["Queue Adapter"]
 ```
 
 ## Kod örneği
@@ -105,3 +111,4 @@ Alistair Cockburn tarafından tanımlanmıştır. Modern API ve mikroservis proj
 * [Onion Architecture](onion.md): Aynı ailedeki halka tabanlı yaklaşım
 * [Clean Architecture](clean.md): Hexagonal fikrini kapsayan mimari
 * [Dependency Injection (DI) / IoC](../kod-seviyesi-ve-altyapi-desenleri/dependency-injection.md): Adapter'ları çekirdeğe bağlamak için
+

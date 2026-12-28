@@ -28,14 +28,14 @@ Her 64 bit register'ın alt parçalarına ayrı isimle erişebilirsin:
 
 Görsel olarak `rax`:
 
-```
- 63                              32 31             16 15      8 7       0
-┌──────────────────────────────────┬─────────────────┬─────────┬─────────┐
-│                                  │                 │   ah    │   al    │
-└──────────────────────────────────┴─────────────────┴─────────┴─────────┘
-                                   │<-------- eax ----------------------->│
-                                                     │<------- ax -------->│
-│<---------------------------------- rax ---------------------------------->│
+```mermaid
+flowchart TD
+    RAX["rax (bit 63–0)"] --> HI["63–32"]
+    RAX --> EAX["eax (bit 31–0)"]
+    EAX --> MID["31–16"]
+    EAX --> AX["ax (bit 15–0)"]
+    AX --> AH["ah (15–8)"]
+    AX --> AL["al (7–0)"]
 ```
 
 #### Çok önemli kural: 32 bit yazma üst yarıyı sıfırlar
@@ -102,3 +102,4 @@ Teknik olarak çoğu register istediğin gibi kullanılabilir ama bazı komutlar
 3. `r9b`
 
 </details>
+

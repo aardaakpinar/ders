@@ -98,18 +98,14 @@ Bunu GDB ile görmeyi Bölüm 7'de deneyeceksin. Şimdilik bilmen gereken: belle
 
 Linux'ta çalışan bir programın belleği kabaca şöyle bölünür:
 
-```
-Yüksek adres  ┌──────────────────┐
-              │      Stack       │  ↓ aşağı doğru büyür (yerel değişkenler, dönüş adresleri)
-              │        ↓         │
-              │                  │
-              │        ↑         │
-              │      Heap        │  ↑ yukarı büyür (dinamik bellek)
-              ├──────────────────┤
-              │ .bss             │  Başlangıç değeri olmayan veriler (sıfırlanır)
-              │ .data            │  Başlangıç değeri olan veriler
-              │ .text            │  Program kodu (salt okunur + çalıştırılabilir)
-Düşük adres   └──────────────────┘
+```mermaid
+flowchart TD
+    HIGH["Yüksek adres"] -.-> ST["Stack ↓<br/>yerel değişkenler, dönüş adresleri"]
+    ST ~~~ HP["Heap ↑<br/>dinamik bellek"]
+    HP ~~~ BSS[".bss<br/>Başlangıç değeri olmayan veriler (sıfırlanır)"]
+    BSS ~~~ DATA[".data<br/>Başlangıç değeri olan veriler"]
+    DATA ~~~ TEXT[".text<br/>Program kodu (salt okunur + çalıştırılabilir)"]
+    TEXT -.-> LOW["Düşük adres"]
 ```
 
 #### Alıştırmalar
@@ -129,3 +125,4 @@ Düşük adres   └──────────────────┘
 4. `0xCA`
 
 </details>
+

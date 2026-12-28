@@ -22,9 +22,9 @@ Testte gerçek View yerine sahte (mock) bir View verilir, böylece ekran olmadan
 
 ## Yapı
 
-```
-View <---- arayüz ----> Presenter <----> Model
-(pasif)                 (mantık)
+```mermaid
+flowchart LR
+    V["View<br/>(pasif)"] <-->|"arayüz"| P["Presenter<br/>(mantık)"] <--> M["Model"]
 ```
 
 ## Kod örneği
@@ -93,3 +93,4 @@ Eski Android uygulamaları, WinForms projeleri, GWT tabanlı arayüzler.
 
 * [MVC (Model-View-Controller)](mvc.md): Temel MVC yaklaşımı
 * [MVVM (Model-View-ViewModel)](mvvm.md): Veri bağlama ile aynı hedefe daha az kodla ulaşan türev
+

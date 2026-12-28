@@ -21,9 +21,10 @@ Pratikte klasörler `domain`, `application`, `infrastructure` ve `presentation` 
 
 ## Yapı
 
-```
-Frameworks   -->  Interface Adapters  -->  Use Cases  -->  Entities
-(Web, DB)         (Controller, Repo)       (Application)    (Domain)
+```mermaid
+flowchart TD
+    F["Frameworks (Web, DB)"] --> IA["Interface Adapters (Controller, Repo)"]
+    IA --> UC["Use Cases (Application)"] --> E["Entities (Domain)"]
 ```
 
 ```
@@ -94,3 +95,4 @@ Robert C. Martin (Uncle Bob) tarafından yaygınlaştırıldı. NestJS ve Node.j
 * [Hexagonal Architecture (Ports and Adapters)](hexagonal.md): Port ve adapter fikri
 * [CQRS](../veri-ve-alan-modelleme/cqrs.md): Use case'leri komut ve sorgu olarak yazma
 * [Mediator Pattern](../kod-seviyesi-ve-altyapi-desenleri/mediator.md): Use case'leri mesajlarla çağırma
+

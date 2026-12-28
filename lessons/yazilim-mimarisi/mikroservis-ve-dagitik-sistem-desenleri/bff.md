@@ -20,10 +20,14 @@ BFF çoğunlukla **istemciyi geliştiren ekip** tarafından yönetilir, böylece
 
 ## Yapı
 
-```
-Web App   --> Web BFF   --+
-Mobil App --> Mobil BFF --+--> Mikroservisler
-Akıllı TV --> TV BFF    --+
+```mermaid
+flowchart LR
+    W["Web App"] --> WB["Web BFF"]
+    M["Mobil App"] --> MB["Mobil BFF"]
+    TV["Akıllı TV"] --> TB["TV BFF"]
+    WB --> MS["Mikroservisler"]
+    MB --> MS
+    TB --> MS
 ```
 
 ## Kod örneği
@@ -84,3 +88,4 @@ Netflix, SoundCloud ve Spotify benzeri platformlarda web ve mobil için ayrı ba
 
 * [API Gateway](api-gateway.md): API Gateway'den farkı: gateway ortaktır, BFF istemciye özeldir
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Mikroservis mimarisinin parçası
+

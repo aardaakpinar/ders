@@ -28,15 +28,13 @@ Mesajlar **en az bir kez** (at-least-once) teslim edilir, yani tekrarlanabilir. 
 
 ## Yapı
 
-```
-+------------- Tek Transaction -------------+
-| INSERT orders       INSERT outbox(event)   |
-+--------------------------------------------+
-                    |
-        Relay (periyodik okuma veya CDC)
-                    |
-                    v
-             Message Broker
+```mermaid
+flowchart TD
+    subgraph TX["Tek Transaction"]
+        O["INSERT orders"] ~~~ E["INSERT outbox(event)"]
+    end
+    TX --> R["Relay<br/>(periyodik okuma veya CDC)"]
+    R --> B["Message Broker"]
 ```
 
 ## Kod örneği
@@ -104,3 +102,4 @@ Debezium ile CDC tabanlı outbox, MassTransit ve NServiceBus'ın outbox özellik
 * [EDA (Event-Driven Architecture)](../sistem-ve-dagitim-mimarileri/eda.md): Yayınlanan olaylar
 * [Saga Pattern](saga.md): Saga adımlarında güvenilir mesajlaşma
 * [Unit of Work Pattern](../veri-erisimi-desenleri/unit-of-work.md): Aynı transaction'ı paylaşır
+

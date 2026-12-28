@@ -89,20 +89,14 @@ fonksiyon:
 
 Stack'in görünümü:
 
-```
-yüksek adres
-   ┌────────────────────┐
-   │ 7. argüman         │ [rbp + 16]
-   ├────────────────────┤
-   │ dönüş adresi       │ [rbp + 8]
-   ├────────────────────┤
-   │ eski rbp           │ [rbp]        ← rbp burada
-   ├────────────────────┤
-   │ yerel değişken 1   │ [rbp - 8]
-   ├────────────────────┤
-   │ yerel değişken 2   │ [rbp - 16]   ← rsp burada
-   └────────────────────┘
-düşük adres
+```mermaid
+flowchart TD
+    HI["yüksek adres"] -.-> A7["7. argüman — [rbp + 16]"]
+    A7 ~~~ RET["dönüş adresi — [rbp + 8]"]
+    RET ~~~ OLD["eski rbp — [rbp] ← rbp burada"]
+    OLD ~~~ L1["yerel değişken 1 — [rbp - 8]"]
+    L1 ~~~ L2["yerel değişken 2 — [rbp - 16] ← rsp burada"]
+    L2 -.-> LO["düşük adres"]
 ```
 
 Küçük "yaprak" (başka fonksiyon çağırmayan) fonksiyonlar çoğunlukla çerçeve kurmaz. Basit olanlar `lea`/`ret` kadar kısadır.
@@ -212,3 +206,4 @@ Fonksiyonda `[rbp + 16]` = 7. argüman, `[rbp + 24]` = 8. argüman.
 3. `strlen`, `yazdir_string(rdi=adres)` ve `yazdir_sayi` fonksiyonlarından oluşan küçük bir "kütüphane" oluştur.
 4. `yazdir_sayi`'yı negatif sayıları da yazdıracak şekilde genişlet (önce `-` yaz, sonra `neg` ile pozitif yap).
 5. GDB'de `faktoriyel(4)` çağrısında her `call` sonrası stack'i izle.
+

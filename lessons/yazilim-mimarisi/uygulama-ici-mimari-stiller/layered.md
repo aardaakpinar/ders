@@ -24,16 +24,9 @@ N-Layer mantıksal ayrımı, N-Tier fiziksel (ayrı sunucular) ayrımı ifade ed
 
 ## Yapı
 
-```
-+--------------------+
-| Presentation       |
-+--------------------+
-| Business           |
-+--------------------+
-| Data Access        |
-+--------------------+
-| Database           |
-+--------------------+
+```mermaid
+flowchart TD
+    P["Presentation"] --> B["Business"] --> DA["Data Access"] --> DB["Database"]
 ```
 
 ## Kod örneği
@@ -101,3 +94,4 @@ Klasik kurumsal web uygulamaları, Spring ve ASP.NET tabanlı çoğu iş uygulam
 * [Onion Architecture](onion.md): Bağımlılığı tersine çeviren evrim
 * [Clean Architecture](clean.md): Kurumsal büyük uygulamalar için gelişmiş sürüm
 * [Vertical Slice Architecture](vertical-slice.md): Katman yerine özellik bazlı dilimleme
+

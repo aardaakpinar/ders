@@ -26,8 +26,9 @@ Eski sistem değişirse yalnızca ACL güncellenir.
 
 ## Yapı
 
-```
-Yeni Domain <--> [ ACL: Adapter + Translator ] <--> Eski / 3. Parti Sistem
+```mermaid
+flowchart LR
+    Y["Yeni Domain"] <--> ACL["ACL: Adapter + Translator"] <--> E["Eski / 3. Parti Sistem"]
 ```
 
 ## Kod örneği
@@ -93,3 +94,4 @@ Eski bir ERP'den müşteri verisi alan yeni sipariş servisinin araya koyduğu �
 * [Bounded Context & Context Mapping](bounded-context-and-context-mapping.md): Context map ilişki türlerinden biri
 * [Strangler Fig](../mikroservis-ve-dagitik-sistem-desenleri/strangler-fig.md): Kademeli geçişte sık kullanılır
 * [Hexagonal Architecture (Ports and Adapters)](../uygulama-ici-mimari-stiller/hexagonal.md): Adapter fikrinin domain düzeyi
+

@@ -34,8 +34,9 @@ Yan etkiler (ağ çağrısı) reducer içinde değil, ayrı bir katmanda (thunk,
 
 ## Yapı
 
-```
-View --> Action --> Reducer --> Store --> View
+```mermaid
+flowchart LR
+    V["View"] --> A["Action"] --> R["Reducer"] --> S["Store"] --> V
 ```
 
 ## Temel ilkeler
@@ -103,3 +104,4 @@ Redux, Redux Toolkit, Zustand, Pinia, NgRx.
 
 * [MVI (Model-View-Intent)](mvi.md): Aynı fikrin bileşen düzeyindeki versiyonu
 * [Component-Based Architecture](component-based.md): Bileşenler bu store'u okur
+

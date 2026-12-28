@@ -30,10 +30,12 @@ Başlamadan önce kendinize şunları sorun: Birden fazla bağımsız ekip var m
 
 ## Yapı
 
-```
-Client --> API Gateway --+--> Sipariş Servisi --> [DB-1]
-                         +--> Stok Servisi    --> [DB-2]
-                         +--> Ödeme Servisi   --> [DB-3]
+```mermaid
+flowchart LR
+    C["Client"] --> GW["API Gateway"]
+    GW --> S["Sipariş Servisi"] --> D1["DB-1"]
+    GW --> ST["Stok Servisi"] --> D2["DB-2"]
+    GW --> P["Ödeme Servisi"] --> D3["DB-3"]
 ```
 
 ## Kod örneği
@@ -100,3 +102,4 @@ Netflix, Amazon, Uber gibi büyük platformların mimarileri.
 * [API Gateway](../mikroservis-ve-dagitik-sistem-desenleri/api-gateway.md): Giriş noktası
 * [Saga Pattern](../mikroservis-ve-dagitik-sistem-desenleri/saga.md): Dağıtık iş akışı
 * [Circuit Breaker](../mikroservis-ve-dagitik-sistem-desenleri/circuit-breaker.md): Hata dayanıklılığı
+

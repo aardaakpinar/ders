@@ -24,12 +24,14 @@ Tam merkezsiz (saf) ve melez (keşif için merkezi bir bileşen olan) türleri v
 
 ## Yapı
 
-```
- A <----> B
- ^ \    / ^
- |  \  /  |
- v   \/   v
- C <----> D
+```mermaid
+flowchart LR
+    A <--> B
+    A <--> C
+    A <--> D
+    B <--> C
+    B <--> D
+    C <--> D
 ```
 
 ## Kod örneği
@@ -87,3 +89,4 @@ BitTorrent, IPFS, Bitcoin ve Ethereum ağları, WebRTC görüntülü görüşmel
 ## İlişkili desenler
 
 * [Client-Server](client-server.md): Merkezi alternatif
+

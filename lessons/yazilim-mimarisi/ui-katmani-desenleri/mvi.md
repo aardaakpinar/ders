@@ -30,10 +30,10 @@ Durum her seferinde yeniden üretildiği için geçmiş kaydedilebilir, hata ay�
 
 ## Yapı
 
-```
-Intent --> Reducer --> State --> View
-  ^                                |
-  +----------- kullanıcı ----------+
+```mermaid
+flowchart LR
+    I["Intent"] --> R["Reducer"] --> S["State"] --> V["View"]
+    V -->|"kullanıcı"| I
 ```
 
 ## Kod örneği
@@ -89,3 +89,4 @@ Android Compose ile yazılan uygulamalar, Kotlin tabanlı MVI kütüphaneleri, r
 
 * [Flux / Redux](flux-redux.md): Aynı fikrin global durum versiyonu
 * [MVVM (Model-View-ViewModel)](mvvm.md): Veri bağlama ile çalışan alternatif
+

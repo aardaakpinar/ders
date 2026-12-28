@@ -24,10 +24,12 @@ SOA kurumsal yeniden kullanıma, mikroservisler ise bağımsız dağıtıma odak
 
 ## Yapı
 
-```
-Servis A --+
-Servis B --+--> ESB <-- Servis D
-Servis C --+
+```mermaid
+flowchart LR
+    SA["Servis A"] --> ESB["ESB"]
+    SB["Servis B"] --> ESB
+    SC["Servis C"] --> ESB
+    SD["Servis D"] --> ESB
 ```
 
 ## Kod örneği
@@ -91,3 +93,4 @@ Bankacılık ve telekom sektöründe yaygın. Örnek ürünler: MuleSoft, IBM In
 
 * [Microservices](microservices.md): Daha hafif ve bağımsız evrim
 * [EDA (Event-Driven Architecture)](eda.md): Olay tabanlı entegrasyon
+

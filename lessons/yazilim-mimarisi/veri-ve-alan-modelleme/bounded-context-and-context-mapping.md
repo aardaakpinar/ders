@@ -30,11 +30,15 @@ Bounded context çoğu zaman bir mikroservis veya modüler monolit modülü içi
 
 ## Yapı
 
-```
-+----- Satış -----+      +----- Kargo -----+
-| Customer:        |      | Customer:        |
-|  ad, kredi limiti|      |  teslimat adresi |
-+------------------+      +------------------+
+```mermaid
+flowchart LR
+    subgraph KARGO["Kargo"]
+        C2["Customer:<br/>teslimat adresi"]
+    end
+    subgraph SATIS["Satış"]
+        C1["Customer:<br/>ad, kredi limiti"]
+    end
+    SATIS ~~~ KARGO
 ```
 
 ## Context Map ilişki türleri
@@ -105,3 +109,4 @@ Bir e-ticaret sisteminde Satış, Envanter, Kargo ve Fatura ayrı bağlamlardır
 * [Anti-Corruption Layer](anti-corruption-layer.md): Bağlamlar arası koruma
 * [Microservices](../sistem-ve-dagitim-mimarileri/microservices.md): Servis sınırlarının kaynağı
 * [Modular Monolith](../sistem-ve-dagitim-mimarileri/modular-monolith.md): Modül sınırlarının kaynağı
+

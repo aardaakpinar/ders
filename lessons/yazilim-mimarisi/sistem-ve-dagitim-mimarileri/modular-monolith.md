@@ -28,11 +28,12 @@ Sınırlar net olduğu için ileride bir modülü ayrı servise çıkarmak kolay
 
 ## Yapı
 
-```
-+---------------- Tek Uygulama ----------------+
-| [Sipariş]   [Stok]   [Ödeme]   [Kullanıcı]   |
-|    yalnızca public API üzerinden konuşurlar  |
-+----------------------------------------------+
+```mermaid
+flowchart TD
+    subgraph APP["Tek Uygulama"]
+        S["Sipariş"] ~~~ ST["Stok"] ~~~ P["Ödeme"] ~~~ U["Kullanıcı"]
+    end
+    APP ~~~ API["yalnızca public API üzerinden konuşurlar"]
 ```
 
 ## Kod örneği
@@ -98,3 +99,4 @@ Shopify'ın modüler monolit yaklaşımı ve birçok kurumsal .NET ve Java proje
 * [Monolithic Architecture](monolith.md): Başlangıç noktası
 * [Microservices](microservices.md): Gerekirse gidilecek hedef
 * [Bounded Context ve Context Mapping](../veri-ve-alan-modelleme/bounded-context-and-context-mapping.md): Sınırları belirlemek için
+

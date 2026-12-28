@@ -40,11 +40,11 @@ Masaüstü MVC'sinde View, Model'i doğrudan gözlemleyebilir. Web MVC'sinde ise
 
 ## Yapı
 
-```
-Kullanıcı --> Controller --> Model
-                 |             |
-                 v             |
-               View <----------+
+```mermaid
+flowchart TD
+    U["Kullanıcı"] --> C["Controller"] --> M["Model"]
+    C --> V["View"]
+    M --> V
 ```
 
 ## Kod örneği
@@ -113,3 +113,4 @@ Ruby on Rails, Spring MVC, ASP.NET Core MVC, Laravel, Express ile şablon motoru
 * [MVP (Model-View-Presenter)](mvp.md): Presenter ile test edilebilirliği artıran türev
 * [MVVM (Model-View-ViewModel)](mvvm.md): Veri bağlama ile çalışan türev
 * [Layered (N-Tier) Architecture](../uygulama-ici-mimari-stiller/layered.md): MVC'nin arkasında genelde katmanlı yapı bulunur
+

@@ -10,18 +10,13 @@ x86'da stack **aşağı doğru büyür**: yeni veri koyunca `rsp` küçülür.
 
 `rsp` her zaman stack'in **tepesini** (en son konulan veriyi) gösterir.
 
-```
-Yüksek adres
-   ┌────────────┐
-   │   ...      │
-   ├────────────┤
-   │   değer A  │  ← ilk push
-   ├────────────┤
-   │   değer B  │  ← ikinci push
-   ├────────────┤
-   │   değer C  │  ← rsp burada (en son push)
-   └────────────┘
-Düşük adres        stack bu yöne büyür ↓
+```mermaid
+flowchart TD
+    HI["Yüksek adres"] -.-> DOTS["..."]
+    DOTS ~~~ A["değer A ← ilk push"]
+    A ~~~ B["değer B ← ikinci push"]
+    B ~~~ C["değer C ← rsp burada (en son push)"]
+    C -.-> LO["Düşük adres · stack bu yöne büyür ↓"]
 ```
 
 #### push ve pop
@@ -111,3 +106,4 @@ Stack sonsuz değildir (Linux'ta varsayılan 8 MB). Sonsuz özyineleme veya deva
 1. Üç register'ı (`rax`, `rbx`, `rcx`) push edip ters sırada pop et.
 2. `push rax` komutunu `sub` ve `mov` ile elle yaz. GDB'de her ikisinin `rsp`'ye etkisini karşılaştır.
 3. Bir string'i stack kullanarak ters çevir (her karakteri push et, sonra pop ederek yaz).
+

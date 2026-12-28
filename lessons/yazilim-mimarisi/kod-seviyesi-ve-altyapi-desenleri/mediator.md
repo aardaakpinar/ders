@@ -22,10 +22,10 @@ Controller handler'ı tanımadığı için ince kalır.
 
 ## Yapı
 
-```
-Controller --> Mediator.send(command) --> Handler
-                    |
-         Pipeline: Logging -> Validation -> Transaction -> Handler
+```mermaid
+flowchart TD
+    C["Controller"] --> M["Mediator.send(command)"] --> H["Handler"]
+    M --> P["Pipeline: Logging → Validation → Transaction → Handler"]
 ```
 
 ## Kod örneği
@@ -102,3 +102,4 @@ const id = await mediator.send("CreateOrder", { customerId: "c1" });
 * [CQRS](../veri-ve-alan-modelleme/cqrs.md): Komut ve sorgu yönlendirmesi
 * [Vertical Slice Architecture](../uygulama-ici-mimari-stiller/vertical-slice.md): Doğal eşleşme
 * [Dependency Injection (DI) / IoC](dependency-injection.md): Handler'ları kaydetmek için
+

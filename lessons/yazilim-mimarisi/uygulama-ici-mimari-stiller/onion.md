@@ -26,18 +26,17 @@ Bağımlılık yönü bu sayede tersine çevrilir: veritabanı domain'e bağıml
 
 ## Yapı
 
+```mermaid
+flowchart TD
+    subgraph OUT["UI / Infrastructure / Tests"]
+        subgraph APP["Application Services"]
+            subgraph DOM["Domain Model"]
+            end
+        end
+    end
 ```
-+-----------------------------------+
-| UI / Infrastructure / Tests       |
-|  +-----------------------------+  |
-|  | Application Services        |  |
-|  |  +-----------------------+  |  |
-|  |  | Domain Model          |  |  |
-|  |  +-----------------------+  |  |
-|  +-----------------------------+  |
-+-----------------------------------+
-   Bağımlılıklar merkeze doğru akar
-```
+
+*Bağımlılıklar merkeze doğru akar.*
 
 ## Kod örneği
 
@@ -99,3 +98,4 @@ Jeffrey Palermo'nun tanımladığı desen. .NET dünyasında yaygın, diğer dil
 * [Hexagonal Architecture (Ports and Adapters)](hexagonal.md): Aynı fikrin port ve adapter ile ifadesi
 * [Clean Architecture](clean.md): İki fikrin birleşimi
 * [Dependency Injection (DI) / IoC](../kod-seviyesi-ve-altyapi-desenleri/dependency-injection.md): Bağımlılık tersine çevirmenin aracı
+
