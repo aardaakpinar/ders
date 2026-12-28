@@ -227,7 +227,7 @@ ASCII tabanlı bir doğrulamada aşağıdaki sınırlar kullanılabilir:
 | Email adresinin tamamı | 254 karakter     |
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Input] --> B{"Length Validation"}
     B -->|Uzunluk geçerli| C["Regex Validation"]
     B -->|Uzunluk geçersiz| D["Reject Input"]

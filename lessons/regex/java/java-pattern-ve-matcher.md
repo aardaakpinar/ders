@@ -67,7 +67,7 @@ OpenJDK'nin regex motoru, regex ifadesini birbirine bağlı düğümlerden (node
 Örneğin `ab+c` ifadesini kavramsal olarak inceleyelim.
 
 ```mermaid
-flowchart LR
+flowchart TD
     S([Başlangıç]) --> A["a"]
     A --> B["b (en az bir)"]
     B -->|"tekrar"| B

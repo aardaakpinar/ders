@@ -11,7 +11,7 @@ Regex yazarken desenin doğruluğu kadar hangi motorun onu çalıştıracağı d
 Bir deseni test etmeden önce aracın lehçe (flavor) ayarının bilinmesi gerekir. regex101'in varsayılan lehçesi JavaScript'tir; bu, ortak çekirdekteki örneklerle doğrudan çalışmayı sağlar. `Java 8+` lehçesi yalnızca Java bölümündeki örnekleri incelerken seçilmelidir.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["regex101<br/>JavaScript flavor (varsayılan)"] --> B["Regexper<br/>diyagram"]
     B --> C["Tarayıcı / Node konsolu<br/>gerçek JS doğrulaması"]
     C --> D["Java bölümü<br/>Java 8+ flavor / JShell"]

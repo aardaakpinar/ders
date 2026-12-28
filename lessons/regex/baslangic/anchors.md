@@ -134,7 +134,7 @@ Anchors ise herhangi bir karakter tüketmez. Yalnızca mevcut konumun bir koşul
 Regex motorunun `^abc$` ifadesini çalıştırmasını adım adım inceleyelim.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["^<br/>Başlangıç konumu"] --> B[a] --> C[b] --> D[c] --> E["$<br/>Bitiş konumu"] --> F["Eşleşme tamamlandı"]
 ```
 

@@ -230,7 +230,7 @@ Sadece Character Class ve Quantifier kullanarak bütün bu kuralları sağlamak 
 `john.doe.smith` değerini inceleyelim.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["john<br/>Segment<br/>(zorunlu ilk segment:<br/>en az bir geçerli karakter)"] --> B
     subgraph B["Birlikte gruplandırılır — 0 veya daha fazla tekrar"]
         direction LR

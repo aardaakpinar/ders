@@ -20,7 +20,7 @@ $$
 $$
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Mevcut konum"] --> B{"(?=...) koşulu sağlanıyor mu?"}
     B -->|Evet| C["Sonraki öğeye geç<br/>konum aynı"]
     B -->|Hayır| D["Bu konumda eşleşme yok"]

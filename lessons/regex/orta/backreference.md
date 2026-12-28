@@ -27,9 +27,9 @@ $$
 Yani `\1` örüntüsü değil, **o örüntünün o an yakaladığı somut metin** ile eşleşir.
 
 ```mermaid
-flowchart LR
-    A["(\\w+) ile 'kelime' yakalanır"] --> B["Grup 1 = kelime"]
-    B --> C["\\1 aynı metni yeniden eşleştirir"]
+flowchart TD
+    A["(\w+) ile 'kelime' yakalanır"] --> B["Grup 1 = kelime"]
+    B --> C["\1 aynı metni yeniden eşleştirir"]
     C --> D["'kelime kelime' eşleşir"]
 ```
 

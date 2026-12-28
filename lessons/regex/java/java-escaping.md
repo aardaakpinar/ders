@@ -45,7 +45,7 @@ Burada iki ayrı escaping işlemi gerçekleşiyor.
 #### 2. Neden dört backslash?
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Java String Literal<br/>4 backslash"] -->|Java String Parser| B["2 backslash"]
     B -->|Regex Parser| C["1 eşleşen backslash"]
 ```
