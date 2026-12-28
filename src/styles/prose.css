@@ -299,8 +299,14 @@
 	text-align: center;
 }
 .prose .mermaid-diagram svg {
+	display: block;
 	max-width: 100%;
 	height: auto;
+	margin-inline: auto;
+}
+/* Mermaid's own stylesheet sets 0.5 on the label background; keep it solid. */
+.prose .mermaid-diagram .edgeLabel rect {
+	opacity: 1 !important;
 }
 
 /* Anchor link next to a heading, added by scripts/docs.ts. */

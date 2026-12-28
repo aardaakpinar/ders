@@ -26,9 +26,10 @@ gdb --version
 
 Assembly dosyasından çalıştırılabilir programa giden yol iki adımdır:
 
-```
-program.asm  --(nasm)-->  program.o  --(ld)-->  program
- kaynak kod               nesne dosyası          çalıştırılabilir
+```mermaid
+flowchart LR
+    A["program.asm<br/>Kaynak kod"] -->|nasm| B["program.o<br/>Nesne dosyası"]
+    B -->|ld| C["program<br/>Çalıştırılabilir"]
 ```
 
 * **Assemble:** NASM, metni makine koduna çevirir ve `.o` (nesne) dosyası üretir.

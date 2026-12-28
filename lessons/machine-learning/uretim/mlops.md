@@ -4,20 +4,15 @@ Notebook'ta çalışan bir model henüz bir ürün değildir. **MLOps**, modeli 
 
 ## Yaşam döngüsü
 
-<div style="max-width:320px;margin:24px auto">
-<div style="border:1px solid #23b5b5;border-radius:10px;padding:10px;text-align:center">Veri hazırlama</div>
-<div style="text-align:center">↓</div>
-<div style="border:1px solid #23b5b5;border-radius:10px;padding:10px;text-align:center">Eğitim</div>
-<div style="text-align:center">↓</div>
-<div style="border:1px solid #23b5b5;border-radius:10px;padding:10px;text-align:center">Değerlendirme</div>
-<div style="text-align:center">↓</div>
-<div style="border:1px solid #23b5b5;border-radius:10px;padding:10px;text-align:center">Model registry</div>
-<div style="text-align:center">↓</div>
-<div style="border:1px solid #23b5b5;border-radius:10px;padding:10px;text-align:center">Deployment</div>
-<div style="text-align:center">↓</div>
-<div style="border:1px solid #23b5b5;border-radius:10px;padding:10px;text-align:center">İzleme</div>
-<div style="text-align:center;margin-top:8px">↻ Performans düşerse başa dön</div>
-</div>
+```mermaid
+flowchart TD
+    A["Veri hazırlama"] --> B["Eğitim"]
+    B --> C["Değerlendirme"]
+    C --> D["Model registry"]
+    D --> E["Deployment"]
+    E --> F["İzleme"]
+    F -.->|"Performans düşerse başa dön"| A
+```
 
 Bu adımların sırayla ve otomatik yürütülmesini sağlamaya **orchestration** denir.
 

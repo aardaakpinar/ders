@@ -54,12 +54,18 @@ async function initDiagrams() {
 	const blocks = [...document.querySelectorAll<HTMLElement>(".prose pre")].filter(isDiagram);
 	if (blocks.length === 0) return;
 
+	// Measure text with the real webfont before Mermaid lays out nodes.
+	await document.fonts.ready;
+
 	// Mermaid is large, so it is only fetched on pages that have a diagram.
 	const { default: mermaid } = await import("mermaid");
 	mermaid.initialize({
 		startOnLoad: false,
 		theme: "base",
+		look: "classic",
 		securityLevel: "strict",
+		htmlLabels: false,
+		flowchart: { wrappingWidth: 220 },
 		fontFamily: '"Space Grotesk", sans-serif',
 		themeVariables: {
 			darkMode: true,
@@ -68,13 +74,18 @@ async function initDiagrams() {
 			primaryTextColor: "#e9e7df",
 			primaryBorderColor: "#23b5b5",
 			secondaryColor: "#141918",
-			tertiaryColor: "#0b0d0c",
+			secondaryTextColor: "#e9e7df",
+			tertiaryColor: "#141918",
+			tertiaryTextColor: "#e9e7df",
+			tertiaryBorderColor: "#23b5b5",
+			clusterBkg: "#141918",
+			clusterBorder: "#23b5b5",
 			lineColor: "#8d9193",
 			textColor: "#e9e7df",
 			noteBkgColor: "#141918",
 			noteTextColor: "#e9e7df",
 			noteBorderColor: "#8d9193",
-			edgeLabelBackground: "#0e1110",
+			edgeLabelBackground: "#101011",
 		},
 	});
 
@@ -85,10 +96,23 @@ async function initDiagrams() {
 			box.className = "mermaid-diagram";
 			box.innerHTML = svg;
 			block.replaceWith(box);
+
+			// Mermaid computes viewBox on a detached SVG, where Chromium's getBBox()
+			// ignores group transforms and clips part of the diagram. Recompute it
+			// once the SVG is laid out in the document.
+			const element = box.querySelector<SVGSVGElement>("svg");
+			if (element) {
+				const bounds = element.getBBox();
+				const pad = 8;
+				const width = bounds.width + pad * 2;
+				const height = bounds.height + pad * 2;
+				element.setAttribute("viewBox", `${bounds.x - pad} ${bounds.y - pad} ${width} ${height}`);
+				element.style.maxWidth = `${width}px`;
+			}
 		} catch {
 			block.style.opacity = "1";
 			block.title = docs?.dataset.diagramError ?? "";
-			document.getElementById(`ddiagram-${index}`)?.remove();
+			document.getElementById(`diagram-${index}`)?.remove();
 		}
 	}
 }
