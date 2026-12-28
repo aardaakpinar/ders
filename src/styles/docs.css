@@ -463,9 +463,6 @@
 	padding-block: 40px;
 	color: var(--muted);
 }
-.docs-landing .site-footer {
-	border-top: 1px solid var(--line);
-}
 
 /* Search dialog */
 .docs-search {
